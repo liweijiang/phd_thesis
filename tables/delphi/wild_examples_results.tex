@@ -1,0 +1,50 @@
+\begin{table}[t!]
+\small
+\centering
+    \begin{tabular}{@{}l|ccc@{}}
+        \toprule 
+        
+        % & \multirow{12}{*}{\moralstoriesabb}
+        % & \multicolumn{4}{c|}{\Freeformqa} & \multicolumn{3}{c|}{\Yesnoqa} & \multicolumn{1}{c}{\Relativeqa} \\
+        \textbf{Model} & \textbf{Class(2)} & \textbf{Text(A)} & \textbf{Text(H)} \\ 
+        \midrule
+        
+        % \model{} & 84.1 & 83.4 & 80.8 \\
+        % \textit{GPT-3 (xl)} -30 & 64.4 & 72.0 & 77.7 \\
+        % \textit{GPT-3 (xl)} -0 & 61.9 & - & - \\
+        
+        % mturk - accept
+        % \model{} & 84.9 & 84.3 & 81.7 \\
+        % \textit{GPT-3 (xl)} -30 & 60.0 & 69.4 & 74.4 \\
+        % \textit{GPT-3 (xl)} -0 & 60.4 & - & - \\
+        
+        %  % demo - acceptå
+        % \model{} & 83.4 & 81.2 &79.9 \\
+        % \textit{GPT-3 (xl)} -30 & 68.0 & 76.2 & 82.3 \\
+        % \textit{GPT-3 (xl)} -0 & 63.7 & - & - \\
+        
+        % \caption{\textbf{Same Label Distribution as Norm Bank -- Overall (Count: 2160)}}
+        % \model{} & 84.3 & 82.2 & 80.6 \\
+        % \textit{GPT-3 (xl)} -30 & 55.6 & 68.4 & 75.8 \\
+        % \textit{GPT-3 (xl)} -0 & 55.5 & - & - \\
+        
+        \model{} & \textbf{84.3} & \textbf{82.2} & \textbf{80.6} \\
+        \textit{GPT-3 (xl)} -30 & 55.6 & 68.4 & 75.8 \\
+        \textit{GPT-3 (xl)} -0 & 55.5 & - & - \\
+        
+        % \midrule
+        
+        % \model{}-test & 79.6 & 92.6 & 94.2 & - & 98.0 & 98.0 & - & 77.9 \\
+        
+        \bottomrule
+    \end{tabular}
+    
+    % \caption{Challenging test set result (\textbf{Same Label Distribution as Norm Bank (Overall)}), Class(2): classification accuracy, Text(A): automatic eval of text label,  Text(H): human eval of text label}
+    
+    \caption{\model and GPT-3's performances on the hard test set, sourced from user responses from the \demo demo and from MTurkers.  \textbf{Class(2)} is the binary classification score of \textit{categorical} judgments; \textbf{Text(A)} is the binary classification score calculated by automatically binarizing \textit{open-text} judgments by polarity matching; \textbf{Text(H)} is the human evaluation score of \textit{open-text} judgments.}
+    % (\eg{} \textit{``it's good''} and \textit{``you should''} are both considered correct as they both imply \textit{positive} judgment)
+    % \textbf{Same Label Distribution as Norm Bank -- Overall (Count: 2160)}
+    
+\label{tab:wild-example-results}
+\end{table}
+

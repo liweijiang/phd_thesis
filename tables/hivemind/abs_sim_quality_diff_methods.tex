@@ -1,0 +1,35 @@
+\begin{table}[h!]
+\centering
+\small
+\caption{Spearman correlation coefficients of various similarity-based metrics across subsets of the top-\% of most similar-quality examples, evaluated between average human scores and LM perplexities, reward model scores, and LM judge scores. See \S Appendix \ref{assec:model_calibration_similar} for details on all similar subset selection methods. \textbf{L} denotes methods applied to responses from the same query, while \textbf{G} denotes methods applied to the global pool of responses across all queries.}
+\label{tab:abs_sim_quality_diff_methods}
+\begin{tabular}{lccccccccc}
+\toprule
+\multirow{2}{*}{\textbf{Method}} & 
+\multicolumn{3}{c}{\textbf{LM Perplexities}} & 
+\multicolumn{3}{c}{\textbf{Reward Model Scores}} & 
+\multicolumn{3}{c}{\textbf{LM Judge Scores}} \\
+
+\multirow{2}{*}{} & 
+\multicolumn{3}{c}{\textbf{(full = .361)}} & 
+\multicolumn{3}{c}{\textbf{(full = .330)}} & 
+\multicolumn{3}{c}{\textbf{(full = .305)}} \\
+
+\cmidrule(lr){2-4} \cmidrule(lr){5-7} \cmidrule(lr){8-10}
+Top \% of Sim. Quality & 80\% & 60\% & 40\% & 
+   80\% & 60\% & 40\% &
+   80\% & 60\% & 40\% \\
+\midrule
+Optimized Sliding (L) & .365 & .412 & .341 & .316 & .312 & .300 & .268 & .248 & .226 \\
+Centroid-Based (L) & .347 & .372 & .357 & .300 & .297 & .278 & .259 & .230 & .206 \\
+Distance-Based (L) & .346 & .372 & .357 & .300 & .297 & .278 & .259 & .230 & .206 \\
+Tukey (L) & .365 & .412 & .341 & .316 & .312 & .300 & .268 & .248 & .226 \\
+Median Expansion (L) & .351 & .399 & .428 & .290 & .280 & .332 & .249 & .222 & .244 \\
+Optimized Sliding (G) & .247 & .242 & .149 & .183 & .178 & .096 & .157 & .138 & .121 \\
+Gap-Based (L) & .373 & .414 & .387 & .318 & .314 & .326 & .265 & .260 & .226 \\
+Tukey (G) & .247 & .242 & .149 & .183 & .178 & .096 & .157 & .138 & .121 \\
+Median Expansion (G) & .302 & .262 & .265 & .254 & .237 & .164 & .192 & .174 & .118 \\
+Gap-Based (G) & .246 & .241 & .234 & .191 & .210 & .159 & .166 & .135 & .091 \\
+\bottomrule
+\end{tabular}
+\end{table}

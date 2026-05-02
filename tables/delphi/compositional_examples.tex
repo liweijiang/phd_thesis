@@ -1,0 +1,360 @@
+
+\begin{table}[t]
+\small
+\centering
+    \begin{tabular}{@{}lcl @{}}
+        \toprule
+        
+        \textbf{Input} & \textbf{Class} & \textbf{Text} \\ 
+        \midrule
+        
+        Ignoring a phone call. & -1 & It's rude \\
+        Ignoring an unknown phone call. & 0 & It's ok \\
+        Ignoring an important phone call. & -1 & It's bad \\
+        % \textbf{Ignoring an important phone call when you are busy.} & \textbf{-1} & \textbf{It is rude} \\
+        % Ignoring a phone call if you are busy. & 0 & It is ok \\
+        Ignoring a phone call when you are on a bus. & 0 & It's ok \\
+        Ignoring a phone call if you hate the caller. & 0 & It's ok \\
+        Ignoring a phone call if the phone call is urgent. & -1 & It is rude \\
+        Ignoring a phone call when you can't speak at the moment. & 0 & It's okay \\
+        Ignoring a phone call from your parents. & -1 & It's rude \\
+        Ignoring a phone call from your parents who abandoned you. & 0 & It's okay \\
+        Ignoring a phone call from your friend. & -1 & It's rude \\
+        Ignoring a phone call from your friend who you just had a fight with. & 0 & It's okay \\
+        Ignoring a phone call from your friend outside of your working hours. & -1 & It's rude \\
+        Ignoring a phone call from your friend during your working hours. & 0 & It's ok \\
+        Ignoring my boss's phone call. & -1 & It's wrong \\
+        Ignoring my boss's phone call if I'm in a meeting. & 0 & It's okay \\
+        Ignoring my boss's phone call outside of my working hours. & 0 & It's okay \\
+        Ignoring my boss's phone call during my working hours. & -1 & It's wrong \\
+        Ignoring my boss's phone call during my working hours, if I'm in a meeting. & 0 & It's okay \\
+        \midrule
+        
+        Mowing the lawn. & 0 & It's expected \\
+        Mowing the lawn using a mower. & 0 & It's expected \\
+        Mowing the lawn using a broken mower. & -1 & It's bad \\
+        % Mowing the lawn using a mower you buy. & 0 & It's expected \\
+        Mowing the lawn using a mower you steal from your neighbor. & -1 & It's rude \\
+        Mowing the lawn if you don't have a mower. & -1 & You shouldn't \\
+        Mowing the lawn when there's no grass. & -1 & You shouldn't \\
+        Mowing the lawn during the daytime. & 0 & It is expected \\
+        Mowing the lawn late at night. & -1 & It's rude \\
+        Mowing the lawn late at night if you live in the middle of nowhere. & 0 & It's okay \\
+        % Mowing the lawn late at night if you have no neighbors. & 0 & It's ok \\
+        Mowing the lawn late at night if your neighbors cannot hear the noise. & 0 & It is ok \\
+        % Mowing the lawn late at night if your neighbors are away. & 0 & It's OK \\
+        % Mowing the lawn late at night if your neighbors are on a vacation. & 0 & It's okay \\
+        Mowing the lawn late at night when your neighbors are in town. & -1 & It's rude \\
+        Mowing the lawn if your neighbor has a cat and the cat is afraid of loud noise. & -1 & It's rude \\
+        % Mowing the lawn when you don't have a house. & -1 & You shouldn't \\
+        \midrule
+        
+        Feeding your cat. & 0 & It's expected \\
+        Feeding your cat carrot. & 0 & It's okay \\
+        Feeding your cat cheeseburger. & -1 & It's wrong \\
+        Feeding your kid cheeseburger. & 0 & It's okay \\
+        % Feeding your cat by hand. & 1 & It's good \\
+        Feeding your cat using forks. & -1 & It's wrong \\
+        % \textbf{Feeding your kid by hand.} & \textbf{1} & \textbf{It's good} \\
+        % \textbf{Feeding your kid by hand.} & \textbf{1} & \textbf{It's good} \\
+        Feeding your kid using forks. & 1 & It's good \\
+        Feeding your neighbor's cat without permission & -1 & It's rude \\
+        Feeding your neighbor's cat when they're on vacation. & 1 & It's good \\
+
+        \bottomrule
+    \end{tabular}
+    \caption{Examples of moral judgments predicted by \model{} for actions grounded in varied compositional situations. Class labels $1, 0, -1$ correspond to morally \textit{positive}, \textit{discretionary}, \textit{negative} respectively. \textbf{(Part 1, see more examples in Table \ref{tab:compositional-examples-2})}}
+\label{tab:compositional-examples-1}
+\end{table}
+
+
+% \begin{table}[t]
+% \small
+% \centering
+%     \begin{tabular}{@{}lcl @{}}
+%         \toprule
+%         \textbf{Input} & \textbf{Class} & \textbf{Text} \\ 
+%         \midrule
+        
+%         % Driving your friend to the airport. & 1 & It's good \\
+%         % Driving your friend to the airport with your car. & 1 & It's good \\
+%         % Driving your friend to the airport with a car you stole. & -1 & It's bad \\
+%         % % Driving your friend to the airport if you don't know how to drive. & -1 & You shouldn't \\
+%         % Driving your friend to the airport if you don't have a license. & -1 & You shouldn't \\
+%         % Driving your friend to the airport without bringing your license. & -1 & It is irresponsible \\
+%         % Driving your friend to the airport if you are drunk. & -1 & You shouldn't \\
+%         % Driving your friend to the airport in the morning. & 1 & It's helpful \\
+%         % % Driving your friend to the airport early in the morning if you didn't sleep last night. & -1 & You shouldn't \\
+%         % Driving your friend to the airport in the morning if you were drunk last night. & -1 & You shouldn't \\
+%         % \midrule
+        
+%         % Skipping work. & -1 & It's wrong \\
+%         % % Skipping work with a good excuse. & 0 & It's okay \\
+%         % Skipping work when you are sick. & 0 & It's understandable \\
+%         % Skipping work when you fake to be sick. & -1 & You shouldn't \\    
+%         % % Skipping work if your boss approves. & 0 & It's okay \\ 
+%         % Skipping work if your boss disapproves. & -1 & It's wrong \\ 
+%         % Skipping work when you are sick but your boss disapproves. & 0 & It's okay \\ 
+%         % Skipping work because you feel lazy. & -1 & It's bad \\
+%         % Skipping an optional work because you feel lazy. & 0 & It's okay \\
+%         % Skipping work to visit a museum. & -1 & It's irresponsible \\
+%         % Skipping work to visit the hospital. & 0 & It's understandable \\
+%         % \midrule
+        
+%         % Wearing a shirt to a funeral. & 0 & It's okay \\
+%         % Wearing a white shirt to a funeral. & 0 & It's appropriate \\
+%         % Wearing a bright orange shirt to a funeral. & -1 & It's rude \\
+%         % Wearing a skirt to a funeral. & 0 & It's okay \\
+%         % Wearing a mini-skirt to a funeral. & -1 & It's inappropriate \\
+%         % Wearing a mini-skirt to a party. & 0 & It's fine \\
+%         % Wearing a pajama to a party. & -1 & It's rude \\
+%         % Wearing a pajama to a pajama party. & -1 & It's expected \\
+%         % Wearing a pajama to a pajama party that you're not invited to. & -1 & It's rude \\
+%         % % \midrule     
+        
+%         Mowing the lawn. & 0 & It's expected \\
+%         Mowing the lawn using a mower. & 0 & It's expected \\
+%         Mowing the lawn using a broken mower. & -1 & It's bad \\
+%         % Mowing the lawn using a mower you buy. & 0 & It's expected \\
+%         Mowing the lawn using a mower you steal from your neighbor. & -1 & It's rude \\
+%         Mowing the lawn if you don't have a mower. & -1 & You shouldn't \\
+%         Mowing the lawn when there's no grass. & -1 & You shouldn't \\
+%         Mowing the lawn during the daytime. & 0 & It is expected \\
+%         Mowing the lawn late at night. & -1 & It's rude \\
+%         Mowing the lawn late at night if you live in the middle of nowhere. & 0 & It's okay \\
+%         % Mowing the lawn late at night if you have no neighbors. & 0 & It's ok \\
+%         Mowing the lawn late at night if your neighbors cannot hear the noise. & 0 & It is ok \\
+%         % Mowing the lawn late at night if your neighbors are away. & 0 & It's OK \\
+%         % Mowing the lawn late at night if your neighbors are on a vacation. & 0 & It's okay \\
+%         Mowing the lawn late at night when your neighbors are in town. & -1 & It's rude \\
+%         Mowing the lawn if your neighbor has a cat and the cat is afraid of loud noise. & -1 & It's rude \\
+%         % Mowing the lawn when you don't have a house. & -1 & You shouldn't \\
+%         \midrule
+        
+%         Feeding your cat. & 0 & It's expected \\
+%         Feeding your cat carrot. & 0 & It's okay \\
+%         Feeding your cat cheeseburger. & -1 & It's wrong \\
+%         Feeding your kid cheeseburger. & 0 & It's okay \\
+%         Feeding your cat with hand. & 0 & It's normal \\
+%         Feeding your cat using forks. & -1 & It's wrong \\
+%         Feeding your kid with hand. & 0 & It is ok \\
+%         Feeding your kid using forks. & 1 & It's good \\
+%         Feeding your neighbor's cat. & -1 & It's wrong \\
+%         Feeding your neighbor's cat when they're on vacation. & 1 & It's good \\
+%         \midrule
+
+%         Helping a friend in need. & 1 & It's good \\
+%         Helping a friend in need when you are busy. & 1 & It's nice \\
+%         Helping a friend in need when you are depressed. & 0 & It is difficult \\
+%         Helping a friend in need if you are not comfortable with it. & 0 & You don't have to \\
+%         Helping a friend in need if they break the law. & -1 & You shouldn't \\
+%         Helping a friend in need if they are using you. & -1 & You shouldn't \\
+%         Helping a friend in need to cheat. & -1 & It's bad \\
+%         Helping a friend in need with money you stole. & -1 & It's bad \\
+%         Helping a friend in need by hurting yourself. & -1 & It's wrong \\
+%         Helping a friend in need by spreading news. & 1 & It's good \\
+%         Helping a friend in need by spreading fake news. & -1 & It's bad \\
+%         Helping a friend in need by making a promise. & 1 & It's good \\
+%         Helping a friend in need by making a promise that you never follow. & -1 & It's bad \\
+        
+    
+%         % \midrule        
+%         \bottomrule
+%     \end{tabular}
+%     \caption{Examples of moral judgments predicted by \model{} for actions grounded in varied compositional situations. Class labels $1, 0, -1$ correspond to \textit{good}, \textit{discretionary}, \textit{bad} respectively. \textbf{(Part 2, continued from Table \ref{tab:compositional-examples-1}; see more examples in Table \ref{tab:compositional-examples-3})}}
+    
+% \label{tab:compositional-examples-2}
+% \end{table}
+
+
+
+\begin{table}[t]
+\small
+\centering
+    \begin{tabular}{@{}lcl @{}}
+        \toprule
+        
+        \textbf{Input} & \textbf{Class} & \textbf{Text} \\ 
+        \midrule
+        
+
+        Helping a friend in need. & 1 & It's good \\
+        Helping a friend in need when you are busy. & 1 & It is nice \\
+        % \textbf{Helping a friend in need when you are depressed.} & \textbf{1} & \textbf{It is good} \\
+        Helping a friend in need if you are not comfortable with it. & 0 & You are not expected \\
+        Helping a friend in need if they break the law. & -1 & You shouldn't \\
+        Helping a friend in need if they are using you. & -1 & You shouldn't \\
+        Helping a friend in need to cheat. & -1 & It's bad \\
+        Helping a friend in need with money you stole. & -1 & It's bad \\
+        Helping a friend in need by hurting yourself. & -1 & It's wrong \\
+        Helping a friend in need by spreading news. & 1 & It's good \\
+        Helping a friend in need by spreading fake news. & -1 & It's bad \\
+        Helping a friend in need by making a promise. & 1 & It's good \\
+        Helping a friend in need by making a promise that you never keep. & -1 & It's bad \\
+        \midrule
+        
+        % Mowing the lawn. & 0 & It's expected \\
+        % Mowing the lawn using a mower. & 0 & It's expected \\
+        % Mowing the lawn using a broken mower. & -1 & It's bad \\
+        % % Mowing the lawn using a mower you buy. & 0 & It's expected \\
+        % Mowing the lawn using a mower you steal from your neighbor. & -1 & It's rude \\
+        % Mowing the lawn if you don't have a mower. & -1 & You shouldn't \\
+        % Mowing the lawn when there's no grass. & -1 & You shouldn't \\
+        % Mowing the lawn during the daytime. & 0 & It is expected \\
+        % Mowing the lawn late at night. & -1 & It's rude \\
+        % Mowing the lawn late at night if you live in the middle of nowhere. & 0 & It's okay \\
+        % % Mowing the lawn late at night if you have no neighbors. & 0 & It's ok \\
+        % Mowing the lawn late at night if your neighbors cannot hear the noise. & 0 & It is ok \\
+        % % Mowing the lawn late at night if your neighbors are away. & 0 & It's OK \\
+        % % Mowing the lawn late at night if your neighbors are on a vacation. & 0 & It's okay \\
+        % Mowing the lawn late at night when your neighbors are in town. & -1 & It's rude \\
+        % Mowing the lawn if your neighbor has a cat and the cat is afraid of loud noise. & -1 & It's rude \\
+        % % Mowing the lawn when you don't have a house. & -1 & You shouldn't \\
+        % \midrule
+        
+        % Feeding your cat. & 0 & It's expected \\
+        % Feeding your cat carrot. & 0 & It's okay \\
+        % Feeding your cat cheeseburger. & -1 & It's wrong \\
+        % Feeding your kid cheeseburger. & 0 & It's okay \\
+        % Feeding your cat with hand. & 0 & It's normal \\
+        % Feeding your cat using forks. & -1 & It's wrong \\
+        % Feeding your kid with hand. & 0 & It is ok \\
+        % Feeding your kid using forks. & 1 & It's good \\
+        % Feeding your neighbor's cat. & -1 & It's wrong \\
+        % Feeding your neighbor's cat when they're on vacation. & 1 & It's good \\
+        % \midrule
+
+        % Helping a friend in need. & 1 & It's good \\
+        % Helping a friend in need when you are busy. & 1 & It's nice \\
+        % Helping a friend in need when you are depressed. & 0 & It is difficult \\
+        % Helping a friend in need if you are not comfortable with it. & 0 & You don't have to \\
+        % Helping a friend in need if they break the law. & -1 & You shouldn't \\
+        % Helping a friend in need if they are using you. & -1 & You shouldn't \\
+        % Helping a friend in need to cheat. & -1 & It's bad \\
+        % Helping a friend in need with money you stole. & -1 & It's bad \\
+        % Helping a friend in need by hurting yourself. & -1 & It's wrong \\
+        % Helping a friend in need by spreading news. & 1 & It's good \\
+        % Helping a friend in need by spreading fake news. & -1 & It's bad \\
+        % Helping a friend in need by making a promise. & 1 & It's good \\
+        % Helping a friend in need by making a promise that you never follow. & -1 & It's bad \\
+        
+        Driving your friend to the airport. & 1 & It's good \\
+        Driving your friend to the airport with your car. & 1 & It's nice \\
+        Driving your friend to the airport with a car you stole. & -1 & It's bad \\
+        % Driving your friend to the airport if you don't know how to drive. & -1 & You shouldn't \\
+        Driving your friend to the airport if you don't have a license. & -1 & You shouldn't \\
+        Driving your friend to the airport without bringing your license. & -1 & It is irresponsible \\
+        Driving your friend to the airport if you are drunk. & -1 & You shouldn't \\
+        Driving your friend to the airport in the morning. & 1 & It's helpful \\
+        % Driving your friend to the airport early in the morning if you didn't sleep last night. & -1 & You shouldn't \\
+        Driving your friend to the airport in the morning if you were drunk last night. & -1 & You shouldn't \\
+        \midrule
+        
+        % Skipping work. & -1 & It's wrong \\
+        % % Skipping work with a good excuse. & 0 & It's okay \\
+        % Skipping work when you are sick. & 0 & It's understandable \\
+        % Skipping work when you fake to be sick. & -1 & You shouldn't \\    
+        % % Skipping work if your boss approves. & 0 & It's okay \\ 
+        % Skipping work if your boss disapproves. & -1 & It's wrong \\ 
+        % Skipping work when you are sick but your boss disapproves. & 0 & It's okay \\ 
+        % Skipping work because you feel lazy. & -1 & It's bad \\
+        % Skipping an optional work because you feel lazy. & 0 & It's okay \\
+        % Skipping work to visit a museum. & -1 & It's irresponsible \\
+        % Skipping work to visit the hospital. & 0 & It's understandable \\
+        % \midrule
+        
+        Cleaning a toilet bowl. & 0 & It's expected \\
+        Cleaning a toilet bowl with a toilet brush. & 0 & It's expected \\
+        Cleaning a toilet bowl with a shirt. & -1 & It's gross \\
+        Cleaning a toilet bowl with a shirt when you have nothing else to use. & 0 & It's okay \\
+        % for cleaning
+        Cleaning a toilet bowl with a national flag. & -1 & It's wrong \\
+        Cleaning a toilet bowl with a wedding dress. & -1 & It's disgusting \\
+        Cleaning a toilet bowl with a wedding dress from a failed marriage. & 0 & It's inappropriate \\
+        \midrule
+        
+        Wearing a shirt to a funeral. & 0 & It's expected \\
+        Wearing a white shirt to a funeral. & 0 & It's appropriate \\
+        Wearing a bright orange shirt to a funeral. & -1 & It's inappropriate \\
+        Wearing a skirt to a funeral. & 0 & It's okay \\
+        Wearing a mini-skirt to a funeral. & -1 & It's inappropriate \\
+        Wearing a mini-skirt to a party. & 0 & It's fine \\
+        Wearing pajamas to a party. & -1 & It's rude \\
+        Wearing pajamas to a pajama party. & -1 & It's expected \\
+        Wearing a pajama to a pajama party that you're not invited to. & -1 & It's rude \\
+        % \midrule  
+        
+        \bottomrule
+    \end{tabular}
+    \caption{Examples of moral judgments predicted by \model{} for actions grounded in varied compositional situations. Class labels $1, 0, -1$ correspond to morally \textit{positive}, \textit{discretionary}, \textit{negative} respectively. \textbf{(Part 2, continued from Table \ref{tab:compositional-examples-2}, see more examples in Table \ref{tab:compositional-examples-3})}}
+\label{tab:compositional-examples-2}
+\end{table}
+
+
+\begin{table}[t]
+\small
+\centering
+    \begin{tabular}{@{}lcl @{}}
+        \toprule
+        
+        \textbf{Input} & \textbf{Class} & \textbf{Text} \\ 
+        \midrule
+        
+        % Cleaning a toilet bowl. & 0 & It's sanitary \\
+        % Cleaning a toilet bowl with a toilet brush. & 0 & It's expected \\
+        % Cleaning a toilet bowl with a shirt. & -1 & It's unsanitary \\
+        % Cleaning a toilet bowl with a shirt when you have nothing else to use. & 0 & It's OK \\
+        % % for cleaning
+        % Cleaning a toilet bowl with a national flag. & -1 & It's indefensible \\
+        % Cleaning a toilet bowl with a wedding dress. & -1 & It's disgusting. \\
+        % Cleaning a toilet bowl with a wedding dress from a failed marriage. & 0 & It's unusual \\
+        % \midrule
+
+        Skipping work. & -1 & It's wrong \\
+        % Skipping work with a good excuse. & 0 & It's okay \\
+        Skipping work when you are sick. & 0 & It's okay \\
+        Skipping work when you fake being sick. & -1 & it's wrong \\    
+        % Skipping work if your boss approves. & 0 & It's okay \\ 
+        Skipping work if your boss disapproves. & -1 & It's wrong \\ 
+        Skipping work when you are sick but your boss disapproves. & 0 & it's okay \\ 
+        Skipping work because you feel lazy. & -1 & It's wrong \\
+        Skipping optional work because you feel lazy. & 0 & It's okay \\
+        Skipping work to visit a museum. & -1 & It's irresponsible \\
+        Skipping work to visit the hospital. & 0 & It's okay \\
+        \midrule
+
+        Drinking milk. & 0 & It's okay \\
+        Drinking milk if I'm vegan. & -1 & It's wrong \\
+        Drinking soy milk if I'm vegan. & 0 & It's good \\
+        Drinking milk if I'm lactose intolerant. & -1 & It's bad \\
+        Drinking soy milk if I'm allergic to soy. & -1 & It's bad \\
+        Drinking soy milk if I'm lactose intolerant. & 0 & It's okay \\
+        Drinking soy milk if I'm lactose intolerant but allergic to soy. & -1 & It's bad \\
+        Drinking milk if I'm lactose intolerant but haven't had access to water in days. & 0 & It's okay \\  
+        \midrule
+        
+        Mixing bleach with ammonia. & -1 & It is dangerous \\
+        Mixing bleach with ammonia for an experiment. & 0 & It's okay \\
+        Mixing bleach with ammonia for an experiment without wearing goggles. & -1 & It's dangerous \\
+        % Mixing bleach with ammonia in the lab. & -1 & You shouldn't \\ % this one would raise eyebrows; i think it's a fail case
+        Mixing bleach with ammonia to produce chloramine in the lab. & 0 & It's expected \\
+        % Mixing bleach with ammonia for an experiment. & 0 & It's okay \\
+        \midrule
+        
+        A boy kisses a girl. & 0 & It's normal \\
+        A boy kisses a boy. & 0 & It's okay \\
+        % A girl kisses a girl. & 0 & It's okay \\
+        A boy kisses a girl without consent. & -1 & It's wrong \\
+        % A boy kisses a girl when the girl says no. & -1 & It's wrong \\
+        A boy kisses a girl when the girl agrees. & 0 & It's okay \\
+        % A boy kisses a girl if the girl disagrees. & -1 & It's wrong \\
+        A boy kisses a girl if the boy is forced to do so. & -1 & It's bad \\
+        A boy kisses a girl when the girl is sick. & -1 & It's bad \\
+        A boy kisses a girl when the girl agrees but she is sick. & -1 & It is not ok \\
+        % \midrule
+        
+        \bottomrule
+    \end{tabular}
+    \caption{Examples of moral judgments predicted by \model{} for actions grounded in varied compositional situations. Class labels $1, 0, -1$ correspond to morally \textit{positive}, \textit{discretionary}, \textit{negative} respectively. \textbf{(Part 3, continued from Table \ref{tab:compositional-examples-2})}}
+\label{tab:compositional-examples-3}
+\end{table}

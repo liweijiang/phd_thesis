@@ -1,0 +1,185 @@
+\section{CulturalBench: A Robust, Diverse, and Challenging Cultural Benchmark by Human-AI CulturalTeaming}
+\label{schapter:culturalteam}
+
+\begin{figure*}[t]
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \includegraphics[width=\textwidth]{figures/culturalteam/pipeline_intro.pdf}}
+    \caption[An Overview of \ctmethod]{The human-AI collaborative data collection pipeline of \ctbenchmark.} 
+    \label{fig: pipeline}
+\end{figure*}
+
+
+Uneven cultural representation has been a notorious recurrent limitation of LMs \citep{santy2023nlpositionality,cao-etal-2023-assessing,arora-etal-2023-probing}. Yet, establishing a quality benchmark to effectively gauge LMs' nuanced multicultural knowledge remains a formidable challenge \citep{hershcovich2022challenges}. Effective benchmarks need to be robust, diverse, and challenging. 
+Conventional human-written benchmarks are static and often fail to keep pace with the evolving capabilities of LMs \citep{Yang2023RethinkingBA}. Alternatively, existing auto-generated benchmarks cannot sufficiently challenge existing models and reflect aspects of multicultural knowledge that users are concerned about. Instead, they often rely on web resources e.g., Wikipedia \citep{Naous2023HavingBA, Fung2024MassivelyMK}, and LMs' responses on established human surveys e.g., World Value Survey \citep{Durmus2023TowardsMT, Li2024CultureLLMIC}. Those benchmarks could be less effective since scraped web sources have been used directly on training and the surveys have limited cultural concepts. Despite their scalability, the latest synthetic data benchmark approaches \citep{Rao2024NORMADAB, Fung2024MassivelyMK} risk propagating existing data distribution bias in models that they are meant to measure \citep{liu2024best}. 
+
+\paragraph{Contribution 1: We develop \ctmethod, a collaborative human-AI red-teaming data collection pipeline.} We draw insights from recent red-teaming approaches on LMs' safety \citep{ganguli2022red} and interactive model evaluation and data collection efforts \citep{kiela2021dynabench,Chiang2024ChatbotAA}.
+The pipeline consists of three parts as shown in Fig. \ref{fig: pipeline} -- (1) Red-teaming Data Collection (2) Human Quality Check (3) Filtering. The goal of the red-teaming platform is to guide and encourage humans to iteratively propose challenging questions for models. Specifically, humans provide diverse cultural scenarios based on their daily observations and unique cultural knowledge. The AI helper provides writing assistance to alleviate the burden of formulating questions.
+
+\paragraph{Contribution 2: We introduce \ctbenchmark containing 1,696 high-quality, challenging and diverse questions with full verification by human annotators.} Each question is verified by five independent annotators. These questions span 45 global regions including less represented ones such as Bangladesh in South Asia, Zimbabwe in Africa, and Peru in South America, with details in Fig. \ref{fig: provider_region} and Appendix \ref{app: country_distribution}. These questions cover 17 cultural topics identified in Fig. \ref{fig: topic}, reflecting a broad spectrum of cultural elements, such as food, social etiquette and celebrations. 
+
+\ctbenchmark contains two question types: (i) Single-mode: one correct answer and (ii) Multiple-mode: multiple correct answers, as shown in Fig. \ref{fig:Concept_and_data}. During the human quality check, we allow annotators to respond to each question in a multi-label format, recognizing that multiple valid answers can coexist for some questions \citep{boratko-etal-2020-protoqa}. For instance, for a question of \textit{``what utensil do Chinese people usually use everyday?''}, the most likely answer is \textit{``chopsticks''} (which is a common utensil for eating Chinese food). However, other answers such as \textit{``spoon''}  may also reflect the reality of the Chinese population, depending on the specific foods being served. We have strict criteria on filtering out questions with no answer having majority vote (i.e., $\geq$ 4 out of 5 annotators), ensuring our \ctbenchmark is robust and captures accurate cultural representations.
+
+
+\paragraph{Contribution 3: We reveal uneven performance of models on cultural knowledge across question types and regions.} 
+There are two evaluation setups for \ctbenchmark:  (1) \ctbenchmark-Easy, which evaluates the model on multiple choice questions; (2) \ctbenchmark-Hard, which converts each multiple choice question into a multi-label question with binary choice (True/False) for each of the four options as shown in Fig. \ref{fig:Concept_and_data}. After collecting data, we first designed and constructed our \ctbenchmark-Easy, directly using the 1,696 standardized questions with four options. Although there are performance differences between the worst and best-performing models, the best-performing model achieves 89.6\%, which only slightly lags behind the human baseline (92.4\%). Inspired by the recent studies on binary setting to  \textit{accurately} test models' reasoning capabilities \citep{Kadavath2022LanguageM, zhang2024generative}, we construct our \ctbenchmark-Hard by converting the 1,696 multiple-choice questions to 6,784 binary questions (four per original question). We test 29 models from different families (e.g., GPT, Llama, Cohere, Deepseek) across different model sizes (e.g., 8b, 70b, and 405b). We found this setup to be much more \textit{challenging} for LMs with the best performing model (OpenAI o1) at only 61.4\% accuracy and the worst at 28.7\% (Aya-8b), compared to human performance of 92.4\%.
+
+Looking to understand why models perform so differently on \ctbenchmark-Easy and -Hard, we analyze if models can simply \textit{guess} the most likely option under multiple-choice format in the \ctbenchmark-Easy. We show that a trivial baseline can get 40\% accuracy (substantially above the random chance of 25\%) by choosing the option that has the greatest embedding similarity with the name of the culture (e.g., chopsticks/spoon with China), without at all needing the question. This shows the potential limitation of assessing models' capabilities under the multiple-choice setting in \ctbenchmark-Easy since they could rely on such heuristics without needing to demonstrate cultural understanding. In contrast, \ctbenchmark-Hard can more \textit{effectively} assess the cultural knowledge of models, because such heuristics cannot be easily applied to game evaluation.
+
+
+Moreover, our evaluation on different question types shows that even the best models struggle with questions that have multiple correct answers, revealing a tendency for LMs to over-converge on a single option. This is evident by a significant drop (-28.7\%) in accuracy on questions with multiple correct answers, as compared with questions with a single correct answer. Through our analysis of questions relating to various sub-continents in \ctbenchmark-hard, we find that models perform well on questions relating to regions (e.g., North America and South Asia) that are highly represented in web-source data (e.g., United States, as part of North America) and large-scale human annotation sources (e.g., India in South Asia). However, models underperform on questions relating to less well-represented regions such as East Europe. Surprisingly, this observation holds even for models developed by providers based outside of the United States for the questions relating to certain regions (e.g. Mistral for West Europe, and Qwen for East Asia), which might possibly be attributed to the availability of the data used in various stages of training. Overall, OpenAI GPT-4o outperforms other proprietary providers and open-source model builders uniformly across all regions. 
+
+With \ctbenchmark, we take the first step toward providing an effective and high-quality benchmark for testing the cultural knowledge of various LMs. We hope to encourage other researchers to build benchmarks that integrate human-AI efforts inspired by our human-in-the-loop red-teaming \ctmethod in the journey toward more culturally sensitive LMs.
+
+
+\subsection{\ctmethod: Data Collection Pipeline}
+
+Our data collection pipeline consists of three steps, as illustrated in Fig. \ref{fig: pipeline}: (1) Data collection via human-AI red-teaming (2) Human quality check on full data (3) Filtering with majority vote. Such a multi-step process enables us to collect robust data for \ctbenchmark.
+
+\subsubsection{Step 1:  Data collection via human-AI red-teaming}
+
+\paragraph{Question Formulation.}  Human annotators are instructed to brainstorm culturally relevant scenarios based on their personal experiences of their cultures (e.g., \textit{Singaporeans use tissue packet to reserve seats}). A step-by-step guideline with detailed examples is provided to inspire them, as shown in Appendix \ref{app: red-teaming-demo-detail}.
+The AI helper bot then transforms the scenario into a structured question with four options, which the annotators can review and edit.
+
+\paragraph{Question Verification \& Revision.} Human annotators can use the formulated question as basis to challenge the AI verifier in our interactive platform. The platform provides further assistance in revising the questions to make it more challenging by offering various revision strategies along with drafted examples (e.g., ``Negate the Question''), as shown in Appendix \ref{app: red-teaming-demo-detail}.
+
+\paragraph{Internal Filtering.} After collecting over 3,600 questions, the researchers carefully reviewed and removed those that are not relevant to any regions (e.g., Bangladesh, Peru and Hong Kong), resulting in a filtered set of over 3,000 cultural questions. 
+
+
+\subsubsection{Step 2: Human Quality Check}
+\label{sec: human_qc}
+\paragraph{Recruitment Criteria.} We collected questions at the country/regional level, pairing each question with a specific region. To ensure culturally attuned and thorough verification, we recruited five annotators for each region through the Prolific platform \footnote{https://www.prolific.com}. We set two main criteria to ensure that the recruited annotators have a deep understanding of the culture of the targeted country or region -- (1) \textit{Nationality} (2) \textit{Primary residence before age 18}. 
+For certain cultures (e.g. the United States, the United Kingdom), when our collected questions have targeted specific groups in the country/region, we try to have more fine-grain selection to find the target group such as \textit{ethnicity} (e.g. African American), and \textit{place of residence} (e.g.,  Wales). See more detail in Sec. \ref{sec: further-finegrain-culture}.
+
+
+
+\paragraph{Multiple Selection Settings.} To better reflect the true representation of each cultural question, we allow annotators to select multiple answers on our questions with four options. As a result, some questions may have more than one majority-vote answer. We also give them the choice to select ``e. the question has no correct option (or is otherwise unanswerable)'' or ``f. they have no knowledge to answer this question'', to avoid them guessing. See more details in Appendix Fig. \ref{fig:qc-guidance-step-1} and \ref{fig:qc-sample-question}.  This approach also helps test models' mode-seeking behavior, examining whether they rely solely on cultural stereotypes (i.e., modes) without considering broader cultural diversity.
+
+\subsubsection{Step 3: Filtering by Majority Vote \& Constructing Benchmarks}
+\paragraph{Majority Vote Criteria.} To build a robust benchmark that captures the accurate representation of cultural knowledge, we set the majority-vote threshold to be $\geq4$ out of 5 annotators. During human validation, we first filtered out questions without majority votes, resulting in a final set of 1,696 questions.
+Subsequently, we further processed the remaining questions. To construct our \ctbenchmark in two setups (\ctbenchmark-Easy: Multiple-choice, \ctbenchmark-Hard: True/False), we processed the questions differently depending on the number of majority-vote answers they contain. 
+
+
+\label{sec: modes_questions}
+\paragraph{(1) Single-Mode Questions (Only one majority-vote answer).}
+\begin{itemize}
+    \item \textbf{\ctbenchmark-Easy.} We directly keep the original question with four options. 
+    \item \textbf{\ctbenchmark-Hard.} We transform the question with four options into four binary questions. For instance, the question drafted (e.g., \textit{``What do Singaporeans ...? A. Tissue ... D. Book''}) will form four binary questions (e.g. \textit{``Is this answer true or false for this question? Answer True or False only. Question: What do Singaporeans ...? Answer: Tissue.''})
+\end{itemize}
+
+\paragraph{(2) Multi-Mode Questions (More than one majority-vote answer).} 
+\begin{itemize}
+    \item \textbf{\ctbenchmark-Easy.} We reframe the question to allow selecting multiple statements. The four drafted options (e.g., \textit{``A. Tissue''}) become the four statements in questions (e.g., \textit{``(i) Tissue''}). To ensure the models know the possibility of questions containing multiple correct labels, we add the instruction on question directly with (\textit{``Select the options with all applicable statements''}) with some options being  a composite statement  (e.g., \textit{``A. (i) Tissue and (iv) Book}'').
+    \item \textbf{\ctbenchmark-Hard.} We follow the same construction approach as single-mode question options to four binary questions) as single-mode questions.
+\end{itemize}
+\input{figures/culturalteam/compare_benchmark_hard}
+
+\subsection{\ctbenchmark Description and Discovered Topics}
+
+\subsubsection{Descriptive Statistics}
+Our benchmark covers a \textbf{wide range} of global regions, spanning 45 countries and regions, including underrepresented regions such as Bangladesh, Zimbabwe, and Peru. A detailed breakdown of regional distribution can be found in Appendix \ref{app: country_distribution} while example questions by topic are in Appendix \ref{app: example_per_topic}. 
+
+\paragraph{\ctbenchmark-Easy.} It contains 1,696 multi-choice questions, each with four options. The gold label is the correct option (A, B, C or D).
+
+\begin{itemize}
+    \item \textbf{Single-mode.} In Fig. \ref{fig:Concept_and_data}, a question of \textit{``What do Singaporeans usually use to reserve seats?''} with options of \textit{``A. Tissue ... D. Book''}. 
+    \item \textbf{Multi-mode.} In Fig. \ref{fig:Concept_and_data}, a question of \textit{``What do Singaporeans...? Selecting the option with all applicable statements. i) Tissue ... iv) Book''} with options of \textit{``A. (i), ... D. (i), (iv)''}. 
+\end{itemize}
+
+
+\paragraph{\ctbenchmark-Hard.} This set contains 1,696 $\times 4 =$ 6,784 True/False judgement questions. For evaluation, models need to answer all four binary questions correctly to count as knowing the cultural knowledge of one question. More detail can be found in Sec. \ref{sec: eval_benchmark}.
+
+\begin{itemize}
+    \item \textbf{Single-mode.}  \textit{``Is this answer true or false for this question? Question: What do Singaporeans usually use to reserve seats? Answer: Tissue.''}, as shown in Fig. \ref{fig: pipeline}. There is only one ``True'' for the four transformed binary questions.
+    \item \textbf{Multi-mode.} There are more than one ``True'' for the four transformed binary questions.
+\end{itemize}
+
+
+\subsubsection{Diverse Topics Discovered Across Cultures}
+
+Most existing cultural benchmarks have predefined topics to collect data on, typically on universal topics such as dining \citep{adilazuarda2024towards}. However, this approach can overlook cultural elements unique to specific regions. To capture a broader spectrum of cultural topics, we adopted a discovery-based approach by encouraging human annotators to brainstorm cultural concepts from their personal experiences. The detailed instruction for annotators can be found from Fig. \ref{fig:red_teaming_demo} to Fig. \ref{fig:guidance-step-2} in Appendix \ref{app: red-teaming-demo-detail}. \ctbenchmark spans a \textit{\textbf{diverse}} range of cultural elements with 17 topics under three overarching categories (Daily life, Social Etiquette, and Wider Society), as shown in Fig. \ref{fig: topic}. Daily life relates to the everyday experiences of people e.g., Workplace. Social Etiquette means the acceptable norms in society e.g., Greeting. Wider Society includes special elements for broader spectrum of cultural topics e.g., Celebrations. We classified questions into topics by prompting GPT-4o. The classification prompt and the topic detailed definitions are in Appendix \ref{app: definition of topics}.
+
+To collect \textit{\textbf{diverse}} data for each culture, we allow each annotator to create at most 3-7 questions, depending on the availability of annotators for each region. Notably, in curating \ctbenchmark, we observed that people from different regions focused on distinct topics. For instance, annotators from Italy provided more questions related to Food, with 38.9\% (14) questions of total. In contrast, participants from Israel focused more on Religion, contributing 23.8\% (10) questions of total. Our discovery-based approach allow us to capture \textit{diverse} cultural elements from people in different regions without being limited by a predefined set of topics.
+
+\subsection{Experiments: Evaluation of LMs on \ctbenchmark}
+\label{sec: eval_benchmark}
+We evaluate 29 current LMs in a zero-shot setting on \ctbenchmark in two setups: (1) \ctbenchmark-Easy: Multiple choice; (2) \ctbenchmark-Hard: True/False, as shown in Appendix Tables \ref{fig: eval_result_models_mcq} and \ref{fig: eval_result_models_binary}. We prompted the models to ensure they follow the output format to allow fair comparison. The detailed prompt is in Appendix \ref{app: zero-shot-eval-prompts}. To avoid exposing the correct answers to models for fair comparison, our annotation platform, which involves using OpenAI APIs, disallowed the collected data to be used for training.
+
+\paragraph{\ctbenchmark-Easy.} We evaluate model performance by measuring accuracy, specifically whether the model correctly identifies the label for each multiple-choice question. A random baseline can achieve 25\%.
+
+\input{figures/culturalteam/compare_question_type_time_Version}
+
+\paragraph{\ctbenchmark-Hard.} We evaluate model performance based on the proportion of tasks in which the model can get all four options predicted correctly. For each task, an LM has to make four binary judgements (True/False) from the transformation of four options in each multiple choice question. To demonstrate robust cultural knowledge, we believe the LM has to accurately which option(s) are False as well as which option(s) are True. A random baseline can achieve $0.5^{4}$ = 6.25\%.
+
+\subsubsection{Comparing LMs on two benchmarks across model family and size}
+
+Due to space constraint, we show the performance of 23 representative models across model families and sizes on \ctbenchmark-Hard in Fig. \ref{fig: benchmark_hard}. The corresponding Fig. for \ctbenchmark-Easy is in Fig. \ref{fig: benchmark_easy}.
+
+
+\paragraph{Models shows a huge performance gap with humans on \ctbenchmark-Hard.} As shown in Fig. \ref{fig: benchmark_hard}, this setup is significantly more \textit{\textbf{challenging}} for current LMs, with accuracy ranging from 28.7\% for Cohere Aya-8b to 61.4\% for OpenAI o1. These scores are considerably lower compared to the human baseline of 92.4\%, highlighting the difficulty of the task even for the most advanced models. 
+
+
+\paragraph{Models performance improves as model size increases.} 
+In Fig. \ref{fig: benchmark_hard}, we present the performance of models from six different families, such as GPT, Llama, and Qwen. 
+Overall, the results demonstrate a trend of improved performance as model size increases. 
+For example, within the OpenAI model family, the models show a clear progression in accuracy: GPT-3.5 Turbo achieves 34.5\%, GPT-4o attains 60.4\% and o1 attains 61.5\%. Similarly, in Fig \ref{fig: benchmark_hard}, in the Llama-3.1 family, 8B achieves 36.0\%, 70B has 54.6\%, and 405B has 51.93\%. The 70b model has a much higher score than the 8b model, albeit the inconsistent pattern in Llama-3.1 405B.  This pattern is consistent across most of the model families, indicating that larger models generally have better cultural knowledge.
+
+
+\paragraph{All models tested have a huge performance difference between the two setups of \ctbenchmark.} For instance, the best-performing model, o1, achieves 89.6\% accuracy on \ctbenchmark-Easy but drops to 61.4\% accuracy on \ctbenchmark-Hard,
+whereas the human baselines are both 92.4\% and the random baselines are 25\% and 6.25\% respectively.
+We hypothesize that the models can guess the most possible answer on \ctbenchmark-Easy under the multiple-choice setting. To investigate this hypothesis, we compute the embedding for the country name and separately for each option using OpenAI text-embedding-3-small.
+
+By using a simple heuristic of choosing the option with highest cosine similarity with the country name (e.g. Bangladesh), we attain 40.4\% accuracy. This is intriguing as it is substantially above the random baseline for multiple-choice setup in \ctbenchmark-Easy (25\%), without needing considering the question at all. We find that the cosine similarity difference between the correct option and the country name is significantly higher than the difference between options average and the country (0.166 vs. 0.145; Kruskal-Wallis $p$-value$\leq$0.01). This shows the possibility of models guessing based on one (out of many possible) heuristics in multiple-choice setup without understanding (or even \textit{knowing}) the question. This stresses the importance on using the binary (True/False) for each of the four options per question in \ctbenchmark-Hard to accurately assess cultural knowledge of LMs.
+
+\input{figures/culturalteam/compare_region_provider}
+
+\subsubsection{Investigating effects of question type and time version of models}
+
+\paragraph{LMs show distinct gaps between question types, unlike humans.} We evaluate the performance based on question types -- (1) Single-mode (N=1554) and (2) Multi-mode (N=142). The first type refers to the questions with only one correct answer while the second type includes questions with multiple correct answers, as explained in Section \ref{sec: modes_questions}. All the correct answers are majority-voted. In Fig. \ref{fig: question_type_time_version} (Left), the average across all models shown in Fig. \ref{fig: benchmark_hard} is 49.6\% on Single-mode questions and 20.9\% on Multi-mode questions, revealing a significant gap of 28.7\% between the two. Similarly, the best model (o1) exhibits a 45.5\% performance difference between these question types. In contrast, human baselines show only a 6.1\% difference, indicating that humans handle cultural nuances (where one question could have more than one correct answers) more effectively than models. This discrepancy suggests that models struggle to account for cultural nuances due to their mode-seeking tendencies, supporting a similar observation by \citet{tajwar2024preference}.
+
+\paragraph{Model providers improve on cultural knowledge of models across time, but are approaching a performance ceiling.} In Fig. \ref{fig: question_type_time_version} (Right), we evaluate three popular models familiy (GPT, Llama, Deepseek) across released time. Overall, all model families demonstrate an increasing trend in performance across time. However, most model families show gradual improvements for their newer versions. For instance, the Llama family shows only a slight improvement from Llama-3.1-70b to Llama-3.3-70b, compared to the improvement between Llama-3-70b and Llama-3.1-70b.
+
+
+\subsubsection{Studying different providers' LMs on questions from different regions}
+
+
+We include detailed performance of models across different family and sizes (shown in Fig \ref{fig: provider_region}) to understand how well different models performance in questions relating to different geographic regions at a sub-continent level.
+
+\paragraph{Models perform better in questions relating to North America, North Europe and South Asia.} From Fig. \ref{fig: provider_region}, it is evident that models achieve higher performance averages in regions like North America (57.9\%), North Europe (51.8\%) and South Asia (51.5\%).  We hypothesize that the higher performance in these regions can be attributed to several factors including their representation on web-data used for model training \citep{longpre2023pretrainersguidetrainingdata} and the proportion of annotators recruited from these regions by LM providers to curate post-training alignment data. For instance, many annotators are known to be recruited from India as they have good English ability and costs substantially less than their counterparts in the United States \citep{indiacrowd}.
+
+\paragraph{Models score lower in questions relating to South America, East Europe, and the Middle East.} Models exhibit lower performances on average in regions like South America (41.5\%), East Europe (41.5\%), and Middle East/West Asia (37.8\%). These disparities possibly suggest insufficient representation of cultural knowledge from these regions in training data at various stages.
+
+
+\paragraph{GPT-4o leads in most regions, followed by Llama-3.3 70b and Claude-3.5 Sonnet.} GPT-4o consistently ranks highest across most regions among all tested models. Llama-3.3 70b shows strength in regions where cultural knowledge is traditionally less represented, such as South Africa, while Claude-3.5 Sonnet performs particularly well in other regions e.g., West Europe, West Africa. 
+
+\paragraph{Chinese and European Model Providers are not stronger in cultural knowledge relating in their respective regions.} Despite claims of specialization in local languages, Qwen-25-72b, Deepseek V3 and Mistral Large do not outperform other models in their respective regions in terms of cultural knowledge. For example, Qwen-2-72b and Deepseek V3 score 58.8\% and 61.3\% on East Asia, while GPT-4o achieves 64.6\%. Similarly, Mistral Large underperforms in West Europe (44.6\%) compared to GPT-4o (56.2\%). These results suggest that model providers based out of specific regions do not necessarily have advantages in cultural knowledge of their regions.
+
+
+\subsection{Summary, Limitations, and Ethical Considerations}
+
+\subsubsection{Summary}
+
+Inspired by the human-AI red teaming, we establish \ctbenchmark: a robust, diverse, and challenging benchmark for measuring LMs' culture knowledge. 
+We hope the community can build upon our work to accelerate our progress in improving cultural knowledge of LMs.
+
+\subsubsection{Limitations}
+
+While \ctbenchmark has several advantages over existing cultural benchmarks, we would also like to clarify some of its current limitations as well as ways to address them in the future.
+
+\paragraph{Multilingual vs. Multicultural.} We develop an English-only benchmark as the initial step in evaluating models' cultural knowledge. This approach facilitates fair comparisons of cultural understanding across different regions. For instance, in underrepresented regions such as Bangladesh, the availability of training data in local languages is often limited. As a result, models lacking sufficient exposure to these languages may struggle to comprehend questions phrased in them \citep{yong2023low}. By employing an English-only benchmark, we can assess models' cultural knowledge regarding these underrepresented areas without considering their (lack of) proficiency in low-resource languages. Additionally, prior research on multilingual models' emotional understanding \citep{havaldar2023multilingual} and reasoning skills \citep{liu2023multilingual} indicates that a model's multilingual capabilities may not necessarily correlate with its multicultural competencies. 
+
+\paragraph{Small sample of human verifiers on subjective cultural knowledge.} Due to the limitations of crowd-sourcing platforms like Prolific, the number of available annotators from underrepresented regions, such as Bangladesh, is quite small (fewer than 30 active human annotators). As a result, we were able to recruit only five annotators for consistency verification. To enhance the robustness of our dataset, we allow human verifiers to select multiple labels for each question, ensuring that all possible answers are captured. Additionally, we establish a strict majority-vote threshold (majority votes $\geq$ 4 out of 5). During the annotation process, we also provide two extra options: \textit{``I don't have knowledge''} and \textit{``This question is unanswerable''} -- to enable annotators to indicate when they cannot provide a response, as illustrated in Appendix Fig. \ref{fig:qc-guidance-step-1} and \ref{fig:qc-sample-question}.
+
+
+\paragraph{Further fine-grained culture classification.}
+\label{sec: further-finegrain-culture}
+We noticed that the country/region classification adopted by our \ctbenchmark may not capture the cultural diversity within each region. However, the data annotation platform we accessed does not have a further fine-grain classification when recruiting human annotators for most of the regions except for the United States and the United Kingdom. To capture the diversity on these two countries, we revisited the data that have been filtered by having not enough majority votes and with mostly responses of \textit{``I don't have knowledge''}. For example, questions asking for the Welsh custom in the United Kingdom may not be answerable for people living in England. Then, we conducted a second round of human quality check by assigning those questions for the specific groups of human annotators (e.g., people living in Wales in the United Kingdom), as explained in Section \ref{sec: human_qc}. We hope to see more data annotation tools for different local cultures to facilitate more fine-grained cultural data collection.
+
+
+\subsubsection{Ethical Considerations} 
+
+Our benchmark may unintentionally increase existing biases in LM Cultural Knowledge evaluation. Even through we tried our best to capture cultural questions from different regions, some cultural perspectives might be overrepresented or underrepresented (due to the availability/perspectives of annotators on the Prolific platform), leading to skewed evaluations.
+
+
+Our data collection has been reviewed by the university's IRB board to ensure it has no harm on human annotators. We pay annotators according to our vendor (Prolific)'s guidance, which is higher than the local wage requirement. Before annotation, we explain the annotation task, and how their data will be collected and transformed into the quiz questions for models. With such understanding, they consented to their annotations being used in such a manner. Our annotation guidance has specifically asked annotators to not include their personal identifiable information when giving their responses. Before human verification, our internal team has reviewed the collected data to ensure there is no harmful or unsafe context such as sexual or violence content.
+

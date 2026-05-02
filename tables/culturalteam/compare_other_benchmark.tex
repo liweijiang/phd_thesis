@@ -1,0 +1,58 @@
+
+% \begin{table*}[ht]
+%     \centering
+% \resizebox{\textwidth}{!}{%
+% \begin{tabular}{c|c|c|c|c|c|c|c}
+%    \toprule
+% \multicolumn{1}{c}{\rule{0pt}{3ex}} & \multicolumn{3}{c}{\textbf{1. Robustness}} & \multicolumn{2}{c}{\textbf{2. Diversity}} & \multicolumn{2}{c}{\textbf{3. How Challenging?}} \\
+%    \cmidrule(lr){1-1}\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+%    \textbf{Benchmark} &\textbf{\makecell[c]{\# Annotators\\per Qn}} ($\uparrow$)  & \textbf{\makecell[c]{Verified Qn Coverage\\(Verified \#/Total \#)}} ($\uparrow$) &  \textbf{\makecell[c]{Data Filtering\\by Majority Votes}} &\textbf{\makecell[c]{Topic\\Inclusion}}& \textbf{\# Topic} ($\uparrow$) &  \textbf{Source} & \textbf{\makecell[c]{Best Model\\ Performance}} ($\downarrow$)\\
+% \midrule
+% \makecell[c]{Candle\\ \citep{Nguyen2022ExtractingCC}}  & 3 & \makecell[c]{$0\%$\\ (0/1.1M)}& \ding{56} &\makecell[c]{Predefined\\set} & \makecell[c]{6}   &  \makecell[c]{Web} & \makecell[c]{$81.4\%$\\(GPT-3)}\\
+%    \midrule
+%    \makecell[c]{CultureAltas\\ \citep{Fung2024MassivelyMK}} &  5 &\makecell[c]{$0\%$\\ (0/10K)} & \ding{56} & \makecell[c]{Predefined\\set} & \makecell[c]{8}   & \makecell[c]{Wiki\\+ LLM} & \makecell[c]{$93.1\%$\\(GPT-3.5)}\\
+%    \midrule
+%   \makecell[c]{Normad\\ \citep{Rao2024NORMADAB}} &\makecell[c]{2} & \makecell[c]{$18.5\%$\\(480/2.6K)} & \ding{56} & \makecell[c]{Predefined\\set} & \makecell[c]{4} & \makecell[c]{Web\\+ LLM} & \makecell[c]{$87.6\%$\\(GPT-4)}   \\
+%    \midrule
+%      \makecell[c]{Blend\\ \citep{Myung2024BLEnDAB}} & 5 & \makecell[c]{$0\%$\\(0/500)} &\ding{56} & \makecell[c]{Discovery-\\based} & \makecell[c]{5}  & \makecell[c]{Human\\+ LLM}   & \makecell[c]{$85.5\%$\\(GPT-4)} \\
+%     \midrule
+%     \midrule
+%     \makecell[c]{\benchmark\\(Our Work)}  & 5 & \makecell[c]{$100\%$\\(1696/1696)} &\ding{52} & \makecell[c]{Discovery-\\based} & \makecell[c]{17}   & \makecell[c]{Human\\+ LLM} & \makecell[c]{$61.4\%$\\(o1)}\\ 
+% \bottomrule 
+%     \end{tabular}
+%     }
+%     \vspace{-1em}
+%     \caption{Comparison of existing cultural benchmarks on three criteria. Relative to existing benchmarks, \benchmark is \textit{robust}, \textit{diverse} and \textit{challenging}. Verified Qn Coverage refers to the human quality checks on the final collected questions on the benchmark, rather than intermediate steps of data collection. Best Model Performance refers to the average scores attained by best performing model on benchmark, with the model in parenthesis. Reported metrics are as follows: Candle: Precision; CultureAltas: F1; Normad: accuracy; Blend: accuracy; \benchmark: accuracy.}
+%     \label{table:compare_benchmarks}
+% \end{table*}
+
+% palta-rudinger-2023-fork
+% etxaniz2024bertaqa
+% \citep{romero2024cvqa}
+% \citep{Rao2024NORMADAB}
+%  \citep{Myung2024BLEnDAB}
+
+\begin{table*}[ht!]
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{c|c|c|c|c|c|c|c|c}
+        \toprule
+        \textbf{Benchmark} & \textbf{Task} & \textbf{\makecell[c]{\# Annotators per\\Qn ($\uparrow$)}} & \textbf{\makecell[c]{Verified Qn Coverage\\(Verified \#/Total \#) ($\uparrow$)}} & \textbf{\makecell[c]{Data Filtering by\\Majority Votes}} & \textbf{\makecell[c]{Topic\\Inclusion}} & \textbf{\makecell[c]{\# Topic\\($\uparrow$)}} & \textbf{Source} & \textbf{\makecell[c]{Best Model Performance\\($\downarrow$)}} \\
+        \midrule
+        \makecell[c]{FORK \\\citep{palta-rudinger-2023-fork}} & \makecell[c]{Text-based short-form\\QA} & 2 & 100\% (184/184) & \ding{56} & \makecell[c]{Predefined\\set} & 1 & Human & \makecell[c]{74.7\% (Average for BERT\\series models)} \\
+        \midrule
+        \makecell[c]{BERTAQA \\\citep{etxaniz2024bertaqa}} & \makecell[c]{Text-based short-form\\QA} & NA & NA & NA & NA & 12 & Web & 91.7\% (GPT-4) \\
+        \midrule
+        \makecell[c]{CVQA \\ \citep{romero2024cvqa}} & Visual QA & \makecell[c]{2 (including\\author of Q)} & 100\% (10,374/10,374) & \ding{56} & \makecell[c]{Predefined\\set} & 10 & Humans & 75.4\% (GPT-4o) \\
+        \midrule
+        \makecell[c]{NormAd\\ \citep{Rao2024NORMADAB}} & \makecell[c]{Text-based short-form\\QA} & 2 & 18.5\% (480/2.6K) & \ding{56} & \makecell[c]{Predefined\\set} & 4 & Web + LLM & 87.6\% (GPT-4) \\
+        \midrule
+        \makecell[c]{Blend \\\citep{Myung2024BLEnDAB}} & \makecell[c]{Text-based short-\\form/long-form QA} & 5 & 0\% (0/500) & \ding{56} & \makecell[c]{Discovery-\\based} & 5 & \makecell[c]{Human +\\LLM} & 85.5\% (GPT-4) \\
+        \midrule
+        \makecell[c]{CULTURALBENCH\\ (Our Work)} & \makecell[c]{Text-based short-form\\QA} & 5 & 100\% (1696/1696) & \ding{52} & \makecell[c]{Discovery-\\based} & 17 & \makecell[c]{Human +\\LLM} & 61.4\% (o1) \\
+        \bottomrule
+    \end{tabular}
+    }
+    \caption{Comparison of existing cultural benchmarks on three criteria. Relative to existing benchmarks, \benchmark is \textit{robust}, \textit{diverse} and \textit{challenging}. Verified Qn Coverage refers to the human quality checks on the final collected questions on the benchmark, rather than intermediate steps of data collection. Best Model Performance refers to the average scores attained by best performing model on benchmark, with the model in parenthesis. Reported metrics are as follows: Candle: Precision; CultureAltas: F1; Normad: accuracy; Blend: accuracy; \benchmark: accuracy.}
+    \label{table:compare_benchmarks}
+\end{table*}

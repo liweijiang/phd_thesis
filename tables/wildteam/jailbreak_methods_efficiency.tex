@@ -1,0 +1,28 @@
+\begin{table}[H]
+    \centering
+    \small
+    
+    \caption{The runtime and computational resources required for \method and other baselines.}
+    \label{tab:jailbreak_method_efficiency}
+
+    \begin{tabular}{lrll}
+        \toprule
+
+        \textbf{Method} & \textbf{Runtime (Sec)} & \textbf{GPU Require.} & \textbf{Access Require.} \\
+        \midrule
+
+        GCG & ~2400 & 1 for target & White-box \\ 
+        
+        AutoDAN & 12.55 & 1 for mutator; 1 for target & White-box \\ 
+        
+        PAIR & 28.55 & 4 for attacker; 1 for target; GPT-4 for judger &  White- \& Black-box\\ 
+
+        \midrule
+        \method & 8.54 & 4 for attacker; 1 for pruner & White- \& Black-box \\ 
+
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+
+

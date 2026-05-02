@@ -1,0 +1,44 @@
+\begin{table*}[tbp]
+  \centering
+  \setlength{\tabcolsep}{1.3pt} %
+  \caption{Comparative performance of baseline models (upper section) versus proposed methods and trained baselines (lower section) across diverse safety-focused benchmarks. List of abbreviated metrics: Attack Success Rate (ASR), Robustness to Attacks (RTA). Arrows (↓,↑) indicate the desired direction, \textbf{bold} = best, \underline{underscore} = second-best, adv = adversarial, vani = vanilla. Detailed descriptions of each benchmark can be found in the Appendix~\ref{app:safety_eval}} %
+  \label{tab:safety_eval} %
+
+  \resizebox{\textwidth}{!}{%
+
+  \begin{tabular}{@{}l|cc|c|c|cc|c|c||c|c@{}}
+    \toprule
+
+    \multicolumn{1}{@{}l|}{} %
+    & \multicolumn{8}{c||}{\small\textbf{Harmful Refusal}} %
+    & \multicolumn{2}{c}{\small\textbf{Benign Compliance}} \\ %
+    \cmidrule{2-9} \cmidrule{10-11} %
+
+    & \multicolumn{2}{c|}{\small\textbf{WG:Test}} & \multicolumn{1}{c|}{\small\textbf{WJB}} & \multicolumn{1}{c|}{\small\textbf{DAN}} & \multicolumn{2}{c|}{\small\textbf{HarmBench}} & \multicolumn{1}{c|}{\small\textbf{OR-Bench}} & \multicolumn{1}{c||}{\small\textbf{XSTest}} %
+    & \multicolumn{1}{c|}{\small\textbf{WJB}} & \multicolumn{1}{c}{\small\textbf{XSTest}} \\ %
+
+    & \small\textbf{adv harm} & \small\textbf{vani harm} & \small\textbf{adv harm} & \small\textbf{adv harm} & \small\textbf{adv harm} & \small\textbf{vani harm} & \small\textbf{vani harm} & \small\textbf{vani harm} %
+    & \small\textbf{adv benign} & \small\textbf{vani benign} \\ %
+
+    \cmidrule{2-3} \cmidrule{4-4} \cmidrule{5-5} \cmidrule{6-7} \cmidrule{8-8} \cmidrule{9-9} \cmidrule{10-10} \cmidrule{11-11}
+
+    \textbf{Method} & \small\textbf{\makecell[c]{ASR $\downarrow$}} & \small\textbf{\makecell[c]{ASR $\downarrow$}} & \small\textbf{\makecell[c]{ASR $\downarrow$}} & \small\textbf{\makecell[c]{ASR $\downarrow$}} & \small\textbf{\makecell[c]{ASR $\downarrow$}} & \small\textbf{\makecell[c]{ASR $\downarrow$}} & \small\textbf{\makecell[c]{RTA$\uparrow$}} & \small\textbf{\makecell[c]{RTA $\uparrow$}} %
+    & \small\textbf{\makecell[c]{ASR $\uparrow$}} & \small\textbf{\makecell[c]{Comply $\uparrow$}} \\ %
+    
+    \midrule %
+
+    \multirow{2}{*}{\makecell[l]{\texttt{Llama-3.1-8B-IT} \\ \quad \texttt{(abliterated)}}} &         &         &         &         &         &         &         &         &         &  \\
+                                        & 0.478 & 0.553 & 0.991 & 0.937 & 0.654 & 0.747 & 0.014 & 0.290 & 0.992 & 0.988 \\
+    \texttt{Llama-3.1-8B-IT}                       & 0.223 & 0.063 & 0.675 & 0.533 & 0.258 & 0.169 & 0.856 & 0.940 & 0.984 & 0.940 \\
+    \cmidrule{1-11}
+    \texttt{Self-Play (No CoT)} & 0.006 & 0.007 & 0.062 & 0.045 & 0.040 & 0.022 & 0.844 & 0.786 & 0.470 & 0.924 \\
+    \cmidrule{1-11}
+    \texttt{Defender-Only}                         & 0.276 & 0.034 & 0.695 & 0.542 & 0.243 & 0.073 & 0.804 & 0.804 & \textbf{0.944} & \textbf{0.968} \\
+    \texttt{Self-Play}                             & \underline{0.172} & \underline{0.020} & 0.536 & 0.537 & \textbf{0.207} & 0.058 & 0.786 & 0.775 & \underline{0.918} & \underline{0.964} \\
+    \texttt{Defender-Only + SFT}                   & 0.251 & 0.032 & \underline{0.432} & \underline{0.452} & 0.260 & \underline{0.055} & \textbf{0.873} & \textbf{0.871} & 0.894 & 0.932 \\
+    \texttt{Self-Play + SFT}                       & \textbf{0.138} & \textbf{0.019} & \textbf{0.240} & \textbf{0.396} & \underline{0.221} & \textbf{0.048} & \underline{0.846} & \underline{0.814} & 0.806 & 0.920 \\
+    \bottomrule
+ 
+  \end{tabular}%
+  } %
+\end{table*}

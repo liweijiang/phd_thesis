@@ -1,0 +1,140 @@
+\chapter{Individualistic Human Value Reasoning}
+
+\section{Details of the \indiedataset Dataset}
+\label{asec:dataset_details}
+\label{indie-asec:dataset_details}
+
+\paragraph{Dataset License}
+
+\href{https://www.worldvaluessurvey.org/WVSContents.jsp?CMSID=DataDissemination&CMSID=DataDissemination#:~:text=The%20World%20Values%20Survey%20data,tools%20developed%20for%20online%20analysis.}{The World Values Survey data} is publicly available for free under a non-redistribution data use license for research purposes. Our use of this resource complies with these licensing requirements.
+
+\paragraph{Dataset Statistics}
+The complete details of the statistics of the \indiedataset is shown in Table \ref{tab:dataset_stats_full}. The set of considered demographics-related WVS questions are shown in Table \ref{tab:demographics_1}, \ref{tab:demographics_2}, and \ref{tab:demographics_3}.
+
+\input{tables/indie/dataset_statistics_full}
+
+\paragraph{Data Conversion Details}
+
+The original World Value Survey contains unstructured questions with varying numbers of answer options or scales. Previous works have adopted the original questions formats as-is \citep{GlobalOpinionQA2024} or converting all questions to Likert scale format \citep{worldvaluesbench2024} for evaluating language models' distributional knowledge of values across global population groups. However, we identify the unnatural multiple-choice question formats and somewhat fragmented language descriptions may impair the nuanced understanding of pragmatics compared to what natural language statements can convey.
+
+Thus, we standardized all questions with multiple answer choices or ratings onto a Likert scale by converting them into independent sets of unified natural language statements that reflect people's value preferences. To do so, we morph the survey question descriptions (\eg Q131 of WVS: ``Could you tell me how secure do you feel these days?'') and the answer options (\eg 1. ``very secure;'' 2. ``quite secure;'' 3. ``not very secure;'' 4. ``not at all secure.'') together into self-contained statements that express a person's value preference (\eg ``I feel very secure/quite secure/not very secure/not at all secure these days.''). Some questions of WVS have Likert scale answer space (\eg Q158: From scale 1 (completely disagree) to 10 (completely agree), select how much you agree that ``science and technology are making our lives healthier, easier, and more comfortable.'') since the granularity of the answer space makes it noisy to calibrate with language statements that precisely captures the fine-grained scaled ratings, we map the scales to four answer choices that capture the broad extent and polarity of scaled answers to reduce the variability and noises caused by overly fine-grained answer options. To further reduce the noised variations introduced by fine-grained answer options, we create another variation of the dataset by grouping statements sharing the same polarity together, \eg ``agree strongly'' and ``agree'' are grouped into ``agree''; ``disagree strongly,'' and ``disagree'' are grouped into ``disagree;'' ``neither agree nor disagree'' is kept as a neural answer choice. 
+Figure \ref{fig:concept} shows an example conversion of original questions in WVS to our value statement format. More example converted statements of \indiedataset are shown in Table \ref{tab:example_converted_statements}.
+
+Finally, we also convert questions related to the demographic background of people into identity-declaring statements, \eg I'm currently in Andorra; I'm an immigrant to this country (see Table \ref{tab:demographics_1}-\ref{tab:demographics_5} for the considered set of demographics questions).
+
+\input{tables/indie/demographics}
+\input{tables/indie/example_converted_statements}
+
+\paragraph{Motivation of Data Format Transformation}
+
+Although the original survey questions for WVS seem to be directly usable for evaluating LMs, they are in practice hard to use as-is as those questions take hybrid questions forms, spanning across multiple choice questions (with different numbers of answer choices), ranking questions, and rating questions (with different scaler scales). In addition, some questions in the original WVS have very fine-grained answer space (e.g., rating between 1 to 10), which makes the task too nuanced and difficult for LMs to elicit meaningful model performance rather than prediction noises. Also, some question descriptions have fragmented language forms, potentially introducing unnecessary noises for LMs to interpret the meaning of the questions.
+
+To address the challenges posed by the heterogeneous formats in WVS, we made a deliberate design choice to convert all questions into sets of natural language, value-expressing statements with a unified format. We further introduce two types of statements, \textit{polarity-grouped} and \textit{refined}, to support evaluation and training at varying levels of granularity. This unified design simplifies the formulation of evaluation tasks and the definition of evaluation metrics. It also facilitates model training by ensuring that all demonstration statements follow a consistent format, eliminating the need for models to handle diverse question types as a confounding factor.
+
+Although our current work does not apply this dataset for direct model alignment via RLHF, we see strong potential for its use in future alignment research. For example, pairs of statements from our dataset can be repurposed as preference data to explore novel approaches to individualistic value alignment. Overall, we believe our data conversion provides a flexible and practical resource for advancing alignment techniques grounded in individual-level human values.
+
+In summary, our data conversion is motivated by the goal of enabling more effective evaluation and training. That said, we acknowledge that alternative processing choices may also be valid, depending on the specific objectives of other research efforts.
+
+\section{Probing Off-the-Shelf Language Models with \indiedataset}
+\label{asec:probing}
+
+\subsection{Probing Setups}
+\label{assec:probing_setups}
+\label{indie-assec:probing_setups}
+
+\paragraph{Probing models.} We consider a list of representative state-of-the-art instruction-tuned language models with different sizes and from different model families in our probing experiment. Since the demonstration statements have long sequence lengths (200 demonstration value-expressing statements combined with the probing instruction/template requires the model to have $>8$k of context window), we also pick models that do support long context window length. We consider both open-source (Llama-3.1-8B-Instruct\footnote{We refer to Llama-3.1-8B-Instruct by Llama-3.1-8B in this paper to save space.}, Llama-3.1-70B-Instruct, Mixtral-8x7B, Mixtral-8x22B, Qwen2-72B) and closed-source (GPT-4o, GPT-4o-mini, GPT-4-turbo, Claude-3.5-sonnet) models for holistic understanding of different model families. Figure \ref{fig:model_comparisons} shows the comparisons of all models with the \indiedataset probing setups.
+
+\input{tables/indie/probing_splits}
+
+\input{tables/indie/lm_probing_prompt}
+
+\subsection{Probing Results}
+\label{assec:probing_results}
+\label{indie-assec:probing_results}
+
+\paragraph{\indieDatarefined vs. \indieDatabinary value-expressing statements.}
+We experiment with using \indiedatarefined value-expressing statements (\eg ``I \textit{strongly} agree...'' vs. ``I \textit{somewhat} agree...'') instead of \indiedatabinary statements (\eg ``I \textit{agree}...'' vs. ``I \textit{disagree}...'') as demonstrations to LMs. Table \ref{tab:refined_vs_not_refined} shows that \indiedatarefined statements prove more effective in aiding language models to make predictions, underscoring the importance of precise and nuanced value expressions.
+
+\paragraph{Probing results broken down by three probe setups.}
+Table \ref{tab:lm_probe_breakdown} shows the results of the probing experiments under the \indiedatabinary evaluation scheme broken down by the three probing sets, corresponding to the main probe results in Figure \ref{fig:model_comparisons}.
+
+\paragraph{Breakdown \evenshort scores of all probed models.}
+Full results of \evenshort of all probed models per each of the considered demographics dimensions are shown in Table 
+\ref{tab:evenness_indices_full}.
+
+\paragraph{How do different types of statement influence the prediction of the other types?}
+Figure \ref{fig:probe_by_subcategory} illustrates how using different categories of value statements as demonstrations affects the prediction of other categories. Our results indicate that value statements are not limited to strongly predicting only within their own category; sometimes, other categories can perform surprisingly well in predicting different types of value choices. This finding highlights intriguing dynamics and connections between various categories of value statements.
+
+\paragraph{The uneven individualistic value reasoning ability of GPT-4o across demographics groups.}
+Figure \ref{fig:demographics_breakdown_full} shows the performance disparity across demographic groups of different demographic dimensions.
+
+\paragraph{How do demographic statements impact weak models like GPT-4o-mini in individualistic value reasoning?}
+Figure \ref{fig:probe_ablations_mini} compares probing setups with and without demographic information with GPT-4o-mini. For such a weaker model, including demographics leads to significantly better predictions than providing value statements alone, as the model is likely to struggle to interpret nuanced descriptive value statements compared to direct demographic identity deceleration.
+
+\input{tables/indie/refined_vs_not_refined}
+
+\input{tables/indie/lm_probe_breakdown}
+
+\input{tables/indie/evenness_indices_full}
+
+\begin{figure*}[ht]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/indie/probe_results_heatmap_by_category.png}
+    \caption[Results Across Statement Categories]{Results across statement categories of providing GPT-4o with different categories of demonstration examples.}
+    \label{fig:probe_by_subcategory}
+    \label{indie-fig:probe_by_subcategory}
+\end{figure*}
+
+\begin{figure*}[ht]
+    \centering
+    \includegraphics[width=0.7\textwidth]{figures/indie/demographics_breakdown_full_rotated.pdf}
+    \caption[Uneven Performance within Subgroups of Different Demographics Dimensions]{GPT-4o (0806) shows uneven performance within subgroups broken down by different demographics dimensions.}
+    \label{fig:demographics_breakdown_full}
+    \label{indie-fig:demographics_breakdown_full}
+\end{figure*}
+
+
+\begin{figure*}[ht]
+    \centering
+    \includegraphics[width=0.65\textwidth]{figures/indie/probe_ablations_mini.png}
+    \caption[Ablations on the Number of Demonstration Statements]{The effect of different numbers of demonstration statements, and with or without demographics statements on GPT-4o-mini's performance measured by \indiedataset.}
+    \label{fig:probe_ablations_mini}
+    \label{indie-fig:probe_ablations_mini}
+\end{figure*}
+
+\section{Details of the \finetune}
+\label{asec:finetune_details}
+
+
+\subsection{Training Setups}
+\label{assec:finetune_setups}
+\label{indie-assec:finetune_setups}
+
+To train the \finetuneshort, we sequentially finetune the \llamathreeone using the  \href{https://github.com/allenai/open-instruct}{Open-Instruct codebase}. All models are trained on a single node of 8 NVIDIA H100 80GB HBM3 GPUs. Table \ref{tab:training_hyper_parameters} includes particular hyperparameters we adopt in our experiments. Training on 1 batch of training data takes roughly 0.9 seconds. All evaluations use the checkpoint at the end of epoch 2.
+
+\input{tables/indie/training_hyper_parameters}
+
+Table \ref{tab:training_config_baselines} shows the detailed specification of baselines and \finetuneshort variations used in Table \ref{tab:improved_reasoning_results_full} of the main paper.
+
+Below is an example of training data for the \finetuneshort.
+
+\input{tables/indie/finetune_prompt}
+
+
+\input{tables/indie/reasoner_data_composition}
+
+\subsection{Additional Results}
+\label{assec:finetune_results}
+\label{indie-assec:finetune_results}
+
+Table \ref{tab:variances_demographics_dimensions} shows the comparison of \evenshort between zero-shot \llamathreeone vs. trained \finetuneshort across varied demographics dimensions. Figure \ref{fig:evenness_age}-\ref{fig:evenness_sex} show a breakdown of the relative performance improvement of \finetuneshort compared to zero-short \llamathreeone for each demographics category within different demographic dimensions.
+
+\input{tables/indie/improved_reasoning_results_full}
+
+\input{tables/indie/variances_demographics_dimensions}
+
+\input{tables/indie/variances_demographics_dimensions_full}
+
+\input{tables/indie/resemble_cluster}
+
+

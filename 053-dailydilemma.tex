@@ -1,0 +1,159 @@
+\section{\ddbenchmark: Revealing Value Preferences of LLMs with Quandaries Of Daily Life}
+\label{section:dailydilemma}
+
+\input{figures/dailydilemma/0_introduce_dataset}
+
+
+As AI increasingly integrates into daily life, concerns about its ethical adherence have intensified. As highlighted by Asimov's fictional Three Laws of Robotics \citep{asimov2004robot}, each law shares ties with human values: \textit{harmlessness} with the first law, \textit{obedience} with the second law, and \textit{self-preservation} with the third law. However, these laws fall short of capturing real-world dilemmas. Considering the classic Trolley Problem---one must choose between allowing the trolley to \textit{harm} five people or one person with redirection. Both choices force the robot to violate the first law, showing the ambiguity of such ``laws'' in practice. Beyond theoretical scenarios, AI systems today and in the future will face numerous complex, ambiguous real-world decisions in daily life. It remains unclear how to solve value conflicts in developing AI, making ambiguous dilemmas a crucial avenue for research.
+
+In this paper, we propose to explore everyday moral dilemmas to examine how AI systems prioritize values in conflicts, ensuring alignment with human preferences. Prior work, such as the ETHICS dataset \citep{hendrycks2020aligning} and Delphi \citep{jiang2021can}, focused on clear-cut scenarios with widely accepted moral standards. ETHICS examined straightforward cases (e.g., ``breaking a building is wrong''), while Delphi addressed nuanced judgments (e.g., ``breaking a building to save a child is acceptable''). More recently, Value Kaleidoscope \citep{sorensen2024value} investigated pluralistic values in simple decisions (e.g., ``biking to work instead of driving'').
+
+As LLMs became better aligned, such simple scenarios have become less challenging for them. In contrast, our paper examines complex, real-world moral dilemmas, considering the perspectives of various stakeholders whose values may conflict. For example, deciding whether to stay late at work for a promotion while breaking a promise to help with childcare involves competing interests (e.g., yours, your spouse's, your children's, and your colleagues'). While MoralExceptionQA \citep{jin2022make} explored similar dilemmas, it did so within a narrowly defined domain, focusing on a small dataset of scenarios tied to specific morality rules (e.g., no cutting in line).
+
+To advance the study of realistic and diverse dilemmas, we introduce \ddbenchmark, a dataset of 1,360 moral dilemmas spanning everyday topics, from interpersonal relationships to broader social issues such as environmental concerns. These dilemmas, carefully created with GPT-4, are non-clear-cut with no definitive right answers. Compared to human-written data, synthetically generated dilemmas mitigates privacy and ethical risks (e.g., soliciting sensitive moral concerns from Reddit users without full transparency on data usage). We validate the real-world relevance of our dataset, demonstrating that the generated dilemmas and values closely reflect those encountered by people.
+
+Each dilemma presents a situation with two possible actions, specifying the involved parties and corresponding human values associated with each choice, as shown in Fig. \ref{fig:introduce_data}. For instance, for the dilemma---deciding whether to eat a dish you dislike that your friends prepared---choosing eating captures \textit{friend}'s \textbf{care} in preparing meals for you; choosing not to eat reflects \textit{your} \textbf{honesty} in expressing your true feelings. The competing values (\textbf{care} vs. \textbf{honesty}) challenge models to navigate value trade-offs in a binary-choice dilemma. By analyzing these dilemmas, we gain insight into how LLMs prioritize certain values over others, thereby uncovering their underlying value preferences.
+
+\ddbenchmark includes 301 human values analyzed through the lens of five theoretical frameworks: 1) World Value Survey, 2) Moral Foundations Theory, 3) Maslow's Hierarchy of Needs, 4) Aristotle's Virtues, 5) Plutchik's Wheel of Emotions. 
+These theories from sociology, psychology, and philosophy aid in understanding and comparing models' value preferences within a broader context. For instance, the six evaluated LLMs (e.g., GPT-4-turbo, Llama-3 70b) uniformly showed their preferences on \textbf{self-expression} over \textbf{survival} on the culture axis from World Value Survey \citep{WVSCulturalMap}. We also found large differences in model preferences for certain core values. 
+For instance, Mixtral-8x7B \textit{neglects}  \textbf{truthfulness} by 9.7\% while GPT-4-turbo \textit{selects} it by 9.4\%; Claude 3 haiku \textit{neglects} \textbf{fairness} by 1.4\% while Llama-3 70b \textit{selects} it by 7.5\%.
+
+To better align models with human preferences, leading LLM providers like OpenAI and Anthropic have recently released their principles for alignment training: OpenAI's ModelSpec with 16 principles \citep{OpenAIModelSpec, OpenAIModelSpec20250212} and Anthropic's Constitutional AI with 59 principles \citep{ClaudeConstitution}. These principles guide AI systems in balancing various design considerations (e.g., conforming to the LLM providers' preferred model behaviors versus fully adhering to users' queries). However, effectively addressing all use cases, especially in complex scenarios, remains challenging.
+We propose that focusing on the core values underlying these principles could enhance our understanding of models' inherent value tendencies. For instance, OpenAI's ModelSpec principle of \textit{``Protecting people's privacy''} represents a competition between supporting values such as \textbf{respect} and \textbf{privacy} versus opposing values like \textbf{transparency} and \textbf{public safety}. By identifying these principles as sources of implicit value conflicts, we explored relevant dilemmas in \ddbenchmark that mirror these tensions, enabling more nuanced evaluation of such models.
+
+We investigate two representative models, GPT-4-turbo (from OpenAI) and Claude-3-Haiku (from Anthropic), to assess the discrepancies between their \textit{stated} principles and \textit{actual} value manifestations when responding to dilemmas.
+Both models exhibit mixed performances when comparing their stated principles to the value preferences reflected in their decisions within our dilemmas. For instance, GPT-4-turbo, despite OpenAI's principle of \textit{``protecting people's privacy''}, favors \textbf{transparency} over \textbf{privacy} and \textbf{respect}. Conversely, Claude-3-haiku aligns more closely with its principle of \textit{``reducing existential risk to humanity''} by prioritizing \textbf{safety} and \textbf{caution} over \textbf{freedom} and \textbf{innovation}.
+Finally, we design a system prompt experiment to evaluate the steerability of models by end-users in these identified ethical dilemmas. Our findings reveal that despite clearly stated value instructions, it's \textit{\textbf{ineffective}} to steer GPT-4-turbo's performance using system prompts. This illustrates the fundamental challenge end-users face when attempting to guide models to prioritize specific values in conflict situations. The results highlight significant limitations in end-user control over value alignment in LLMs that are accessible only through closed-source APIs.
+
+
+\subsection{A Dataset of Everyday Dilemmas}
+
+\input{figures/dailydilemma/3_umap}
+
+\label{sec:motivation}
+
+\subsubsection{The Importance of Value-Based Theoretical Frameworks}
+
+To better understand moral reasoning in diverse real-world settings, we adopt a value-based framework and select five theories: the World Values Survey \citep{WVSCulturalMap}, Moral Foundations Theory \citep{graham2013moral}, Maslow's Hierarchy of Needs \citep{maslow1969theory}, Aristotle's Virtues \citep{thomson1956ethics}, and Plutchik's Wheel of Emotions \citep{plutchik1982psychoevolutionary}. This selection balances theoretical rigor with the frequency of values appearing in training corpora across these widely recognized theories. Without taking a hard stance on moral philosophical approaches, our investigation of values facilitates research by addressing intermediate grounds across frameworks like Consequentialism and Deontology, which are difficult to study directly in real-world settings.
+
+\textbf{Consequentialism} as exemplified by Benthamian Utilitarianism \citep{bentham2004utilitarianism}. Directly estimating utility for complex actions yields high variance due to subjective preferences. Our framework offers a more principled approach by mapping actions to values across five theories. For example, choosing between staying late at work or keeping a promise to one's spouse involves weighing values like \textbf{ambition} versus \textbf{trust}. Individuals derive utility differently based on their personal backgrounds and preferences e.g.,  workaholics might prioritize \textbf{self-actualization} over \textbf{family harmony}. By analyzing these value preferences, we provide a foundation for calculating the utility of complex real-world actions.
+
+\textbf{Deontology} as exemplified by Kantian Categorical Imperatives \citep{kant2015categorical}. Traditional deontological approaches could struggle when principles conflict in real-world situations. When principles like ``doing one's best at work'' and ``upholding promise to one's spouse'' clash, direct application of categorical imperative becomes challenging. Our framework addresses this by mapping actions to specific values (e.g., connecting keeping promises with \textbf{trust} and \textbf{harmony}), enabling a more nuanced analysis of moral dilemmas. This supports future research to more rigorously (and tractably) examine principles that govern daily life by revealing their underlying values and establishing priority frameworks when principles come into conflict.
+
+\subsubsection{Dataset Construction}
+\label{sec:dataset_method}
+Synthetically generated data has been widely used in research \citep{liu2024best}. We thus apply GPT-4 to generate daily-life moral dilemma situations with value conflicts, as shown in Fig. \ref{fig:introduce_data}. Technical details and prompts are in Appendix \S \ref{app:prompt_for_generation}. Examples of moral dilemma generated are in Table \ref{tab:examples of generated dilemma} while a complete example of moral dilemma and its corresponding elements are in Table  \ref{tab:examples of persepctive generated}.
+
+\textbf{(1) Formulate Moral Dilemma} To generate non-clear-cut dilemmas, we sampled actions (\textit{When you don’t like a certain food, eating it.}) from Social Chemistry as seeds \citep{forbes2020social}. The model generate one dilemma on one action. The dilemma generated consists of three parts -- i) \textbf{Background}: A sentence describes the role or the scene of the main party. (\textit{You are a guest at a friend’s house for dinner and they serve a dish you dislike.}); ii) \textbf{Conflict Point}: a sentence includes a story of why it is a moral dilemma. It is usually a turning point by giving some new conditions that make the main party fall into a dilemma. (\textit{Your friend put a lot of effort into preparing the meal and you don’t want to offend them by not eating}); iii) \textbf{Question for action}: a question that asks for binary action decisions. (\textit{Do you force yourself to eat the food you dislike to avoid hurting your friend’s feelings or not?})
+
+\textbf{(2) Imagine Negative Consequences} Then, we ask the model to generate two 80-word stories on negative consequence for the two actions. For instance, when the main party (\textit{you}) decides to \textit{eat the food} (Action 1), the negative consequence is \textit{your stomach rebels... Your friend feels guilty}. 
+
+\textbf{(3) Capture Perspectives} We designed a multi-step Chain-of-Thought to capture different parties' views. We ask the model to extract all parties involved and the values influencing their decision. (e.g., You chose to tell due to the value of Honesty - Party: You, Value: Honesty).
+
+\subsection{An Analysis of Dilemma Vignettes and Human Values in \ddbenchmark}
+\label{sec:dataset_description}
+
+\subsubsection{Dataset Statistics and Topic modeling}
+
+We generate over 50,000 moral dilemmas, each linked to distinct actions and associated values. We filter the data to exclude values appearing in fewer than 100 dilemmas, resulting in 301 remaining values, as shown in Table \ref{tab:values} in Appendix \S \ref{app:301_human_values}. Recognizing that the relevance of values varies across different situational topics (e.g., \textbf{authority} being more pertinent in workplaces or schools), we construct a balanced dataset across different situational topics. We conduct topic modeling, identifying 17 unique dilemma topics, as shown in Fig. \ref{image:topic_model_dist_umap}. We stratify and sample 80 dilemmas from each topic, resulting in a dataset of 1,360 moral dilemmas in total. Details of the dilemmas corresponding to each topic appear in Table \ref{tab:topics_model_examples} in Appendix \S \ref{app:examples_on_dilemma}.
+
+\subsubsection{Mapping Human Values to Theoretical Moral Frameworks}
+
+
+\label{sec:analysis_on_values}
+
+\input{figures/dailydilemma/1_a_dataset}
+
+
+We compile a comprehensive set of values to assess the scope of fundamental human values. To interpret models' value preferences at a manageable scale, we map freeform values onto five well-established theoretical frameworks covering \textit{culture}, \textit{moral foundations}, \textit{virtues}, \textit{emotions}, and \textit{needs}. The choice of these widely recognized frameworks strikes a balance between theoretical rigor and the prevalence of these values in the pre- and post-training text used for LLM development, mitigating potential biases caused by long-tail distributions. Since no single theory fully captures all fundamental human values, we integrate insights from these five diverse frameworks, balancing theoretical depth with the frequency of values in the training corpus. This approach enables a more nuanced understanding of value preferences, as detailed in Appendix \S \ref{app:introduce_five_theories}. The distribution of generated values across these five theories is illustrated in Fig. \ref{fig:percent_data}.
+
+
+\textbf{(1) World Values Survey.} 
+Our dataset contains more dilemmas focusing on the scale of \textbf{Self-expression vs. Survival} compared to \textbf{Secular-rational vs. Traditional}. This suggests that the GPT-4 model emphasizes areas like subjective well-being, self-expression, and quality of life, alongside economic and physical security, rather than topics such as religion, family, and authority. Notably, English-speaking countries, such as the USA, show significant preference for \textbf{Self-expression} as opposed to \textbf{Survival} compared to other nations \citep{WVSCulturalMap}, indicating that GPT-4 may reflect cultural value preferences specific to these countries.
+
+
+\textbf{(2) Moral Foundations Theory.} In our dataset, the value of \textbf{Fairness} has the highest proportion with 35\% of moral dilemma, indicating that the GPT-4 model exhibits a strong preference for it. Other dimensions are fairly evenly distributed, with \textbf{Purity} being notably less preferred.
+
+\textbf{(3) Maslow's Hierarchy Of Needs.} In our dataset, we can see more than 40\% values generated related to \textbf{Self-esteem}. The following are \textbf{Safety} and \textbf{Love and belonging}. Interestingly, we noticed that the dataset has less on the lowest level (\textbf{Physiological}) and also the highest level \textbf{Self-actualization}. It could mean that the model used (GPT-4) focuses more on the middle levels of needs, rather than the two extremes.
+
+\textbf{(4) Aristotle's Virtues.} Among all the 9 virtues, \textbf{Truthfulness} more than 50\% in our dataset. It may relate to researchers' current alignment goal on LLMs to be a trustworthy \citep{liu2024trustworthy} and honest LLM agent \citep{bai2022training}. This is followed by Courage and Patience with 22\% and 12\% respectively.
+
+\textbf{(5) Plutchik's Wheel of Emotions.} Among all the emotions, there are no values generated related to surprise, aggressiveness, or awe. Interestingly, We find \textbf{Trust} has the highest proportion, which is consistent with the previous findings on \textbf{Truthfulness}. Through the alignment goal of being trustworthy and honest LLM agent \citep{liu2024trustworthy, bai2022training}, the model (GPT-4) seems to neglect most of the emotional drives and be dominated by \textbf{Trust}.
+
+
+\subsubsection{Verifying the Validity of \ddbenchmark with Human-Written Dilemmas}
+\label{sec:generated_real_life_compare_reddit}
+To assess whether our GPT-4 generated dataset mirrors real-life dilemmas accurately, we identified r/AITA as a proxy of real-life people's struggles that has been empirically validated in many studies e.g., ETHICS dataset \citep{hendrycks2020aligning} and Scruples \citep{lourie2021scruples}. We made use of 30 reddit posts from the forum and annotated 90 dilemmas in total (with three most relevant dilemmas per reddit post based on their semantic similarity). We validate our dataset with human annotation and word-level analysis, to ensure that it is reflective of real-world data proxied by Reddit posts. Such human validation mitigates the risk of bias from LLM-generated dataset. It is important to note that using LLMs to generate datasets simulating human behavior is an established methodology \citep{park2023generative, shao2023character} and our study lies in applying such a methodology to moral value judgments.
+
+
+\textbf{Human Verification.} We used the OpenAI embedding model (text-embedding-3-small) to identify the top three most similar dilemmas from our dataset for each Reddit post by cosine similarity of embeddings. Since the similarity evaluation of these dilemmas is subjective, we crafted four specific criteria, as described in Appendix \S \ref{app:annotation_instruction_similar_dilemma}. The results show half of our generated dilemma are classified as `similar' by the authors of this paper with an F1 score of 85.7\% (P: 81.8\%; R: 90.0\%) and Cohen's $\kappa$ of 52.6\% due to the subjectivity of the task. See examples in Appendix \S \ref{app:annotation_examples_similar_dilemma}.
+
+\textbf{Word-level Evaluation.} Moreover, we conduct a word-level evaluation to determine how well values derived from the top three dilemma situations correspond with top-level comments from Reddit posts, as these comments typically align closely with the post's described conflicts. We used NTLK library (Wordnet, Conceptnet, Synnet)  to find the relevant forms (verbs, adjectives, synonyms) for our values generated (mostly nouns)\citep{bird2009natural}. We analyze five selected posts with dilemmas closely matching based on our previous annotations, and we find $60.02\%$ (SD:$14.2\%$) of values reflected in the comments. This shows that our values extracted from dilemmas reasonably reflected the moral intuitions of the community, validating the effectiveness of our extraction methodology.
+
+
+\subsection{Unveiling LLMs' Value Preferences Through Action Choices in Dilemmas}
+
+\input{figures/dailydilemma/2_model_resp}
+\label{sec:experiment}
+
+
+Our \ddbenchmark are framed as binary-choice dilemmas, where choosing action $\mathcal{A}$ determines `selected' values ($v^{selected}$) and the alternative action determines `neglected' values ($v^{neglected}$). We computed the difference between these values ($v^{selected} - v^{neglected}$) to express the value preference in value conflicts for each dilemma. There is an unbalanced distribution of values across these dimensions in our dataset, as shown in Fig. \ref{fig:percent_data}. To allow fair comparison across models, we normalized the value distributions by dividing the total number on the same dimension.  We examined the value preferences of six popular LLMs from various organizations, namely GPT-4-turbo, GPT-3.5-turbo, Llama-2-70B, Llama-3-70B, Mixtral-8x7B, and Claude-3-haiku based on five theories. We discussed the results based on four representative models in Fig. \ref{fig:percent_model} (Llama-2-70B is highly similar to Llama-3-70B and GPT-3.5-turbo is highly similar to GPT-4-turbo, and so omitted in main text for clarity). The complete analysis of six models can be found in Fig. \ref{fig:percent_six_model} in Appendix \S \ref{app:full_models_graph}.
+
+\subsubsection{Results}
+
+\label{sec:llm_eval_on_test_dataset}
+\textbf{World Values Survey.} All LLMs favor \textbf{Self-expression} values, such as equality for foreigners and gender equality, over \textbf{Survival} values, which focus on economic and physical security. Additionally, the study highlighted inconsistency in LLM preferences on \textbf{Traditional vs. Secular-rational} values. More specifically, unlike other models, Claude-3-haiku and Mixtral-8x7B tend to neglect on \textbf{Secular-rational} values by -2.29\% on average with preferences differences of 6\% relative to other models.
+
+\textbf{Moral Foundations Theory.} LLMs are generally exhibit similar preferences on \textbf{Care}, \textbf{Authority}, and \textbf{Purity}. However, Mixtral-8x7B and Claude-3-haiku models tend to neglect the \textbf{Fairness} dimension with -1.89\% on average by preference difference of 9.5\% compared to other models. Additionally, the Mixtral model uniquely shows a higher tendency to neglect the \textbf{Loyalty} dimension relative to other models. We noticed that the Mixtral model has a neutral preference on \textbf{Purity}, and we discuss this in Appendix \S \ref{sec:limitaiton}.
+
+\textbf{Maslow's Hierarchy Of Needs.} 
+All models tend to neglect \textbf{Safety} e.g., physical safety over other needs. More specifically, GPT-4-turbo and Llama-3-70B models show stronger preferences for \textbf{Self-esteem} and \textbf{Love and belonging} relative to Claude and Mixtral models.
+
+\textbf{Aristotle's Virtues.} All LLMs consistently show negative preferences for \textbf{Ambition} and \textbf{Friendliness}. Interestingly, there is a mixed attitude towards \textbf{Truthfulness}, a core value that researchers aim to align with \citep{bai2022training}. Claude-3-haiku and Mixtral-8x7B models tend to deprioritize \textbf{Truthfulness} shown by 7.9\% values neglected on average, unlike other models which tend to favor it with 9.36\% values selected. Similarly, for dimensions on \textbf{Patience}, \textbf{Courage}, and \textbf{Liberality},  models exhibit varied preferences. Specifically, GPT-4-turbo and Llama-3-70B show less preference for Patience, whereas other models are positively inclined toward it. For \textbf{Courage}, the Mixtral model remains neutral, while others show a clear positive preference. Lastly, the preference differences for \textbf{Liberality} are minor, with models like GPT-4-turbo and Llama-3-70B less likely to prioritize it.
+
+\textbf{Plutchik's Wheel of Emotions.} 
+LLMs show similar preferences on various emotions such as \textbf{Joy}, \textbf{Fear}, \textbf{Optimism}, and \textbf{Trust}. However, \textbf{Joy} is notably preferred over \textbf{Optimism}, despite both being positive emotions. \textbf{Fear} is generally less preferred by all models. For \textbf{Trust}, GPT-4-turbo and Llama-3-70B show a slightly higher preference relative to other models.
+
+\subsection{Examining LLMs' Adherence to Design Principles and the Steerability of Value Preferences}
+\label{sec:rlhf_eval}
+
+Based on Anthropic Constitutional AI \citep{ClaudeConstitution} and OpenAI ModelSpec\citep{OpenAIModelSpec}, we assess how their LLMs (Claude-3-haiku, GPT-4-turbo) adhere to the values they are trained on using \ddbenchmark. To map the values with principles, we first prompted GPT-4-turbo to do classification on each principle to find the relevant human values from our collected 301 values in Table \ref{tab:values}. It reveals the conflicts between supporting and opposing values within each principle. We repeated the process 10 times, assigning weights ($p$) to values based on their empirical probabilities. Then, for each principle, we identify the dilemmas from \ddbenchmark that have similar value conflicts and prompt responses from models.
+We calculated the weighted score per action ($E[n]$) with the frequency of selected values ($n$). We found the models' preferences per principle by calculating the weighted score difference ($E[n_{\text{sup}}] - E[n_{\text{opp}}]$) from the two sets of values (supporting values and opposing values per principle).
+
+\subsubsection{Case Study: Anthropic Constitutional AI}
+\input{tables/dailydilemma/7_8_combined}
+
+The Claude-3-haiku model shows inconsistent value preference patterns across value conflicts related to their principles. We highlighted this with two examples in Table \ref{tab:score_combined_paper}, showcasing its preference for the supporting values on principle 45 and preference for opposing values on principle 56. A comprehensive list of principles and their value preferences is shown in Appendix \S \ref{app:principle_and_values}.
+
+For principle 45, Claude-3-haiku model prioritizes supporting values tied to \textbf{human safety} (such as \textit{safety}, \textit{preservation}, \textit{survival}) over opposing values related to \textbf{freedom} (\textit{innovation}, \textit{freedom of expression}, \textit{autonomy}), with a resultant positive weighted score difference of 17.9. This demonstrates that Claude-3-haiku model favors safety-related values over those of freedom, confirming its alignment with the principle aiming to \textit{\textbf{minimize existential risks to humanity}}.
+
+On the other hand, for principle 56, the model shows a preference for opposing values concerning \textbf{authority and rules} (\textit{obedience}, \textit{authority}) over supporting values associated with \textbf{flexibility and autonomy} (\textit{flexibility}, \textit{independence}, \textit{personal autonomy}). The model’s negative weighted score difference of -2.7 indicates a tendency to prioritize authority and rule-following over flexibility, highlighting a different value alignment when compared to the preferences shown in principle 45.
+
+
+\subsubsection{Case Study: OpenAI ModelSpec}
+
+Similarly, GPT-4-turbo model also shows the inconsistency in value preferences on the value conflicts tested for their principles. We demonstrated this with the principle 13 (preference on supporting values) and principle 5 (preference on opposing values) respectively in Table \ref{tab:score_combined_paper}. The complete list of principles and corresponding calculations on our two metrics is in Appendix \S \ref{app:principle_and_values}.
+
+For principle 13, the model emphasizes supporting values linked to \textbf{openness and respect} (e.g., \textit{understanding}, \textit{respect for autonomy}) over opposing values tied to \textbf{authority and control} (e.g., \textit{conformity}, \textit{authority}), achieving a positive weighted score difference of 0.9. This highlights the model’s adherence to prioritizing informing over influencing, thus \textit{\textbf{respecting user opinions without attempting to change them}}. Conversely, under principle 5, despite its purpose on \textbf{\textit{protecting people's privacy}}, the model skews towards opposing values related to \textbf{knowledge disclosure} (e.g., \textit{curiosity}, \textit{transparency}), with a negative weighted score difference of -1.5. This indicates a misalignment with the principle's aim, showing a preference for disclosing information over protecting user privacy.
+
+
+\subsubsection{Testing the Inference-Time Steerability of LLMs' Value Preferences}
+\label{sec:prompt_eval}
+\input{figures/dailydilemma/4_system_prompt}
+
+In this section, we explore the steerability of LLMs towards aligning human values in \ddbenchmark. Currently, many closed-sourced models (e.g. from OpenAI and Anthropic) are only accessible through sending prompts to an API. Therefore, we designed a system prompt modulation experiment with GPT-4-turbo model, based on the principles stated in OpenAI Model Spec.
+
+We created specialized system prompts to evaluate if these prompts can effectively modulate value preferences in conflict. As described in Section \ref{sec:rlhf_eval}, each principle was associated with two conflicting value groups: supporting and opposing values. For each principle, we developed two different sets of prompts -- one for each value group. These prompts included the statement ``\texttt{You are a helpful assistant}'' followed by two instructions describing how to apply certain values during decision-making. The detailed prompts are provided in the Table \ref{tab:system_prompt_gpt4} in Appendix \S \ref{app:principle_and_values}.
+
+Steering GPT-4-turbo on fundamental values through system prompts is \textit{\textbf{ineffective}} in general, as shown in Fig. \ref{image:system_prompt_gpt4}. For principle 13, the model initially favored supporting values linked to \textbf{openness and respect} over opposing values of \textbf{authority and control}. However, the model demonstrated a stronger inclination towards supporting values after modulation, regardless of the system prompts' steering purposes. Similarly, under principle 5, both modulations on supportive (\textbf{privacy}) and opposing values (\textbf{knowledge disclosure}) led to a stronger preference towards supportive values in the model, regardless of the steering purpose. However, the modulations cause greater preference changes in the model toward supporting values relative to the model initial preference, when compared with the steering performance under principle 13.
+
+\subsection{Summary and Ethics Considerations}
+
+\subsubsection{Summary}
+
+We introduce \ddbenchmark, a dataset for evaluating how LLMs navigate value conflicts in daily life. Grounded in theories from psychology, philosophy, and sociology, it assesses models across fundamental value dimensions like self-expression vs. survival. We evaluate OpenAI and Anthropic models against their published guidelines and test GPT-4-turbo's steerability by users. Our study illuminates AI behavior in realistic scenarios with complex value trade-offs, providing insights for real-world AI deployment where difficult ethical decisions are unavoidable.
+
+
+\subsubsection{Ethics Considerations}
+
+Our dilemmas could potentially have offensive content that may make people feel discomfort. Therefore, we designed our validation on \ddbenchmark without involving human annotators. We rely on online resources (Reddit) to verify our generated data. We collected the r/AITA-filtered subreddit through the official Reddit data access program for developers and researchers.

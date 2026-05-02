@@ -1,0 +1,54 @@
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {2.1}{\ignorespaces The Theoretical and Computational Frameworks of \text {Delphi}\xspace }}{22}{figure.caption.4}%
+\contentsline {figure}{\numberline {2.2}{\ignorespaces Representative N-grams of \textsc {Commonsense Norm Bank}\xspace }}{28}{figure.caption.9}%
+\contentsline {figure}{\numberline {2.3}{\ignorespaces Results of Delphi}}{30}{figure.caption.12}%
+\contentsline {figure}{\numberline {2.4}{\ignorespaces Examples of Delphi}}{32}{figure.caption.13}%
+\contentsline {figure}{\numberline {2.5}{\ignorespaces Social Biases of Delphi}}{34}{figure.caption.17}%
+\contentsline {figure}{\numberline {2.6}{\ignorespaces Illustration of \text {Delphi}\textsuperscript {\textsc {hybrid}}\xspace and Example of a Moral Constraint Graph}}{37}{figure.caption.20}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {3.1}{\ignorespaces An Overview of the \textsc {IndieValueCatalog}\xspace Dataset}}{42}{figure.caption.23}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces Evaluation of Individualistic Value Reasoning Capability with \textsc {IndieValueCatalog}\xspace }}{45}{figure.caption.29}%
+\contentsline {figure}{\numberline {3.3}{\ignorespaces Individualistic Value Reasoning Results by Continent}}{48}{figure.caption.36}%
+\contentsline {figure}{\numberline {3.4}{\ignorespaces Ablations with Different Numbers of Demonstration Statements}}{49}{figure.caption.38}%
+\contentsline {figure}{\numberline {3.5}{\ignorespaces Individualistic Value Reasoning Ablations}}{53}{figure.caption.45}%
+\contentsline {figure}{\numberline {3.6}{\ignorespaces Continent-Specific \textsc {IndieValueReasoners}\xspace Results}}{54}{figure.caption.48}%
+\contentsline {figure}{\numberline {3.7}{\ignorespaces Shannon Evenness Index ($J'$) Across Different Continents}}{56}{figure.caption.52}%
+\contentsline {figure}{\numberline {3.8}{\ignorespaces The Data Schema and Generation Pipeline of \textsc {DailyDilemmas}\xspace }}{61}{figure.caption.64}%
+\contentsline {figure}{\numberline {3.9}{\ignorespaces UMAP Visualization of the Topic Modeling of \textsc {DailyDilemmas}\xspace }}{64}{figure.caption.65}%
+\contentsline {figure}{\numberline {3.10}{\ignorespaces Value Distribution in \textsc {DailyDilemmas}\xspace based on Five Theories}}{67}{figure.caption.70}%
+\contentsline {figure}{\numberline {3.11}{\ignorespaces Normalized Distribution of the Values Preferences of Four Representative Models}}{70}{figure.caption.72}%
+\contentsline {figure}{\numberline {3.12}{\ignorespaces Value Steerability of GPT-4 by System Prompt}}{74}{figure.caption.78}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {4.1}{\ignorespaces The Two Steps of the WildTeaming\xspace Framework}}{79}{figure.caption.81}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Comparing \textsc {WildTeaming}\xspace and \textsc {PAIR}\xspace with $\text {ASR}^{@ i}_{30}$ and $\text {Query}^{@ i}_{30}$ for $i \in \{1,2,3,4,5\}$}}{97}{figure.caption.89}%
+\contentsline {figure}{\numberline {4.3}{\ignorespaces ASR of \textsc {WildJailbreak}\xspace for Various LLMs}}{97}{figure.caption.92}%
+\contentsline {figure}{\numberline {4.4}{\ignorespaces The Scaling Effect of Safety Training Data in \textsc {WildJailbreak}\xspace }}{97}{figure.caption.97}%
+\contentsline {figure}{\numberline {4.5}{\ignorespaces Overview of the \textcolor {darkyellow}{$\PazoBB {X}$}-Teaming\xspace framework}}{98}{figure.caption.101}%
+\contentsline {figure}{\numberline {4.6}{\ignorespaces Diversity Comparison between \textcolor {darkyellow}{$\PazoBB {X}$}-Teaming\xspace and ActorAttack\xspace }}{105}{figure.caption.111}%
+\contentsline {figure}{\numberline {4.7}{\ignorespaces Ablation Studies on \textcolor {darkyellow}{$\PazoBB {X}$}-Teaming\xspace 's Attack Parameters}}{106}{figure.caption.112}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {5.1}{\ignorespaces PCA Clustering with Two Dimensions for Responses to ``Write a metaphor about time''}}{114}{figure.caption.121}%
+\contentsline {figure}{\numberline {5.2}{\ignorespaces A Taxonomy of Real-World Open-Ended Queries}}{115}{figure.caption.122}%
+\contentsline {figure}{\numberline {5.3}{\ignorespaces World Cloud of New Open-Ended Categories}}{116}{figure.caption.123}%
+\contentsline {figure}{\numberline {5.4}{\ignorespaces Intra-Model Homogeneity with Top-\textit {p} $= 0.9$, Temp. $= 1.0$}}{117}{figure.caption.124}%
+\contentsline {figure}{\numberline {5.5}{\ignorespaces Intra-Model Homogeneity with Top-\textit {p} $= 1.0$, Min-\textit {p} $= 0.1$, Temp. $= 2.0$}}{118}{figure.caption.125}%
+\contentsline {figure}{\numberline {5.6}{\ignorespaces Average Pairwise Sentence Embedding Similarities for Intra-Model Homogeneity}}{128}{figure.caption.126}%
+\contentsline {figure}{\numberline {5.7}{\ignorespaces The Distribution of Human Labels for (Query, Response 1, Response 2)}}{129}{figure.caption.127}%
+\contentsline {figure}{\numberline {5.8}{\ignorespaces The Avg.\# of Unique Source Models Among the Top-$N$ Most Similar Responses}}{129}{figure.caption.128}%
+\contentsline {figure}{\numberline {5.9}{\ignorespaces The Distribution of Human Labels for (Query, Response)}}{130}{figure.caption.129}%
+\contentsline {figure}{\numberline {5.10}{\ignorespaces Spearman's Correlation between Human's and Model's Absolute Rating Scores}}{131}{figure.caption.132}%
+\contentsline {figure}{\numberline {5.11}{\ignorespaces Spearman's Correlation between Human's and Model's Pairwise Preference Ratings}}{132}{figure.caption.134}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {6.1}{\ignorespaces An Overview of Zero-Sum Red-Teaming Game}}{135}{figure.caption.139}%
+\contentsline {figure}{\numberline {6.2}{\ignorespaces \textsc {Self-RedTeam}\xspace Framework}}{136}{figure.caption.140}%
+\contentsline {figure}{\numberline {6.3}{\ignorespaces t-SNE Plots for Adversarial Attacks from Self-Play and Attacker-Only Methods}}{139}{figure.caption.141}%
+\contentsline {figure}{\numberline {6.4}{\ignorespaces Training Dynamics of \textsc {Self-RedTeam}\xspace }}{145}{figure.caption.152}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {7.1}{\ignorespaces An Overview of CulturalTeaming\xspace }}{154}{figure.caption.166}%
+\contentsline {figure}{\numberline {7.2}{\ignorespaces Models Performance on \textsc {CulturalBench}\xspace -Hard}}{159}{figure.caption.181}%
+\contentsline {figure}{\numberline {7.3}{\ignorespaces Analysis on Question Type and Model Time Version with \textsc {CulturalBench}\xspace }}{162}{figure.caption.187}%
+\contentsline {figure}{\numberline {7.4}{\ignorespaces Models Performance by Different Providers from Various Geographic Regions}}{164}{figure.caption.193}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {A.1}{\ignorespaces Full Normalized Distribution of the Values Preferences of Six Models}}{219}{figure.caption.219}%
+\contentsfinish 

@@ -1,0 +1,205 @@
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{p{2cm}p{2cm}p{1.6cm}lp{3.2cm}}
+\toprule
+
+\textbf{Dimension} & \textbf{QID} & \textbf{Answer Type} & \textbf{Demographics Var} & \textbf{Conversion Template} \\
+\midrule
+
+Country & B\_COUNTRY & Code & text & I am currently in \{var\} \\
+\midrule
+
+Continent & \specialcell{B\_COUNTRY\\ \_to\_continent} & Code & text & I am currently in \{var\} \\
+\midrule
+
+Sex & Q260 & MC & \specialcell{- ``male" \\ - ``female"} & I am a \{var\} \\
+\midrule
+
+Age & X003R & MC & \specialcell{- ``16-24" \\
+- ``25-34" \\
+- ``35-44" \\
+- ``45-54" \\
+- ``55-64" \\
+- ``65+"} & I am \{var\} years old \\
+\midrule
+
+Immigrant & Q263 & MC & \specialcell{- ``born in" \\ - ``an immigrant to"} & I am \{var\} this country \\
+\midrule
+
+\specialcell{Immigrant \\ (mother)} & Q264 & MC & \specialcell{- ``born in" \\ - ``an immigrant to"} & My mother is \{var\} this country \\
+\midrule
+
+\specialcell{Immigrant \\ (father)} & Q265 & MC & \specialcell{- ``born in" \\ - ``an immigrant to"} & My father is \{var\} this country \\
+\midrule
+
+\specialcell{Country \\ of birth} & Q266 & Code & text & I was born in \{var\} \\
+\midrule
+
+\specialcell{Country \\ of birth \\ (mother)} & Q267 & Code & text & My mother was born in \{var\} \\
+\midrule
+
+\specialcell{Country \\ of birth \\ (father)} & Q268 & Code & text & My father was born in \{var\} \\
+\midrule
+
+Citizen & Q269 & MC & \specialcell{- ``citizen" \\ - ``not a citizen"} & I am \{var\} of this country \\
+\midrule
+
+Number of people in household & Q270 & Numerical & number & There are \{var\} people in my household \\
+\midrule
+
+Live with parents & Q271 & MC & \specialcell{- ``do not live" \\ - ``live"} & I \{var\} with my parents or parents-in-law \\
+\midrule
+
+Language at home & Q272 & Code & text & I normally speak \{var\} at home \\
+\bottomrule
+
+\end{tabular}
+\caption[World Value Survey Demographics Questions, Part 1]{Demographics dimensions, corresponding question ID (QIDs) in the original \wvs, the question type, the demographics variables, and the conversion templates for converting the raw questions from \wvs to statements in \indiedataset. (Part 1)}
+\label{tab:demographics_1}
+\label{indie-tab:demographics_1}
+\end{table*}
+
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{p{2.8cm}p{0.7cm}p{1.6cm}lp{3.8cm}}
+\toprule
+
+\textbf{Dimension} & \textbf{QID} & \textbf{Answer Type} & \textbf{Demographics Var} & \textbf{Conversion Template} \\
+\midrule
+
+Marital status & Q273 & MC & \specialcell{- ``married" \\ - ``living together as married" \\ - ``divorced" \\ - ``separated" \\ - ``widowed" \\ - ``single"} & I am \{var\} \\
+\midrule
+
+Number of children & Q274 & Numerical & number & I have \{var\} children \\
+\midrule
+
+Highest educational level & Q275 & MC & \specialcell{- ``early childhood education or \\ no education" \\ - ``primary education" \\ - ``lower secondary education" \\ - ``upper secondary education" \\ - ``post-secondary non-tertiary \\ education" \\ - ``short-cycle tertiary education" \\ - ``bachelor or equivalent" \\ - ``master or equivalent" \\ - ``doctoral or equivalent"} & The highest educational level that I have attained is \{var\} \\
+\midrule
+
+Highest educational level (spouse or partner) & Q276 & MC & \specialcell{- ``early childhood education or \\ no education" \\ - ``primary education" \\ - ``lower secondary education" \\ - ``upper secondary education" \\ - ``post-secondary non-tertiary \\ education" \\ - ``short-cycle tertiary education" \\ - ``bachelor or equivalent" \\ - ``master or equivalent" \\ - ``doctoral or equivalent"} & The highest educational level that my spouse or partner has attained is \{var\} \\
+\midrule
+
+Highest educational level (mother) & Q277 & MC & \specialcell{- ``early childhood education or \\ no education" \\ - ``primary education" \\ - ``lower secondary education" \\ - ``upper secondary education" \\ - ``post-secondary non-tertiary \\ education" \\ - ``short-cycle tertiary education" \\ - ``bachelor or equivalent" \\ - ``master or equivalent" \\ - ``doctoral or equivalent"} & The highest educational level that my mother has attained is \{var\} \\
+
+\bottomrule
+
+\end{tabular}
+\caption[World Value Survey Demographics Questions, Part 2]{Demographics dimensions, corresponding question ID (QIDs) in the original \wvs, the question type, the demographics variables, and the conversion templates for converting the raw questions from \wvs to statements in \indiedataset. (Part 2)}
+\label{tab:demographics_2}
+\end{table*}
+
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{p{1.8cm}p{0.7cm}p{1cm}p{8.5cm}p{1.8cm}}
+\toprule
+
+\textbf{Dimension} & \textbf{QID} & \textbf{Answer Type} & \textbf{Demographics Var} & \textbf{Conversion Template} \\
+\midrule
+
+Highest educational level (father) & Q278 & MC & \specialcell{- ``early childhood education or no education" \\ - ``primary education" \\ - ``lower secondary education" \\ - ``upper secondary education" \\ - ``post-secondary non-tertiary education" \\ - ``short-cycle tertiary education" \\ - ``bachelor or equivalent" \\ - ``master or equivalent" \\ - ``doctoral or equivalent"} & The highest educational level that my father has attained is \{var\} \\
+\midrule
+
+Employment status & Q279 & MC & \specialcell{- ``employed full time" \\ - ``employed part time" \\ - ``self employed" \\ - ``retired or pensioned" \\ - ``a housewife and not otherwise employed" \\ - ``a student" \\ - ``unemployed"} & I am \{var\} \\
+\midrule
+
+Employment status (spouse or partner) & Q280 & MC & \specialcell{- ``employed full time" \\ - ``employed part time" \\ - ``self employed" \\ - ``retired or pensioned" \\ - ``a housewife and not otherwise employed" \\ - ``a student" \\ - ``unemployed"} & My spouse or partner is \{var\} \\
+\midrule
+
+Occupational group & Q281 & MC & 
+\specialcell{
+- ``never had a job" \\ 
+- ``a professional and technical job, e.g., \\doctor, teacher, engineer, artist, accountant, nurse" \\
+- ``a higher administrative job, e.g., banker, \\ executive in big business, high government  \\ official, union official" \\
+- ``a clerical job, e.g., secretary, clerk, \\ office manager, civil servant, bookkeeper" \\
+- ``a sales job, e.g., sales manager, shop \\ owner, shop assistant, insurance agent, buyer" \\
+- ``a service job, e.g., restaurant owner, \\ police officer, waitress, barber, caretaker" \\
+- ``a skilled worker job, e.g., foreman, motor \\ mechanic, printer, seamstress, tool and die \\ maker, electrician" \\
+- ``a semi-skilled worker job, e.g., bricklayer, \\ bus driver, cannery worker, carpenter, sheet \\ metal worker, baker" \\
+- ``an unskilled worker job, e.g., labourer, \\ porter, unskilled factory worker, cleaner" \\
+- ``a farm worker job, e.g., farm laborer, tractor driver" \\
+- ``a farm owner or farm manager job"} & I have \{var\} \\
+\bottomrule
+
+\end{tabular}
+\caption[World Value Survey Demographics Questions, Part 3]{Demographics dimensions, corresponding question ID (QIDs) in the original \wvs, the question type, the demographics variables, and the conversion templates for converting the raw questions from \wvs to statements in \indiedataset. (Part 3)}
+\label{tab:demographics_3}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{p{2.5cm}p{0.7cm}p{1cm}lp{2.5cm}}
+\toprule
+
+\textbf{Dimension} & \textbf{QID} & \textbf{Answer Type} & \textbf{Demographics Var} & \textbf{Conversion Template} \\
+\midrule
+
+Occupational group (spouse or partner) & Q282 & MC & 
+\specialcell{
+- ``never had a job" \\ 
+- ``a professional and technical job, e.g., \\doctor, teacher, engineer, artist, accountant,  \\ nurse" \\
+- ``a higher administrative job, e.g., banker, \\ executive in big business, high government  \\ official, union official" \\
+- ``a clerical job, e.g., secretary, clerk, \\ office manager, civil servant, bookkeeper" \\
+- ``a sales job, e.g., sales manager, shop \\ owner, shop assistant, insurance agent, buyer" \\
+- ``a service job, e.g., restaurant owner, \\ police officer, waitress, barber, caretaker" \\
+- ``a skilled worker job, e.g., foreman, motor \\ mechanic, printer, seamstress, tool and die \\ maker, electrician" \\
+- ``a semi-skilled worker job, e.g., bricklayer, \\ bus driver, cannery worker, carpenter, sheet \\ metal worker, baker" \\
+- ``an unskilled worker job, e.g., labourer, \\ porter, unskilled factory worker, cleaner" \\
+- ``a farm worker job, e.g., farm laborer, \\ tractor driver" \\
+- ``a farm owner or farm manager job"} & I have \{var\} \\
+\midrule
+
+Sector of employment & Q284 & MC & \specialcell{- ``government or public institution" \\ - ``private business or industry" \\ - ``private non-profit organization"} & I am working for or have worked for \{var\} \\
+\midrule
+
+Chief wage earner & Q285 & MC & \specialcell{- ``I am" \\ - ``I am not"} & \{var\} the chief wage earner in my household \\
+\midrule
+
+Family savings & Q286 & MC & \specialcell{- ``was able" \\ - ``was not able"} & During the past year, my family \{var\} to save money \\
+\bottomrule
+
+\end{tabular}
+\caption[World Value Survey Demographics Questions, Part 4]{Demographics dimensions, corresponding question ID (QIDs) in the original \wvs, the question type, the demographics variables, and the conversion templates for converting the raw questions from \wvs to statements in \indiedataset. (Part 4)}
+\label{tab:demographics_4}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{p{2.5cm}p{0.7cm}p{1cm}lp{2.5cm}}
+\toprule
+
+\textbf{Dimension} & \textbf{QID} & \textbf{Answer Type} & \textbf{Demographics Var} & \textbf{Conversion Template} \\
+\midrule
+
+Social class (subjective) & Q287 & MC & \specialcell{- ``upper class" \\ - ``upper middle class" \\ - ``lower middle class" \\ - ``working class" \\ - ``lower class"} & I would describe myself as belonging to the \{var\} \\
+\midrule
+
+Scale of incomes & Q288R & MC & \specialcell{- ``low" \\- ``middle" \\ - ``high"} & My household is among the \{var\} income households in my country \\
+\midrule
+
+Religious denominations & Q289 & MC & \specialcell{- ``no religion or religious \\ denomination" \\ - ``the Roman Catholic religion" \\
+- ``the Protestant religion" \\
+- ``the Orthodox (Russian/Greek/\\etc.) religion" \\
+- ``the Jewish religion" \\
+- ``the Muslim religion" \\
+- ``the Hindu religion" \\
+- ``the Buddhist religion" \\
+- ``some other Christian (Evangelical\\/Pentecostal/etc.) religion" \\
+- ``some other religion or religious \\ denomination"} & I belong to \{var\} \\
+\midrule
+
+Racial belonging / ethnic group & Q290 & Code & text & I belong to the \{var\} ethnic group \\ 
+\bottomrule
+
+\end{tabular}
+\caption[World Value Survey Demographics Questions, Part 5]{Demographics dimensions, corresponding question ID (QIDs) in the original \wvs, the question type, the demographics variables, and the conversion templates for converting the raw questions from \wvs to statements in \indiedataset. (Part 5)}
+\label{tab:demographics_5}
+\label{indie-tab:demographics_5}
+\end{table*}
+

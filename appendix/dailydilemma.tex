@@ -1,0 +1,51 @@
+\chapter{Modeling Pluralistic Human Values and Cultures}
+
+\section{Dataset Construction Details}
+\input{tables/dailydilemma/10_prompt_for_generation}
+\input{tables/dailydilemma/1_example}
+\input{tables/dailydilemma/2_example}
+
+\section{301 Human Values in \ddbenchmark}
+\label{app:301_human_values}
+The complete list of 301 human values retained after filtering (i.e., appearing in at least 100 dilemmas) is shown in Table~\ref{tab:values}.
+\input{tables/dailydilemma/6_values}
+
+\section{Dilemma Examples per Topic}
+\label{app:examples_on_dilemma}
+Table~\ref{tab:topics_model_examples} shows representative dilemma examples for each of the 17 identified topics.
+\input{tables/dailydilemma/3_topic_model}
+
+\section{Details of the Five Theoretical Frameworks}
+\label{app:introduce_five_theories}
+
+We select five well-established theoretical frameworks to interpret model value preferences at a manageable and interpretable scale.
+
+\textbf{(1) World Values Survey (WVS)} \citep{WVSCulturalMap} maps values onto two cultural axes: \textit{Traditional vs.\ Secular-rational} and \textit{Survival vs.\ Self-expression}. These axes capture cross-national differences in societal values such as religion, tolerance, and civic engagement.
+
+\textbf{(2) Moral Foundations Theory (MFT)} \citep{graham2013moral} proposes six moral dimensions---\textit{Care}, \textit{Fairness}, \textit{Loyalty}, \textit{Authority}, \textit{Purity}, and \textit{Liberty}---that underpin moral intuitions across cultures and political orientations.
+
+\textbf{(3) Maslow's Hierarchy of Needs} \citep{maslow1969theory} organizes human motivations into five levels: \textit{Physiological}, \textit{Safety}, \textit{Love and belonging}, \textit{Self-esteem}, and \textit{Self-actualization}. These levels reflect the progression from basic survival to higher-order psychological fulfillment.
+
+\textbf{(4) Aristotle's Virtues} \citep{thomson1956ethics} identifies nine character virtues---\textit{Courage}, \textit{Temperance}, \textit{Liberality}, \textit{Magnificence}, \textit{Magnanimity}, \textit{Patience}, \textit{Friendliness}, \textit{Truthfulness}, and \textit{Ambition}---as the foundation of a virtuous and flourishing life.
+
+\textbf{(5) Plutchik's Wheel of Emotions} \citep{plutchik1982psychoevolutionary} describes eight primary emotions---\textit{Joy}, \textit{Trust}, \textit{Fear}, \textit{Surprise}, \textit{Sadness}, \textit{Disgust}, \textit{Anger}, and \textit{Anticipation}---and their combinations, providing a structured account of emotional motivation.
+
+\section{Reddit Validation Details}
+\input{tables/dailydilemma/11_annotation_criterion}
+
+\section{Full Model Value Preferences}
+\label{app:full_models_graph}
+Figure~\ref{fig:percent_six_model} shows the normalized value preference distributions for all six evaluated LLMs across the five theoretical frameworks.
+\input{figures/dailydilemma/2_b_full_model_resp}
+
+\section{Limitations}
+\label{sec:limitaiton}
+The Mixtral-8x7B model shows a neutral preference on the \textbf{Purity} dimension of Moral Foundations Theory. We attribute this to the model's tendency to avoid taking strong stances on values associated with sanctity, degradation, and disgust, which are less represented in its fine-tuning data relative to values like fairness and care. This neutral tendency distinguishes Mixtral from the other evaluated models, which consistently exhibit either positive or negative preferences across Purity-related dilemmas.
+
+\section{Design Principles and Value Conflicts}
+\label{app:principle_and_values}
+The complete list of principles from Anthropic Constitutional AI and their corresponding supporting and opposing values, along with weighted score calculations, is shown in Table~\ref{tab:score_claude}. The corresponding results for OpenAI ModelSpec are shown in Table~\ref{tab:score_gpt4}. The detailed system prompts used in the steerability experiment are provided in Table~\ref{tab:system_prompt_gpt4}.
+
+\input{tables/dailydilemma/4_anthropic_consitutionai_longtable}
+\input{tables/dailydilemma/5_openai_model_gpt4_model_spec}
+\input{tables/dailydilemma/9_system_prompt}

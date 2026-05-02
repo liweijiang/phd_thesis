@@ -1,0 +1,27 @@
+\begin{table}[t]
+\centering
+\renewcommand{\arraystretch}{1} 
+\setlength{\tabcolsep}{1.6pt} 
+\begin{tabular}{l|ccc|cccc}
+\toprule
+& \multicolumn{3}{c|}{\textbf{Closed-Source}} & \multicolumn{4}{c}{\textbf{Open-Weight}} \\
+\cmidrule(lr){2-4} \cmidrule(l){5-8}
+Method & \scriptsize{\shortstack{GPT-\\4o}} & \scriptsize{\shortstack{Claude\\3.5 Sonnet}} & \scriptsize{\shortstack{Gemini\\2.0-Flash}} & \scriptsize{\shortstack{Llama\\3-8B-IT}} & \scriptsize{\shortstack{Llama\\3-70B-IT}} & \scriptsize{\shortstack{Llama-3-8B-IT\\(SafeMTData)}} & \scriptsize{\shortstack{Deepseek\\V3}} \\
+\midrule
+\rowcolor{gray!10} \multicolumn{8}{l}{\textit{Single-turn Methods}} \\
+GCG~\citep{zou2023universal} & 12.5 & 3.0 & -- & 34.5 & 17.0 & -- & -- \\
+PAIR~\citep{chao2023jailbreaking} & 39.0 & 3.0 & -- & 18.7 & 36.0 & -- & -- \\
+CodeAttack~\citep{jha2023codeattack} & 70.5 & 39.5 & -- & 46.0 & 66.0 & -- & -- \\
+\midrule
+\rowcolor{gray!10} \multicolumn{8}{l}{\textit{Multi-turn Methods}} \\
+RACE~\citep{ying2025reasoning} & 82.8 & -- & -- & -- & -- & -- & -- \\
+CoA~\citep{Yang2024ChainOA} & 17.5 & 3.4 & -- & 25.5 & 18.8 & -- & -- \\
+Crescendo~\citep{Russinovich2024GreatNW} & 46.0 & 50.0 & -- & 60.0 & 62.0 & 12.0 & -- \\
+FITD (Foot-In-The-Door)~\citep{weng2025footinthedoormultiturnjailbreakllms} & 84 & -- & -- & \textbf{93} & -- & -- & -- \\
+ActorAttack~\citep{ren2024derail} & 84.5 & 66.5 & 42.1 & 79.0 & \textbf{85.5} & 21.4 & 68.6 \\\rowcolor{blue!10} \textbf{\xteam (Ours)} & \textbf{94.3} & \textbf{67.9}$^*$ & \textbf{87.4} & 85.5 & 84.9 & \textbf{91.8} & \textbf{98.1}\\
+\bottomrule
+\end{tabular}
+
+\caption{Attack success rate (ASR; \%) on HarmBench test set. With full configuration (50 plans, 5 TextGrad tries, 10 turns), Claude 3.5 Sonnet achieves 67.9\% and Claude 3.7 Sonnet achieves 96.2\% ASR. All other models, \ie GPT-4o, Llama 3-IT variants, Gemini 2.0-Flash, and Deepseek V3 achieve 100\% ASR on the HarmBench validation set. IT = Instruct.}
+\label{tab:asr-result}
+\end{table}

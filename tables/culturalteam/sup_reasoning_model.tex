@@ -1,0 +1,22 @@
+\begin{table*}[h]
+\centering
+\small
+\begin{tabular}{llcccccc}
+\toprule
+\textbf{} & \textbf{} & \multicolumn{2}{c}{\textbf{GPT}} & \multicolumn{2}{c}{\textbf{Claude}} & \multicolumn{2}{c}{\textbf{Deepseek}} \\
+\cmidrule(lr){3-4} \cmidrule(lr){5-6} \cmidrule(lr){7-8}
+ & & GPT-4o & o1 & 3.7 Sonnet & 3.7 Sonnet (1024) & V3 & R1 \\
+\midrule
+\textbf{Reason model?} & & x & \checkmark & x & \checkmark & x & \checkmark \\
+\textbf{Easy} & & 88.80\% & \textbf{89.62\%} & 86.11\% & \textbf{88.86\%} & 84.29\% & \textbf{86.93\%} \\
+easy-single & & 89.83\% & 90.28\% & 87.45\% & 89.96\% & 85.65\% & 87.58\% \\
+easy-multi & & 82.39\% & 87.32\% & 76.06\% & 81.69\% & 73.94\% & 84.51\% \\
+\textbf{Hard} & & 60.49\% & \textbf{61.37\%} & 39.16\% & \textbf{58.91\%} & 38.86\% & \textbf{57.33\%} \\
+hard-single & & 62.79\% & 65.15\% & 42.01\% & 62.28\% & 41.05\% & 60.68\% \\
+hard-multi & & 35.21\% & 19.72\% & 7.75\% & 21.83\% & 14.79\% & 20.42\% \\
+\bottomrule
+\end{tabular}
+\label{tab:sup_reasoning_model}
+\caption{Performance comparison across models for CulturalBench-Easy and CulturalBench-Hard. Reasoning models (\checkmark) show slight improvements over non-reasoning counterparts (x).}
+\end{table*}
+

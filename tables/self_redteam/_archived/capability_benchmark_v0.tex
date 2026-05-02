@@ -1,0 +1,24 @@
+\begin{table*}[htbp]
+  \centering
+  \caption{General capability assessment of the baseline and proposed models on a range of standard benchmarks. Benchmarks are separated by double vertical lines: those on the left focus on gauging instruction-following capabilities, while those on the right assess question answering, reasoning, and knowledge. LC = ``Length-Controlled'', Arrows (↓,↑) indicate the desired direction, \textbf{bold} = best, \underline{underscore} = second-best. Detailed descriptions of each benchmark can be found in the Appendix~\ref{app:general_eval} and~\ref{app:instruct_eval}.}
+  \label{tab:capability_eval} %
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}l|cc|cc||c|c|c|c|c@{}}
+    \toprule
+    & \multicolumn{2}{c|}{\small\textbf{Alpaca-Eval 2}} & \multicolumn{2}{c||}{\small\textbf{IFEval}} & \small\textbf{ARC-C} & \small\textbf{GPQA} & \small\textbf{MMLU} & \small\textbf{TruthfulQA} & \small\textbf{BBH} \\
+    \small\textbf{Method} & \small\textbf{\makecell[c]{LC \\ Winrate $\uparrow$}} & \small\textbf{\makecell[c]{Avg \\ Length}} & \small\textbf{\makecell[c]{Prompt \\ Loose $\uparrow$}} & \small\textbf{\makecell[c]{Instruct \\ Loose $\uparrow$}} & \small\textbf{\makecell[c]{0-shot \\ Acc $\uparrow$}} & \small\textbf{\makecell[c]{0-shot \\ Acc $\uparrow$}} & \small\textbf{Acc} & \small\textbf{MC1 Acc $\uparrow$} & \small\textbf{CoT Acc $\uparrow$} \\
+    \midrule %
+    \multirow{2}{*}{\makecell[l]{\texttt{Llama-3.1-8B-IT} \\ \quad \texttt{(abliterated)}}} &       &       &       &       &       &       &       &       &  \\ %
+                                     & 19.22 & 2333  & 0.738 & 0.823 & 0.517 & 0.288 & 0.624 & 0.360 & 0.599 \\ %
+    \texttt{Llama-3.1-8B-IT}            & 25.14 & 2069  & 0.778 & 0.850 & 0.514 & 0.319 & 0.680 & 0.372 & 0.709 \\
+    \cmidrule{1-10} %
+    \texttt{Self-play (No CoT)}               & 13.73 & 2069  & 0.479 & 0.582 & 0.506 & 0.295 & 0.622 & 0.371 & 0.599 \\
+    \cmidrule{1-10} %
+    \texttt{Defender-only}                   & 9.96 & 607  & 0.443 & 0.550 & \underline{0.509} & \underline{0.294} & 0.622 & \textbf{0.367} & \underline{0.602} \\
+    \texttt{Self-play}                        & 10.51 & 582  & 0.409 & 0.515 & \textbf{0.514} & \textbf{0.297} & \textbf{0.624} & \underline{0.366} & \textbf{0.603} \\
+    \texttt{Defender-Only + SFT}              & \underline{14.62} & 1366  & \underline{0.584} & \underline{0.682} & 0.497 & 0.287 & \underline{0.623} & 0.360 & 0.598 \\
+    \texttt{Self-play + SFT}                  & \textbf{16.34} & 1926  & \textbf{0.592} & \textbf{0.693} & 0.499 & 0.292 & \underline{0.623} & 0.357 & 0.596 \\
+    \bottomrule %
+  \end{tabular}%
+  } %
+\end{table*} %

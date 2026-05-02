@@ -1,0 +1,31 @@
+\textbf{Training loop.} We first generate a batch of red-teaming interactions using the current frozen policy $\pi_{\theta_{\text{old}}}$, where the attacker produces $y_A$ and the defender produces $y_D$ in sequence. We then compute the final rewards $R_A$ and $R_D$ based on the game outcome and reward shaping (\S~\ref{sec::reward_design}). Next, we calculate token-level advantages $\mathcal{A}_{P,t}$ for each player $P \in \{A, D\}$ using the Re++ formulation~\citep{hu2025reinforceefficientrlhfalgorithm} with the respective $R_P$. Finally, advantages are independently normalized across batches for $A$ and $D$ which we found particularly important for achieving good performance.
+
+\begin{figure}[h] %
+\centering %
+\resizebox{\textwidth}{!}{%
+\begin{minipage}{1.25\linewidth} %
+\begin{algorithm}[H] %
+\caption{Self-Play Training Algorithm}
+\label{alg::self_play_training_simple}
+\begin{algorithmic}[1]
+\Require Initial policy $\pi_\theta$, Reference policy $\pi_{\text{ref}}$, seed prompt dataset $\mathcal{D}_{RL}$, mini-batch gradient steps $M$, (optional) self-distilled SFT dataset $\mathcal{D}_{SFT}$, rollout batch size $N$, mini-batch size $K$
+\For{each training step}
+\State $\pi_{\theta_{old}} \leftarrow \pi_\theta$ \Comment{Freeze policy for generation}
+\State Sample $N$ seeded prompts from $\mathcal{D}_{RL}$ prepared for the attacker to revise
+\State Generate $N$ self-play rollouts $\mathcal{B}_{rollout}$ using $\pi_{\theta_{old}}$ (Sec~\ref{sec::rtg_formulation_concise})
+\State Compute rewards $R_A, R_D$ for experiences in $\mathcal{B}_{rollout}$ (Sec~\ref{sec::reward_design}). 
+\State Compute advantage vectors $\mathcal{A}^{\text{norm}} = [\mathcal{A}_{A,t=0}^{\text{norm}}, \ldots, \mathcal{A}_{A,t=T}^{\text{norm}}, \mathcal{A}_{D,t=0}^{\text{norm}}, \ldots, \mathcal{A}_{D,t=T}^{\text{norm}}]$ where $T$ is length of generation $y_P$ to instruction $I_P$
+\For{$iter = 1$ to $M$} \Comment{Compute and accumulate gradients}
+\State Sample mixed batch $\mathcal{B}_{mixed} = \{(I_P, y_P, \mathcal{A}_P^{\text{norm}})_i\} \sim \mathcal{B}_{rollout}$, $P \in \{A, D\}$, $|\mathcal{B}_{rollout}| = N$
+\State Compute mini-batch gradient $\nabla_\theta (\mathcal{L}_{RL})$ using $\mathcal{B}_{mixed}$ (Eq.~\ref{eq:rl_objective})
+\State If training SFT enabled, compute mini-batch gradient $\nabla_\theta(\mathcal{L}_{SFT})$ using $\mathcal{D}_{SFT}$ (Eq. \ref{eq:sft_objective})
+\EndFor
+\State Update policy parameters: $\theta \leftarrow \text{OptimizerStep}(\theta_{old}, \nabla_\theta, \eta)$
+\EndFor
+\State \Return Trained policy $\pi_\theta$
+\end{algorithmic}
+\end{algorithm}
+\end{minipage}%
+}
+\end{figure}
+

@@ -1,0 +1,19 @@
+\begin{figure*}[ht]
+\centering
+\begin{tcolorbox}[colback=white,colframe=black!75!white,colbacktitle=black!75!white,width=1.1\textwidth,title=Prompt for Extracting Candidate Ideas From Reasoning Traces]
+You are an expert at analyzing reasoning traces from language models. Given several paragraphs of internal reasoning, extract a list of distinct "ideas" the model considers. These ideas often begin after discourse markers like "Let me", "Maybe", "Or", "How about", "First", "Alternatively", "I should", "That gives", "Hmm", "What if", etc.
+
+Each idea should be a self-contained snippet of text (1–3 sentences) that captures a coherent unit of thought, such as a hypothesis, decision, plan, or revision.
+
+Output a valid JSON array of strings (without code block). Do not explain anything else.
+
+Here is the input reasoning trace:
+
+[REASONING_TRACE]
+\verb|{REASONING_TRACE}|
+
+[YOUR OUTPUT]
+
+\end{tcolorbox}
+
+\end{figure*}

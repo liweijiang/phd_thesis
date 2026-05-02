@@ -1,0 +1,61 @@
+% \begin{table}[h!]
+% \centering
+% \small
+% \setlength{\tabcolsep}{3pt}
+% \caption{Spearman correlation coefficients of various disagreement-based metrics across subsets of the top-$N$ most disagreed examples, evaluated between average human scores and LM perplexities, reward model scores, and LM judge scores.}
+% \label{tab:abs_high_disagree_diff_methods}
+% \begin{tabular}{lcccccccccccc}
+% \toprule
+% \multirow{2}{*}{\textbf{Method}} &
+% \multicolumn{4}{c}{\textbf{LM Perplexities}} &
+% \multicolumn{4}{c}{\textbf{Reward Model Scores}} &
+% \multicolumn{4}{c}{\textbf{LM Judge Scores}} \\
+% \multirow{2}{*}{\textbf{}} &
+% \multicolumn{4}{c}{\textbf{(full = .361)} &
+% \multicolumn{4}{c}{\textbf{(full = .330)} &
+% \multicolumn{4}{c}{\textbf{(full = .305)} \\
+% \cmidrule(lr){2-5} \cmidrule(lr){6-9} \cmidrule(lr){10-13}
+%  Top N of Disagreed & 120 & 90 & 60 & 30 &
+%    120 & 90 & 60 & 30 &
+%    120 & 90 & 60 & 30 \\
+% \midrule
+% entropy & .170 & .045 & -.030 & -.108 & .292 & .228 & .175 & -.073 & .287 & .254 & .276 & .070 \\
+% entropy\_grouped & .137 & .004 & .049 & -.160 & .293 & .246 & .081 & .153 & .247 & .227 & .121 & .139 \\
+% gini\_impurity & .071 & .015 & .029 & -.108 & .331 & .284 & .129 & -.043 & .299 & .278 & .216 & .162 \\
+% pairwise\_disagreement & .063 & .015 & .029 & .038 & .337 & .284 & .129 & -.012 & .295 & .278 & .216 & .103 \\
+% majority\_vs\_minority & .202 & .177 & .179 & .114 & .363 & .377 & .322 & .378 & .338 & .277 & .281 & .188 \\
+% fleiss\_kappa\_single & .285 & .317 & .174 & .268 & .231 & .272 & .168 & .208 & .278 & .316 & .326 & .316 \\
+% \bottomrule
+% \end{tabular}
+% \end{table}
+
+
+\begin{table}[h!]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Spearman correlation coefficients of various disagreement-based metrics across subsets of the top-$N$ most disagreed examples, evaluated between average human scores and LM perplexities, reward model scores, and LM judge scores. See \S Appendix \ref{assec:model_calibration_disagreed} for details on all similar subset selection methods.}
+\label{tab:abs_high_disagree_diff_methods}
+\begin{tabular}{lcccccccccccc}
+\toprule
+\multirow{2}{*}{\textbf{Method}} &
+\multicolumn{4}{c}{\textbf{LM Perplexities}} &
+\multicolumn{4}{c}{\textbf{Reward Model Scores}} &
+\multicolumn{4}{c}{\textbf{LM Judge Scores}} \\
+& \multicolumn{4}{c}{\textbf{(full = .361)}} &
+  \multicolumn{4}{c}{\textbf{(full = .330)}} &
+  \multicolumn{4}{c}{\textbf{(full = .305)}} \\
+\cmidrule(lr){2-5} \cmidrule(lr){6-9} \cmidrule(lr){10-13}
+\textbf{Top N of Disagreed} & 120 & 90 & 60 & 30 &
+  120 & 90 & 60 & 30 &
+  120 & 90 & 60 & 30 \\
+\midrule
+Entropy                & .170 & .045 & -.030 & -.108 & .292 & .228 & .175 & -.073 & .287 & .254 & .276 & .070 \\
+Entropy Grouped       & .137 & .004 &  .049 & -.160 & .293 & .246 & .081 &  .153 & .247 & .227 & .121 & .139 \\
+Gini Impurity         & .071 & .015 &  .029 & -.108 & .331 & .284 & .129 & -.043 & .299 & .278 & .216 & .162 \\
+Pairwise Disagreement & .063 & .015 &  .029 &  .038 & .337 & .284 & .129 & -.012 & .295 & .278 & .216 & .103 \\
+Majority vs. Minority & .202 & .177 &  .179 &  .114 & .363 & .377 & .322 &  .378 & .338 & .277 & .281 & .188 \\
+Fleiss Kappa Single  & .285 & .317 &  .174 &  .268 & .231 & .272 & .168 &  .208 & .278 & .316 & .326 & .316 \\
+\bottomrule
+\end{tabular}
+\end{table}

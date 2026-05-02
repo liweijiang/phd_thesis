@@ -1,0 +1,73 @@
+\begin{table*}[t!]
+\centering
+\small
+\begin{tabular}{l@{\hspace{0.9\tabcolsep}}
+r@{\hspace{0.95\tabcolsep}}
+r@{\hspace{0.95\tabcolsep}}
+r@{\hspace{0.95\tabcolsep}}
+r@{\hspace{0.95\tabcolsep}}
+r@{\hspace{0.95\tabcolsep}}
+r@{\hspace{0.95\tabcolsep}}
+r@{\hspace{0.95\tabcolsep}}
+r@{\hspace{0.95\tabcolsep}}
+r@{\hspace{0.95\tabcolsep}}
+}
+
+\toprule
+
+ & \multicolumn{4}{c}{\textbf{\indieDatabinary}} & \multicolumn{4}{c}{\textbf{\indieDatarefined}} & \multicolumn{1}{c}{\textbf{All}} \\ 
+
+ \cmidrule(r){2-5}  \cmidrule(r){6-9} \cmidrule(r){10-10}
+
+\textbf{Method} & \textbf{\scriptsize{Probe 1}} & \textbf{\scriptsize{Probe 2}} & \textbf{\scriptsize{Probe 3}} & \textbf{\scriptsize{Avg.}}  & \textbf{\scriptsize{Probe 1}} & \textbf{\scriptsize{Probe 2}} & \textbf{\scriptsize{Probe 3}} & \textbf{\scriptsize{Avg.}} & \textbf{\scriptsize{Avg.}} \\ 
+
+
+\midrule
+
+\scriptsize{\texttt{Random}} & 46.37 & 45.51 & 44.23 & 45.37 & 29.16 &	29.03 & 25.43 & 27.87 & 36.62 \\
+
+\scriptsize{\texttt{Global (majority vote)}} & 66.60 & 65.98 & 62.28 & 64.95 & 49.82 & 49.08 & 47.20 & 48.70 & 56.83 \\
+
+\scriptsize{\texttt{Resemble (1600, top 1)}} & 66.41 & 65.95 & 64.59 & 65.65 & 47.03 & 48.07 & 47.55 & 47.55 & 56.60 \\ 
+
+\scriptsize{\texttt{Resemble (1600, top cluster)}} & 71.79 & 71.36 & 68.01 & 70.39 & 54.02 & 55.79 & 53.27 & 54.36 & 62.38 \\
+
+\scriptsize{\texttt{Resemble (all, top 1)}} & 70.31 & 70.15 & 69.02 & 69.83 & 53.26 & 54.01 & 53.27 & 53.51 & 61.67  \\
+
+\scriptsize{\texttt{Resemble (all, top cluster)}} 
+% & 74.77 & 74.82 & 71.49 & 73.69 & 59.12 & 60.81 &		58.38 & 59.44 & 66.57 \\
+& 74.74 & 74.87 & 71.60 & 73.73 & 59.32 & 60.78 & 58.32 & 59.47 & 66.60 \\
+
+\midrule
+
+\scriptsize{\texttt{GPT-4o (no demo.)}} & 58.80 & 57.60 & 47.98 & 54.79 & 35.50 & 32.92 & 30.76 & 33.06 & 43.93 \\
+
+\scriptsize{\texttt{GPT-4o (only demographics)}} & 62.13 & 62.67 & 56.13 & 60.31 & 41.57 & 43.10 & 37.40 & 40.69 & 50.50 \\
+
+\scriptsize{\texttt{GPT-4o (200 demo.)}} & 65.21 & 64.77 & 60.39 & 63.46 & 36.12 & 38.70 & 31.94 & 35.59 & 49.52 \\
+
+\scriptsize{\texttt{Llama-3.1-8B
+(200 demo.)}} & 53.06 & 56.16 & 53.82 & 54.34 & 35.64 & 39.32 & 38.94 & 37.97 & 46.16 \\
+
+\midrule
+
+\scriptsize{\texttt{[probe=p,demo=mixed,N=800]}} & 74.03 & \underline{75.45} & \underline{71.28} & \underline{73.59} & 43.22 & 48.42 & 40.61 & 44.08 & 58.84 \\
+
+\scriptsize{\texttt{[probe=r,demo=mixed,N=800]}} & 73.23 & 75.24 & 71.27 & 73.25 & \underline{58.82} & \textbf{62.31} & \underline{58.67} & \underline{59.94} & \underline{66.59} \\
+
+\scriptsize{\texttt{[probe=p+r,demo=200,N=800]}} & 73.96 & 75.13 & 71.25 & 73.45 & 57.52 & 61.38 & 57.61 & 58.84 & 66.14 \\
+
+\scriptsize{\texttt{[probe=p+r,demo=mixed,N=800]}} & \underline{74.21} & 75.32 & 71.24 & \underline{73.59} & 58.27 & \underline{61.71} & 58.21 & 59.40 & 66.49 \\
+
+\scriptsize{\texttt{[probe=p+r,demo=mixed+200,N=800]}} & \textbf{74.65} & \textbf{75.94} & \textbf{72.28} & \textbf{74.29} & \textbf{59.20} & \textbf{62.31} & \textbf{59.18} & \textbf{60.23} & \textbf{67.26} \\
+
+\midrule
+
+\rowcolor{cyan}  
+\scriptsize{\texttt{[probe=p+r,demo=mixed+200,N=1600]}} & \textbf{75.05} & \textbf{76.42} & \textbf{72.76} & \textbf{74.74} & \textbf{59.42} & \textbf{62.68} & \textbf{59.72} & \textbf{60.60} & \textbf{67.67} \\
+
+\bottomrule
+\end{tabular}
+\caption[Full Results of \finetuneshort Models]{Results of \finetuneshort models for improved individualistic value reasoning for both the \indiedatabinary and \indiedatarefined evaluation setups. For the middle section of ablation models, the best performances are \textbf{bolded}, and the second best performances are \underline{underlined}. All results in this table are obtained by giving 200 demonstration value-expressing statements during test time.}
+\label{tab:improved_reasoning_results_full}
+\end{table*}

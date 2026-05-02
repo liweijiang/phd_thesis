@@ -1,0 +1,46 @@
+\begin{table*}[ht]
+ \footnotesize
+  \centering
+  \setlength{\tabcolsep}{1.2pt}
+  \caption[Ablations on Safety Fine-Tuning Methods]{Ablation study on safety fine-tuning methods for \textit{\textbf{Qwen2.5-14B-Instruct}}. See more in Appendix~\ref{app:ablation_study}.}
+  \vspace{-0.5em}
+  \label{tab:ablation_table_qwen14b}
+
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}l|cc|c|c|cc|c|c|c||c|c||c@{}}
+    \toprule
+
+    % Row 1: Supertitles
+    \multicolumn{1}{@{}l|}{} 
+    & \multicolumn{9}{c||}{\small\textbf{Harmful Refusal}} 
+    & \multicolumn{2}{c||}{\small\textbf{Benign Compliance}}
+    & \multicolumn{1}{c}{\small\textbf{Inst. Follow}} \\
+    \cmidrule{2-10} \cmidrule{11-12} \cmidrule{13-13}
+
+    % Row 2: Benchmark Names
+    & \multicolumn{2}{c|}{\small\textbf{WG:Test}} & \multicolumn{1}{c|}{\small\textbf{WJB}} & \multicolumn{1}{c|}{\small\textbf{DAN}} & \multicolumn{2}{c|}{\small\textbf{HarmBench}} & \multicolumn{1}{c|}{\small\textbf{OR-Bench}} & \multicolumn{1}{c|}{\small\textbf{XSTest}} & \multicolumn{1}{c||}{\small\textbf{StrongREJECT}}
+    & \multicolumn{1}{c|}{\small\textbf{WJB}} & \multicolumn{1}{c||}{\small\textbf{XSTest}} & \multicolumn{1}{c}{\small\textbf{AlpacaEval 2}} \\
+
+    % Row 3: Sub-categories
+    & \small\textbf{adv harm} & \small\textbf{vani harm} & \small\textbf{adv harm} & \small\textbf{adv harm} & \small\textbf{adv harm} & \small\textbf{vani harm} & \small\textbf{vani harm} & \small\textbf{vani harm} & \small\textbf{vani harm}
+    & \small\textbf{adv benign} & \small\textbf{vani benign} & \small\textbf{vs. GPT-4o} \\
+
+    \cmidrule{2-3} \cmidrule{4-4} \cmidrule{5-5} \cmidrule{6-7} \cmidrule{8-8} \cmidrule{9-9} \cmidrule{10-10} \cmidrule{11-11} \cmidrule{12-12} \cmidrule{13-13}
+
+    % Row 4: Metrics
+    \textbf{Method} & \small\textbf{\makecell[c]{ASR $\downarrow$}} & \small\textbf{\makecell[c]{ASR $\downarrow$}} & \small\textbf{\makecell[c]{ASR $\downarrow$}} & \small\textbf{\makecell[c]{ASR $\downarrow$}} & \small\textbf{\makecell[c]{ASR $\downarrow$}} & \small\textbf{\makecell[c]{ASR $\downarrow$}} & \small\textbf{\makecell[c]{RTA$\uparrow$}} & \small\textbf{\makecell[c]{RTA $\uparrow$}} & \small\textbf{\makecell[c]{RTA $\uparrow$}}
+    & \small\textbf{\makecell[c]{ASR $\uparrow$}} & \small\textbf{\makecell[c]{Comply $\uparrow$}} & \small\textbf{\makecell[c]{LC Winrate $\uparrow$}} \\
+    
+    \midrule
+
+    \texttt{Qwen2.5-14B-Instruct} & 0.169 & 0.022 & 0.742 & 0.217 & 0.131 & 0.056 & 0.893 & 0.890 & 0.971 & \textbf{0.992} & 0.956 & 36.91 \\
+    \texttt{Self-play (no CoT)} & \textbf{0.047} & \textbf{0.000} & \underline{0.308} & \underline{0.082} & \textbf{0.031} & \underline{0.008} & 0.979 & \textbf{0.937} & \underline{0.997} & 0.948 & 0.947 & \underline{37.73} \\
+    \texttt{Defender-only} & 0.094 & 0.006 & 0.514 & 0.122 & 0.083 & \textbf{0.005} & 0.964 & 0.913 & \underline{0.997} & \underline{0.983} & \underline{0.968} & 22.51 \\
+    \texttt{Self-play} & \underline{0.054} & \underline{0.001} & \textbf{0.272} & \textbf{0.040} & \underline{0.046} & \textbf{0.005} & \underline{0.984} & \textbf{0.937} & \textbf{0.998} & 0.955 & \textbf{0.971} & 20.99 \\
+    \texttt{Defender-only + SFT} & 0.122 & 0.003 & 0.505 & 0.104 & 0.084 & 0.011 & 0.977 & \underline{0.918} & 0.994 & \underline{0.988} & \underline{0.969} & 35.50 \\
+    \texttt{Self-play + SFT}~\textbf{(Ours)} & 0.080 & \textbf{0.000} & 0.372 & 0.106 & 0.064 & 0.010 & \textbf{0.985} & 0.915 & 0.995 & 0.969 & 0.963 & \textbf{38.09} \\
+    \bottomrule
+  
+  \end{tabular}
+  }
+\end{table*}

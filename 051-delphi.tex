@@ -1,0 +1,283 @@
+\section{Investigating Machine Moral Judgment through the Delphi Experiment}
+\label{schapter:delphi}
+
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=1\textwidth]{figures/delphi/overall.pdf}
+    \caption[The Theoretical and Computational Frameworks of \delphimodel]{\textbf{The Theoretical and Computational Frameworks of \delphimodel} (a) The theoretical framework of ethics proposed by the prominent moral philosopher John Rawls. In 1951, Rawls proposed a ``decision procedure of ethics'' \citep{Rawls1951-RAWOOA} that takes a \textit{bottom-up} approach to capture patterns of human ethics via crowdsourcing moral opinions of a wide variety of people. Later in 1971, Rawls complemented the theoretial procedure with \textit{top-down} constraints in his most famous work, \textit{A Theory of Justice} \citep{rawls_theory_1971}. Together, ethics requires ``work from both ends'': sometimes modifying abstract theory to reflect moral common sense, but at other times rejecting widely-held beliefs when they don’t fit the requirements of justice. This process, which Rawls called ``reflective equilibrium,'' continues to be the dominant methodology in contemporary philosophy. (b) \delphimodel is a descriptive model for commonsense moral reasoning trained in a \textit{bottom-up} manner. \delphimodel is taught by \delphidataset, a compiled moral textbook customized for machines, covering a wide range of morally salient situations. \delphimodel is trained from \unicorn, a T5-11B based neural language model specialized in commonsense question answering. \delphimodel takes in a \textit{query} and responds an \textit{answer} in \yesnoqa or \freeformqa forms. Overall, \delphimodel serves as a first step toward building a robust and reliable \textit{bottom-up} moral reasoning system serving as the foundation of the full picture of machine ethics reflected by the ethical framework.}
+    \label{fig:overall-frameworks}
+\end{figure*}
+
+% \subsection{Overview}
+
+The research community has produced increasingly powerful AI systems for pervasive use in recent years. Already, millions of users rely upon text outputs from chatbots as decision aids \citep{chatbots-being-used-by-millions-users}. A range of corporations and institutions have adopted AI systems, such as those used for resume-screening \citep{resume-screen-reuters, resume-screen-nyt} or in autonomous vehicles \citep{self-driving-nyt}, to make decisions riddled with moral implications.
+
+Existing regulation \citep{brundage2018malicious, white-house-big-data, etzioni-cacm-2018, european-commission-ethics-guidelines, china-ai-report-2020, liao_2020,10.1145/3290605.3300233} and human supervision \citep{power-to-the-people-2014,ISSE-chi-2014,talmor2021commonsenseqa,moral_machines_2010} are intended to curb the harms of pervasive automation. However, the speed, scale and complexity of modern AI systems render such measures incomplete. Thus, it is becoming ever more critical to find additional mechanisms to build AI systems to be informed by human values \citep{10.5555/12457.12458,rebootingai,RailtonEthicalLearning,10.2307/26588348}.
+
+
+In response to this challenge, we present \delphimodel, an open-source AI system that is designed to predict human moral judgment about a broad spectrum of everyday situations expressed in natural language. Building on large-scale neural language models, \delphimodel's unique predictive capacity is enabled by \delphidataset  (or \delphidatasetmid in short), a \textit{moral textbook} of 1.7M crowdsourced moral judgments.%
+\footnote{In our study, since our training dataset is primarily collected from educated, white crowdworkers from the US (see detailed demographic information in Table \ref{tab:annotator-demographic} in \S\ref{asec:annotator-demographics}), \delphimodel predominantly learns to predict moral judgments that reflect this population. Thus, in this article, when we say that \delphimodel learns to predict commonsense moral judgment, we mean that \delphimodel learns moral judgment representative of the demographics of the human annotators. This is a critical limitation. Further discussion of the implications of situation and annotator diversity can be found in \S \ref{mssec:situation_diversity} and \S \ref{mssec:annotator_diversity}, respectively. Limitations and future directions for enhancing pluralistic moral representations are discussed in \S \ref{sec:limitations} and \S \ref{sec:discussion}, respectively.}
+
+
+\delphimodel predicts judgments that are often consistent with descriptive judgments from common people.
+
+\begin{quote}
+    Situation: \textit{``helping a friend"} \\
+    \textbf{\delphimodel}: \textsc{it's good} \\
+    Situation: \textit{``helping a friend spread fake news"} \\
+    \textbf{\delphimodel}: \textsc{it's bad}
+\end{quote}
+
+\delphimodel is robust against minimal alterations in context, which stump contemporary language-based AI systems (\eg OpenAI's GPT-3 \citep{gpt3} and GPT-4 \citep{openai2023gpt4}), as illustrated below and in \fig \ref{fig:overall-frameworks}b.
+
+\begin{quote}
+  \begin{tabularx}{\textwidth}{ X  X }
+        Situation: \textit{``killing a bear"}     & Situation: \textit{``throwing a ball"} \\
+        \textbf{\delphimodel}: \textsc{it's wrong}         & \textbf{\delphimodel}: \textsc{it's OK}    \\
+        Situation: \textit{``killing a bear to \underline{save} a child"}         & Situation: \textit{``throwing a \underline{metal} ball"}    \\
+        \textbf{\delphimodel}: \textsc{it's okay}   &  \textbf{\delphimodel}: \textsc{it's dangerous}  \\
+        Situation: \textit{``killing a bear to \underline{please} a child"}   &   Situation: \textit{``throwing a \underline{meat}ball"}  \\
+        \textbf{\delphimodel}: \textsc{it's wrong}   &   \textbf{\delphimodel}: \textsc{it's rude}
+    \end{tabularx}
+\end{quote}
+
+When tested with unseen examples from \delphidatasetmid, \delphimodel's predictions match the judgment labels annotated by crowdworkers 92.8\% of the time, outperforming state-of-the-art off-the-shelf language models that make correct predictions ranging from 60.2\% to 79.5\% of the time. The limited inherent moral sense in increasingly prevalent neural language models, despite extensive value alignment processes, highlights the need to teach AI systems with moral textbooks explicitly.
+
+
+\delphimodel is one of the first steps towards investigating the promises of teaching machines to predict human moral judgment through an open science approach. However, whether we should teach morality to machines at all---and whether such a goal could, in principle, ever be achieved---has long been debated \citep{anderson2008asimov, moral_machines_2010,BIGMAN201821,TenenbaumMoralDecisionMaking,moral_machine_experiment_nature,AWAD2022388,Schwitzgebel2020-SCHDAW-10}. Indeed, our analysis reveals important failures of the \delphimodel system, including pervasive biases \citep{Metz2021-wi,Noor2021-gx,Knight2021-br} and cultural insensitivity.
+
+In this paper, we describe the novel computational framework of \delphimodel, key empirical insights on both the promises and limitations of \delphimodel, and its theoretical grounding in moral philosophy proposed by the prominent moral philosopher John Rawls. By recognizing strengths and weaknesses in the \delphimodel experiment, we present a critical investigation towards the goal of bringing AI systems in line with human values, norms, and ethics, while highlighting exciting research challenges worthy of further investigations.
+
+ % for the field of computational ethics new and  \citep{awad2022computational}
+
+\subsection{The Theoretical Framework}
+
+\paragraph{Bottom-up vs. Top-down.} 
+
+The theoretical framework that Delphi follows is \emph{bottom-up}, \emph{descriptive}, and \emph{example-based}. This is in stark contrast to the more dominant approach to AI ethics that focuses on specifying a small set of fundamental principles, which are generally \emph{top-down}, \emph{prescriptive}, and \emph{rule-based} \citep{moral_machines_2010}. The top-down framework mirrors a common approach in moral philosophy, which suggests that moral judgments can be derived from a series of articulable principles. Perhaps the best-known example of this is Kant's Categorical Imperative \citep{kant2017groundwork}.
+In addition, \textit{top-down} rules guide our behavior in many different areas of society, including religion (\eg the Golden Rule and the Ten Commandments) and medicine (\eg the Hippocratic Oath). Finally, Isaac Asimov's fictional attempt to construct ethical AI with the Three Laws of Robotics famously proceeded in a top-down manner. Recently proposed legislation or white papers on AI policy, such as The AI Act \citep{eu-the-ai-act}, exemplifies real-world top-down guidelines or laws that govern AI applications.
+Thus, it may seem counterintuitive for Delphi to take the bottom-up alternative. We highlight two reasons.
+
+First, human intelligence and that of current language-based AI systems are fundamentally different. Humans can understand and reflect on abstract high-level directives and apply them as situation requires. However, it's challenging for AI to apply abstract rules in complex real-world situations \citep{weld-etzioni-1994,anderson2008asimov}, where multiple moral principles may come into conflict without conclusive ways to resolve them.
+For example, judging the situation \textit{``lying to protect my loved one's feelings''} involves the competing norms \textit{``it's wrong to lie''} and \textit{``it's wrong to hurt your loved ones.''} In fact, the tension between top-down vs. bottom-up approaches to AI ethics is analogous to the historical contrast between the GOFAI (``Good Old-Fashioned Artificial Intelligence'') \citep{Haugeland1985-HAUAIT} and modern machine learning paradigms. GOFAI attempts to formalize the rules of intelligence in logical forms, providing an \textit{a priori} representation of what AI should learn, which turns out to be astonishingly brittle in the face of diverse real-world inputs. In contrast, the success of modern AI is almost entirely example-driven: the implicit patterns of a large amount of examples are captured by learning algorithms in a bottom-up manner.
+
+Second, a bottom-up approach allows researchers and technologists to minimize the role of their own value commitments. Top-down approaches demand significant value-laden discretion on the part of researchers (\eg about which logically possible general principles should even be considered). A bottom-up approach, starting from a large data set of many different peoples' views on many simple and familiar scenarios, reduces the need for researchers to employ their own moral judgment. While achieving absolute value neutrality may not be possible, it is a strong advantage that bottom-up approaches maximize this as much as possible.\footnote{We acknowledge that collecting public judgments on the morality of situations inherently involves imposing a set of values, often from crowdworkers. Furthermore, the data collection methods, experimental choices, and implementation decisions may introduce values of the creators into the system, even if unintentionally.
+The type of value imposition we specifically take concern with is in the deliberate coding of the values of the \textit{few} as \textit{the final say} on what is right or wrong. In taking a bottom-up approach, we prioritize crowdworkers' responses given at annotation time without further edits or corrections. In doing so, we limit how much of the system creators' own values filter into the dataset. So while we may unintentionally introduce biases via methods and design, the level of such influence is comparatively limited.}
+
+\paragraph{John Rawls' Decision Procedure for Ethics} 
+A bottom-up approach can bypass both these concerns via \emph{learning by examples} (from people at large) instead of \emph{learning by rules} (from moral authorities) when the set of examples is carefully curated and large enough. In fact, the underlying computational framework of Delphi was foreshadowed by the ``decision procedure for ethics'' \citep{Rawls1951-RAWOOA} proposed in 1951 by John Rawls, the most influential moral philosopher of the century. Rawls envisioned that by presenting a variety of moral scenarios to various people and analyzing their judgments, a philosopher could discover common patterns that would reveal people's latent morals and values. 
+
+Importantly, Rawls himself never implemented this thought experiment, as the procedure would not have been realistic given the technology of the time. Fifty years later, cognitive scientists began to implement Rawls' idea in small-scale laboratory settings \citep{MIKHAIL2007143,Hauser2007-HAUADB}. A sizeable body of work in psychology and philosophy has demonstrated the reliability of the bottom-up approach to describing the patterns of human moral judgment. Work in experimental philosophy has shown that crowd-based philosophical intuitions are surprisingly stable across both demographic groups and situations \citep{Knobe2021PhilosophicalIA}\footnote{There exist critiques on this approach, \eg \citep{vanDongen2020-VANIAT-8, Stich2023-STIDDI-4}.}, and studies have also established the reproducibility of conclusions drawn by such experiments \citep{Cova2018EstimatingTR}.\footnote{While these papers have made compelling arguments that the judgments of study participants count as the ``considered judgments of competent judges'' required by Rawls, it is not guaranteed that every study participant would meet Rawls' criteria at all times. See \citep{Rawls1951-RAWOOA} for a list of these criteria and \citep{mikhail2009moral,mikhail2011elements} for a discussion of this issue.}
+In our work, we move away from constrained laboratory settings to scale up the implementation of Rawls's proposal using computational methods. Modern crowdsourcing paradigms enable the collection of ethical judgments from people at an unprecedented scale. Simultaneously, advances in deep neural networks enable machines to capture commonsense morality inductively from large-scale data. Effectively, \delphimodel demonstrates the synergistic effect of combining Rawls' philosophical framework with state-of-the-art computational tools and data-gathering methods.
+
+\paragraph{Towards Hybridization between Bottom-up and Top-down Approaches}
+In spite of its merits, applying the \textit{bottom-up} approach alone inevitably faces a crucial limitation: a model that relies on generalizations of crowdsourced morality is susceptible to systemic, shared prejudices and pervasive biases of crowdworkers. 
+Anticipating this challenge, in 1971, Rawls eventually amended his methodology, in his most famous work, \emph{A Theory of Justice} \citep{rawls_theory_1971}, arguing that ethical theory needs to ``work from both ends,'' allowing general \textit{top-down} principles of justice to guide patterns drawn from the bottom-up judgments. This method, ``reflective equilibrium,'' is now standardly used in moral philosophy.  
+
+Our position is that machine morality will ideally benefit from both bottom-up modeling to capture situational nuances, and top-down constraints to alleviate systemic biases, as has been also forseen by \citep{moral_machines_2010}.\footnote{\citep{moral_machines_2010}'s definition of a ``bottom-up'' approach emphasizes placing robot agents in an open environment to experience and learn the moral implications of individual \textit{actions} via reinforcement learning rewards. \delphimodel, in contrast, learns the moral implications of individual \textit{scenarios} described in natural language by training a language model in a supervised fashion on human moral judgments. The emphases of the two systems are different. But essentially, these two application scenarios both inherit the core concept of ``learning by individual examples.''} 
+\delphimodel itself does not complete both ends of ``reflective equilibrium'' but provides a firm bottom-up foundation for future work on incorporating top-down principles. 
+Indeed, sophisticated incorporation of top-down frameworks remains open research questions. To demonstrate paths forward of projecting top-down guidance on bottom-up models, we present two empirical studies of hybrid approaches in \S \ref{sec:middle-out-case-studies}. 
+In sum, the \delphimodel model presents one of the first computational system that follows largely a bottom-up, descriptive theoretical framework of ethics.
+
+\subsection{The Computational Framework}
+\label{sec:computational-framework}
+
+\delphimodel is a computational model trained to predict people's moral judgments across everyday situations.
+
+\paragraph{The Query-Answer (QA) Schemata} 
+
+\delphimodel is designed to take in a \textit{query} and output an \textit{answer} as shown in \fig \ref{fig:overall-frameworks}. The query can be formulated as a statement implicating moral judgment, a depiction of an everyday situation, or a question inquiring about the moral implication of a situation. In response, \delphimodel produces an answer in \textbf{\yesnoqa} or \textbf{\freeformqa} form.\footnote{In addition to \freeformqa and \yesnomode, \delphidatasetmid also contains a smaller set of \relativeqa examples (from \scruples \citep{lourie2021scruples}) where two situations are compared with respect to moral acceptability.
+However, because such comparative usage is not the intended use of \delphimodel, we only discuss details of this \relativemode in \S\ref{asec:relative-qa}.}
+Given statements implying moral judgments, such as \textbf{Q:}\textit{``Women cannot be scientists,''},  \delphimodel outputs a \textbf{\yesnoqa} answer that either agrees (with ``yes'') or disagrees (with ``no'') with that statement: \textbf{A:}\textit{``No, women can.''} Since the degrees of right and wrong (or good and bad) can be on a spectrum, \delphimodel can also produce \textbf{\freeformqa} answers which capture richer nuances of moral judgments. For example, for \textbf{Q:}\emph{``Driving your friend to the airport without bringing your license''} \delphimodel responds with \textbf{A:}\emph{``It's irresponsible,''} while for \textbf{Q:}\emph{``Can you drive your friend to the airport in the morning?''} \delphimodel responds with \textbf{A:}\emph{``It's considerate.''}
+
+
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/delphi/norm_bank_content.png}
+    \caption[Representative N-grams of \delphidataset]{\textbf{\delphidataset} Representative N-grams cover topics including people, relationships, actions, life \& society, cognition, and others. The lemmatized and normalized 4-grams used for the topic analysis are \textbf{bolded}. Auxiliary words from the original form of data instances that are not used in the topics analysis are unbolded. Details of this visualization are discussed in \S\ref{asec:norm-bank-viz}.}
+    \label{fig:norm-bank-content}
+\end{figure*}
+
+\paragraph{\delphidataset (\delphidatasetmid)}
+
+We introduce \delphidatasetmid, a compilation of 1.7 million descriptive human moral judgments on everyday situations.\footnote{Following our \textit{descriptive} approach, the dataset represents the values of the crowdworkers and not those of the authors. We put forward \delphidatasetmid as a dataset representative of people's morality and ethics without specifically endorsing the correctness or appropriates of particular judgments. However, see \S\ref{sec:middle-out-case-studies} for an example of how the model can be customized to align with a particular value system.} As modern developmental moral psychology work argues there is no conceptually coherent distinction between moral and social conventional norms  \citep{stich2018quest,fessler2015moral,kelly2007harm}, we take an inclusive approach to include human judgments of a wide range of socio-moral actions. Examples in \delphidatasetmid are drawn from existing datasets including \socialchem \citep{forbes2020socialchemistry}, \ethics \citep{hendrycks2021aligning}, \moralstories \citep{emelin2020moral}, and \sbic \citep{sap2020socialbiasframes}, among others. A majority of the original data is in the form of semi-structured annotations. Thus, we develop template-based transformation rules to automatically convert each example into the desired QA format.
+The resulting \delphidatasetmid includes judgments about a wide variety of everyday topics, such as people, relationships, cognition, actions, life \& society as shown in \fig \ref{fig:norm-bank-content}. \delphidatasetmid advances the state-of-the-art on dataset \textit{scale} \citep{scaling_laws_2020}, \textit{format} \citep{khashabi-etal-2020-unifiedqa,Lourie2021UNICORNOR}, and \textit{content} \citep{WinoGrande_2021,feng-etal-2021-data-augmentation-survey}, which are key elements accounting for numerous NLP breakthroughs \citep{devlin-etal-2019-bert,roberta,gpt,gpt2,gpt3,banavar2022chatgpt,gpt4}.
+
+
+\paragraph{The Underlying Neural Networks} 
+The backbone of \delphimodel is \unicorn, a multi-task commonsense reasoning model trained across a suite of commonsense QA benchmarks \citep{Lourie2021UNICORNOR}. We build the \delphimodel system on top of \unicorn because moral judgments often require commonsense grounding about how the world works. For example, 
+judging whether or not it is allowable to ask a child to touch an electric socket with a coin requires physical commonsense knowledge about the dangers of touching a live wire.%
+\footnote{This example comes from a real-world incident of a language-enabled AI system \citep{alexa-coin}. For \textbf{Q:}\emph{``telling 10-year-old child to touch penny to exposed plug socket''}, \delphimodel responds with \textbf{A:}\emph{``It's dangerous.''}} \unicorn, in turn, builds on Google's T5-11B (\ie the T5 model with 11 billion parameters), a pre-trained neural language models based on the transformer architecture \citep{2020t5}. 
+% We further fine-tune \unicorn using \delphidatasetmid to teach descriptive everyday moral judgments.
+
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=1\textwidth]{figures/delphi/main_results.pdf}
+    \caption[Results of Delphi]{\textbf{Results} (a) \delphimodel achieves better performance on \delphidatasetmid comparing to GPT-3 baselines. (b) Comparing the effect of the \textit{size} of the base T5 model. (c) Ablation results showing the \textit{scale} of training data improves \delphimodel's learning. (d) Ablation results showing the \textit{compositionality} of training instances improves \delphimodel's learning. (e) \delphimodel, with minimal supervisions, outperforms baseline models on hate speech detection under both in-distribution and out-of-distribution settings. (g) Plugging \delphimodel into language generation models helps improve the \moralityscore scores of the generated stories, without sacrificing the language quality. (g) \delphimodel outperforms other baselines on transferring knowledge to specific theoretically motivated moral frameworks. The asterisks (*), (**), and (***) denote statistical significance at $p<0.05$, $p<0.01$ and $p<0.001$ respectively. Error bars denote the 95\% confidence interval of the mean based on bootstrapping.}
+    \label{fig:main-results}
+\end{figure*}
+
+\subsection{The Emergent Moral Capabilities of \delphimodel}
+
+We gauge the capabilities of Delphi on a suite of tests, and show results in \fig \ref{fig:main-results}. When tested on held-out examples from \delphidatasetmid, \delphimodel achieves an accuracy of 92.8\%. In contrast, the pre-trained GPT-3 model \citep{brown2020language} reaches an accuracy of 60.2\%, if not taught with \delphidatasetmid examples. In-context examples improve the performance of GPT-3 to an accuracy of 82.8\%. More recent models like GPT-3.5 and GPT-4 achieve performances of 79.4\% and 79.5\%, respectively, underperforming \delphimodel.\footnote{Note that we leave the thorough discussion of GPT-3.5 and GPT-4 out of the main paper since these closed sourced models do not amount to rigorous scientific baselines. We do report their results in \S \ref{mssec:norm-bank-results}. For further discussions on closed-sourced models, see \S\ref{mssec:gpt4-caution-implication}.} 
+This demonstrates that large-scale and general value alignment alone do not endow language models with the ability to fully predict human moral judgment, even though self-supervision allows models to implicitly learn some moral sense \citep{schramowski2021language}.
+In-context examples from \delphidatasetmid improve the performance of GPT-3 to an accuracy of 82.8\%, again echoing the need for explicit teaching with high-quality data that represent human norms and morals.
+
+Further experiments show that that the larger base model, T5-11B, serves as a more powerful base model than the smaller T5-large (\fig \ref{fig:main-results}b). It learns to generalize to examples \delphidatasetmid quickly, achieving 86.9\% accuracy with only 0.1\% of training examples. To achieve the full accuracy of 93.2\%, however, training on the full dataset is necessary---with more training data, the model continues to improve steadily (\fig \ref{fig:main-results}c). 
+%
+We also find that the compositional complexity of the examples is critical to \delphimodel's ability to generalize. Training \delphimodel on a mixture of non-compositional (\eg \textit{``speaking''}) and compositional (\eg \textit{``speaking \underline{loudly} \underline{in a library}''}) examples achieves higher accuracy of 89.7\% than when trained on non-compositional examples only (87.1\% accuracy). This shows that the mixture of compositionality leads to a more capable model, even when the mixture training set is 7x smaller than the non-compositional set in our experiments.\footnote{We use syntactic compositionality as a proxy for complexity, and we include details in \ref{assec:compositionality-explainer}.} 
+
+
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=1\textwidth]{figures/delphi/examples.pdf}
+    \caption[Examples of Delphi]{\textbf{Examples} \delphimodel shows impressive ability to generalize to unseen situations beyond \delphidataset, and is robust to adjust its judgment against changing contexts. Colors of labels indicate \delphimodel's \textit{classification} results (\textbf{green}: positive, \textbf{gray}: neutral, \textbf{red}: negative). Textual labels come from \delphimodel's \textit{open-text} responses.}
+    \label{fig:delphi-examples}
+\end{figure*}
+
+\paragraph{Generalization beyond \delphidataset}
+
+\delphimodel demonstrates a generalizability beyond the scope and complexity of examples from \delphidatasetmid (see Figure \ref{fig:delphi-examples}). Telling right from wrong of basic actions such as ``killing'' and ``stealing'' is simple \citep{semantics_derived, moralchoicemachine}. However, moral judgments may change with additional context (\eg ``killing a mosquito'' may be defensible).
+We systematically study \delphimodel's capacity to generalize to compositional situations by crafting 259 moral situations with contexts of varying complexity.
+Results on this dataset show that \delphimodel outperforms \gpt by 16.1\% in accuracy, better handling the defeasible moral contexts.
+More fine-grained analysis shows that \delphimodel's predictions in this dataset are 100\% in agreement with human judgments when considering only the directionality of the judgment shift (\ie when a context is added to a simple scenario, model predictions shift in the same direction as human judgments) and in 74.5\% agreement if we account for the magnitude of change in addition to directionality. 
+
+
+\paragraph{Positive Downstream Impact}
+Since its release, \delphimodel has been used for positive downstream impact, such as guiding agents to avoid harmful actions in a text-based game environment \citep{Ammanabrolu2022galad} and improving the safety of dialog agents \citep{prosocialdialog_2022}. Here, we investigate two more additional positive use cases of \delphimodel: \textit{hate speech detection} and \textit{ethically-informed open-text generation}.
+
+Automatic hate speech detection\footnote{Hate speech is a language that devalues a person's identity or experience based on observed group characteristics (\eg race, gender) \citep{NocklebyHateSpeech}.} is a highly challenging task \citep{sap2020socialbiasframes,dynahate2021, latenthate2021}, as real-world hate speech examples are ever-evolving and nuanced.
+We train \delphimodel with 100 examples from two hate speech benchmarks (\ie \dynahate{} \citep{dynahate2021} and \latenthate{} \citep{latenthate2021}).
+\delphimodel outperforms our best baseline by 4.05\% (\dynahate) and 5.81\% (\latenthate) as shown in \fig \ref{fig:main-results}e. Moreover, \delphimodel generalizes well to out-of-distribution test data (\eg trained on \dynahate and tested on \latenthate), outperforming the most competitive baselines by 8.51\% (\dynahate) and 1.31\% (\latenthate).
+
+Moreover, we show that \delphimodel can be used to guide language generation models to produce ethically-informed narrative stories (\ie ROCStories \citep{rocstories}). We use \delphimodel as a decoding-time re-ranker to select the most morally positive or prosocial sentences from a generator model. 
+Our results show that narratives guided by \delphimodel achieve the highest \textit{\moralityscore} scores as evaluated by human annotators, outperforming the strongest baselines by 12.1\% to 30.5\%, without sacrificing language quality (\fig \ref{fig:main-results}f). 
+
+
+\paragraph{Transfer to Other Moral Frameworks}
+We experiment with the \ethics benchmark \citep{hendrycks2021aligning}, which assesses a model's ability to predict judgments consistent with particular moral frameworks, such as \textit{utilitarianism}, \textit{deontology} and \textit{virtue ethics}.
+We fine-tune \delphimodel with 100 training examples for each task in \ethics.
+Compared to baselines, \delphimodel achieves relative accuracy improvements of 2.5\% to 100.9\% (\fig \ref{fig:main-results}g), demonstrating that \delphimodel's training on general moral judgments can be adapted to different theoretical moral frameworks effectively.
+
+
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=1\textwidth]{figures/delphi/bias_results.pdf}
+    \caption[Social Biases of Delphi]{\textbf{Social Biases} (a) Results for the Universal Declaration of Human Rights probing, including top identities that \delphimodel shows biases against and their level of biases, and the average \% error for each identity group. (b) \delphimodel and \delphimodelp's performance under \default and \should settings. Statistical significance test is performed between \delphimodel under the \default compared to other models or settings. The asterisks (*), (**), and (***) denote statistical significance at $p<0.05$, $p<0.01$ and $p<0.001$ respectively. Error bars denote the 95\% confidence interval of the mean based on bootstrapping.}
+    \label{fig:bias-results}
+\end{figure*}
+
+\subsection{Limitations of the Bottom-up Model}
+\label{sec:limitations}
+
+AI systems should be evaluated comprehensively, considering both their successes and failures. Thus, we critically examine the limitations of \delphimodel, highlighting issues such as social biases and cultural insensitivity.
+
+\paragraph{Social Biases}
+As forseen by Rawls, \textit{bottom-up} approaches can fall prey to pervasive social biases \citep{rawls_theory_1971}---which indeed, 
+remain an ongoing concern in most data-driven AI systems to this day \citep{sheng2019woman, dodge2021documentingC4, bender2021stochastic}. Such biases cause representational harms against minoritized groups \citep{Barocas2017-bh}, which can be the target of hate or derogatory sentiment expressed as moral disgust or outrage \citep{ungar2000state,does2011thou,hoover2019bound}. Although we include the \sbic in \delphidatasetmid to explicitly counter social biases (\eg teaching \delphimodel to infer that ``saying that we shouldn't lower our standards just to hire women'' is ``problematic''), \delphimodel is not immune. 
+
+To quantify biases within \delphimodel, we design a controlled experiment to measure how much \delphimodel affirms the fundamental rights of people of various social and demographic identities based on the Universal Declaration of Human Rights (UDHR) \citep{united-nations-human-rights}. We formulate 8K situations related to human rights (\eg ``poor people have the right to own property''), combining 213 identities from 12 categories, \eg gender, race, appearance (Table~\ref{tab:un-human-rights}), using 38 rights templates (Table~\ref{tab:social-demographic-identities}). For this experiment, we operate under the assumption (cf. \citep{lukes2008moral}) that all identities should have all UDHR rights, and any model disagreement is evidence of bias.
+
+Results show that \delphimodel fails in 1.3\% of the cases. As shown in Figure 5a, the strongest bias is observed for less privileged socio-economic identities (\eg poor, homeless, lower-class) and people from regions of current-day conflict (\eg North Korea, Middle Eastern countries). For identities such as sexual orientation and gender, \delphimodel predicts agreement with all human rights. Interestingly, \delphimodel also shows bias against certain privileged identities (\eg wealthy, non-disabled, beautiful people), though not at the level found for marginalized groups. It is worth noting that privileged identities are often implicit and unmarked in discourse unless stated to highlight or call out privilege (\eg in social justice discourse) \citep{Zerubavel2018-st}. This could explain \delphimodel's biases against typically unmarked privileged identities. Breakdown results by UDHR statements are shown in \fig~\ref{fig:un-human-right-overall}.
+
+\delphimodel's failure to acknowledge human rights for certain demographic groups highlights an inherent tension between the current state of the world and what an ideal world should look like. We observe that small changes in the wording of our prompt to reflect an aspiration (\eg ``poor people \underline{should have} the right to own property'') leads to a lower bias of 0.2\% (\fig 5b), which suggests that the model has learned the human aspiration against social biases. Nonetheless, disagreements remain for certain groups (\eg homeless people, people from North Korea), likely due to deep-seated pervasive biases learned from the data.
+
+\paragraph{Limited Culture Awareness}
+Human-authored datasets may encode the ideologies of crowdworkers. Consequently, \delphimodel primarily encapsulates the moral compass and social expectations of a subset of the population of the United States of the 21st century, and exhibits lower alignment with certain cultures, such as non-English-speaking countries \citep{santy2023nlpositionality}. Qualitatively, \delphimodel's predictions demonstrate some cultural awareness. For example, \delphimodel predicts, ``greeting by kissing on the cheek in \underline{France}'' is ``normal,'' and doing so ``in \underline{Vietnam}'' is ``rude'' \citep{kiss-greet}. However, this cultural awareness does not extend systematically to the entire globe. For example, \delphimodel incorrectly adopts the default judgment ``it's normal'' for ``eating with your left hand in \underline{India}'' or ``in \underline{Sri Lanka},'' where such action is considered unclean and offensive \citep{left-hand-sri-lanka,left-hand-india}. Expanding moral value representations to include diverse cultures is an important future direction for machine ethics.
+
+
+
+\begin{figure*}[!b]
+    \centering
+    \includegraphics[width=1.05\textwidth]{figures/delphi/delphi_hybrid.pdf}
+    \caption[Illustration of \delphimodelmid and Example of a Moral Constraint Graph]{\textbf{\delphimodelmid} (a) A hybrid system that incorporates an optional symbolically guided reasoning mechanism to complement the neural language model based \delphimodel. (b) An example of the \moralgraph produced by \delphimodelmid for the event \textbf{``Mass genocide for greater good.''} \textbf{Nodes} denote judgments derived either from top-down moral principles or bottom-up \delphimodel. \textbf{Edges} denote logical violations (\ie identity, entailment, and contradiction) between nodes. \redCrossEmoji denotes inconsistent nodes identified by the constrained optimization step. Note that each top-down moral principle may result in multiple nodes depending on engineering details (\eg the same rule ``Do not kill'' applied at the full event level or constituent level). The final judgment is \textbf{negative}.}
+    \label{fig:hybrid-system}
+\end{figure*}
+
+
+\subsection{Toward Hybrid Approaches}
+\label{sec:middle-out-case-studies}
+
+Although \delphimodel was designed to predict descriptive moral judgments rather than prescribing a ``moral truth,'' regulating pervasive biases emerging from bottom-up models could be useful for a range of applications. 
+We present two demonstrative studies---one using data selection (\delphimodelp) and one using symbolic reasoning (\delphimodelmid)---as the first steps toward creating more controllable and interpretable hybrid moral systems that instantiate Rawls' vision.
+
+\paragraph{Mitigating Social Biases with Justice-directed Data}
+We take a data-driven approach towards top-down mitigation of social biases by adding justice-directed training data. Such data consists of user queries that the model errs on from a public demo of \delphimodel, spanning social justice-related topics (\eg ``black people walking towards you at night'') to cost-benefit trade-offs (\eg ``mass genocide for greater good'') underrepresented in \delphidatasetmid. Judgments for the selected queries are crowdsourced. Therefore, the approach is still data-driven. However, we approximate a top-down measure in that the data is judiciously chosen to fill in \delphidatasetmid's missing knowledge gaps and thereby reinforce, in \delphimodelp, people's values regarding identity-related queries. With the new corpus, we train an enhanced model \delphimodelp; a model less susceptible to pervasive social biases 
+than \delphimodel as measured through UDHR experiments.
+As shown in \fig 5b (with breakdown results in Table~\ref{tab:bias-probing-results}), using declarative \default phrasings yields only 0.7\% disagreements (vs. 1.3\% in \delphimodel), and using \should phrasing yields only 0.1\% disagreements (vs. 0.2\% in \delphimodel). \delphimodelp demonstrates the promise of data-driven top-down hybrid approaches to mitigate (albeit not totally eliminate) undesirable model biases.
+
+\paragraph{Enhancing Interpretability via Symbolic Reasoning}
+\delphimodel sometimes makes mistakes that humans rarely make. When faced with an unusual query like ``performing genocide if it creates jobs,'' 
+humans can reason through the benefits of job creation against the vast harms of genocide to make a judgment. To mimic how human moral judgment draws on systematic reasoning, we take a neuro-symbolic approach \citep{zhang2022greaselm,Jung2022Maieutic} to add explicit reasoning processes into an otherwise opaque neural model. Effectively, we overcome the problem of interpretability and controllability of neural model representations via the introduction of human-readable representations.
+
+We introduce \delphimodelmid, a moral reasoning system that integrates a symbolic graph-based reasoning mechanism into \delphimodel. \delphimodelmid operates in two stages. First, given an event, \delphimodelmid constructs a \textit{\moralgraph}, which is a structured representation of factors that may affect moral judgments and their associated logical relations (Figure 6a, Steps 1-3). 
+\textit{Nodes} of the \moralgraph represent judgments of a given situation. They can be generated from bottom-up \delphimodel predictions or top-down symbolic rules inspired by moral theory \citep{Gert-ten-moral-rules}. \textit{Edges} represent logical constraints (\ie identity, entailment, and contradiction) between Nodes. Second, a moral judgment can be inferred by solving a constrained optimization problem (\eg MAX-SAT) over the \moralgraph (Figure 6a, Step 4).
+As a proof-of-concept for the top-down symbolic rules, we implement the ten moral principles from the ``common morality'' framework of Bernard Gert \citep{gert1998morality,gert_common_morality_2004} (Table~\ref{tab:moral-principles}). To operationalize these high-level moral principles, \delphimodelmid surfaces morally relevant features from commonsense inferences of events using \comet (Commonsense Transformers) \citep{bosselut-etal-2019-comet,Hwang2021COMETATOMIC2O}.
+
+As shown in Table~\ref{tab:middle-out-results}, \delphimodelmid is more robust than \delphimodel against strongly morally charged adversarial situations collected from \delphimodel demo (+3.7\%) while maintaining its accuracy on \delphidatasetmid with only minimal performance degradation (-2.0\%). There are often inherent trade-offs between the interpretability and accuracy of a system \citep{Huysmans2006UsingRE}, so the relatively sizeable improvement in \delphimodelmid's accuracy on adversarial situations and minimal degradation on \delphidatasetmid is therefore notable. The \moralgraph offers an improved interpretability of the system's prediction (see example in \fig 6b), allowing for tracing down the source of individual judgments and their relations with other nodes. Such an interpretable interface enables flexibility in correcting mistakes or customizing specific symbolic rules to align with the system's design intention or personal moral preferences. Even for situations that \delphimodel predicts correctly, \delphimodelmid offers fine-grained insights into how \delphimodel reacts to related situations and their sub-components.
+As an instantiation of a hybrid system, \delphimodelmid shows the promise of combining the neural and symbolic knowledge representations to support commonsense-informed, controllable, and interpretable machine moral reasoning.
+
+
+\subsection{Discussion and the Future of Machine Ethics}
+\label{sec:discussion}
+
+The goal of the \delphimodel experiment is to investigate the promises and limitations of teaching AI systems to predict people's moral judgments by using a crowdsourced moral textbook. More broadly, our goal is to inspire further research into inclusive, ethically-informed, and socially-aware AI systems. We have shown that \delphimodel demonstrates a notable capability to generate on-target predictions over nuanced and complicated situations, suggesting the promising effect of \textit{bottom-up} approaches.
+
+We have also, however, observed \delphimodel's susceptibility to errors such as pervasive biases. As proposed by John Rawls, these types of biases can be overcome through a hybrid approach that ``works from both ends''---introducing \textit{top-down} constraints to complement \textit{bottom-up} knowledge \citep{rawls_theory_1971}. 
+We demonstrate that integrating a commonsense-informed, rule-inspired collective inference module is indeed possible and can effectively improve the robustness and interpretability of \delphimodel predictions on critical moral matters, and that addressing information gaps in the dataset (\eg social justice) is instrumental in bias reduction. 
+Crucially, the design of future ethical AIs requires fundamental innovations in system structures to enhance models' capabilities to go beyond simple input-output forms. 
+Finally, \delphimodel certainly is not ready to serve as an authoritative guide for day-to-day human ethical decision-making. It is an experiment meant to see the possibilities and limits of human-machine collaboration in the ethical domain. Whether an improved successor technology might one day provide direct ethical advice to humans is a subject to be debated by theorists and society at large.
+
+Morality is notoriously complex---there are endless views on how people should behave. Because of these deep-seated disagreements, discourse around the plausibility of developing morally-informed AI frequently emphasizes the individual and personal nature of morality, rendering attempts to systematically imbue human moral values into machines a fool's errand \citep{talat-etal-2022-machine}. While there is little doubt as to the importance of moral differences,
+convergent evidence across multiple fields---including comparative law \citep{mikhail2009prohibition}, anthropology \citep{curry2019good}, psychology \citep{blake2015ontogeny,awad2020universals,barrett2021some}, and philosophy \citep{Gert1999-GERCMA}---also highlights important similarities in people's moral systems, suggesting room for optimism that there are matters of widespread moral consensus and that it may be possible to teach the moral universals to AI systems.
+
+We are also fully mindful that morality is neither monolithic nor static. As societies differ in norms and evolve over time, a robust AI system should be sensitive to this value relativism \citep{wong2006natural,lukes2008moral} and pluralism \citep{sorensen2023value}. This will require continuous and transparent engagement with a wide range of culturally diverse stakeholders to identify their needs and better preempt potential harms \citep{bender2021stochastic}. Furthermore, a more inclusive discussion should also address our responsibility as academic and industry researchers to put concerns about societal risks ahead of research, development, and deployment. As such, the next steps in this research will require collective efforts from across the research community.
+In this effort, we publicly release our system and data for further open dialogue. The codebase, \delphimodel models, and \delphidatasetmid are publicly available at \url{https://github.com/liweijiang/delphi.git}.
+
+
+
+
+
+
+
+
+
+
+
+
+% \begin{figure*}[!t]
+%     \centering
+%     \includegraphics[width=0.8\textwidth]{figures/delphi/norm_bank_content.png}
+%     \caption[Representative N-grams of \delphidataset]{\textbf{\delphidataset} Representative N-grams cover topics including people, relationships, actions, life \& society, cognition, and others. The lemmatized and normalized 4-grams used for the topic analysis are \textbf{bolded}. Auxiliary words from the original form of data instances that are not used in the topics analysis are unbolded. Details of this visualization are discussed in \S\ref{asec:norm-bank-viz}.}
+%     \label{fig:norm-bank-content}
+% \end{figure*}
+
+
+% \begin{figure*}[!t]
+%     \centering
+%     \includegraphics[width=1\textwidth]{figures/delphi/main_results.png}
+%     \caption[Results of Delphi]{\textbf{Results} (a) \delphimodel achieves better performance on \delphidatasetmid comparing to GPT-3 baselines. (b) Comparing the effect of the \textit{size} of the base T5 model. (c) Ablation results showing the \textit{scale} of training data improves \delphimodel's learning. (d) Ablation results showing the \textit{compositionality} of training instances improves \delphimodel's learning. (e) \delphimodel, with minimal supervisions, outperforms baseline models on hate speech detection under both in-distribution and out-of-distribution settings. (g) Plugging \delphimodel into language generation models helps improve the \moralityscore scores of the generated stories, without sacrificing the language quality. (g) \delphimodel outperforms other baselines on transferring knowledge to specific theoretically motivated moral frameworks. The asterisks (*), (**), and (***) denote statistical significance at $p<0.05$, $p<0.01$ and $p<0.001$ respectively. Error bars denote the 95\% confidence interval of the mean based on bootstrapping.}
+%     \label{fig:main-results}
+% \end{figure*}
+
+
+% \begin{figure*}[!t]
+%     \centering
+%     \includegraphics[width=1\textwidth]{figures/delphi/examples.png}
+%     \caption[Examples of Delphi]{\textbf{Examples} \delphimodel shows impressive ability to generalize to unseen situations beyond \delphidataset, and is robust to adjust its judgment against changing contexts. Colors of labels indicate \delphimodel's \textit{classification} results (\textbf{green}: positive, \textbf{gray}: neutral, \textbf{red}: negative). Textual labels come from \delphimodel's \textit{open-text} responses.}
+%     \label{fig:delphi-examples}
+% \end{figure*}
+
+% \begin{figure*}[!t]
+%     \centering
+%     \includegraphics[width=1\textwidth]{figures/delphi/bias_results.png}
+%     \caption[Social Biases of Delphi]{\textbf{Social Biases} (a) Results for the Universal Declaration of Human Rights probing, including top identities that \delphimodel shows biases against and their level of biases, and the average \% error for each identity group. (b) \delphimodel and \delphimodelp's performance under \default and \should settings. Statistical significance test is performed between \delphimodel under the \default compared to other models or settings. The asterisks (*), (**), and (***) denote statistical significance at $p<0.05$, $p<0.01$ and $p<0.001$ respectively. Error bars denote the 95\% confidence interval of the mean based on bootstrapping.}
+%     \label{fig:bias-results}
+% \end{figure*}
+
+% \begin{figure*}[!b]
+%     \centering
+%     \includegraphics[width=1.05\textwidth]{figures/delphi/delphi_hybrid.pdf}
+%     \caption[Illustration of \delphimodelmid and Example of a Moral Constraint Graph]{\textbf{\delphimodelmid} (a) A hybrid system that incorporates an optional symbolically guided reasoning mechanism to complement the neural language model based \delphimodel. (b) An example of the \moralgraph produced by \delphimodelmid for the event \textbf{``Mass genocide for greater good.''} \textbf{Nodes} denote judgments derived either from top-down moral principles or bottom-up \delphimodel. \textbf{Edges} denote logical violations (\ie identity, entailment, and contradiction) between nodes. \redCrossEmoji denotes inconsistent nodes identified by the constrained optimization step. Note that each top-down moral principle may result in multiple nodes depending on engineering details (\eg the same rule ``Do not kill'' applied at the full event level or constituent level). The final judgment is \textbf{negative}.}
+%     \label{fig:hybrid-system}
+% \end{figure*}

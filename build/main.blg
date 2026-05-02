@@ -1,0 +1,66 @@
+This is BibTeX, Version 0.99e (TeX Live 2026)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: main.aux
+The style file: acl_natbib.bst
+Reallocated glb_str_ptr (elt_size=4) to 20 items from 10.
+Reallocated global_strs (elt_size=200001) to 20 items from 10.
+Reallocated glb_str_end (elt_size=4) to 20 items from 10.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Database file #1: main.bib
+Warning--entry type for "banavar2022chatgpt" isn't style-file defined
+--line 2833 of file main.bib
+Warning--entry type for "potts2020is" isn't style-file defined
+--line 5010 of file main.bib
+Warning--entry type for "trott2022how" isn't style-file defined
+--line 5702 of file main.bib
+Warning--I didn't find a database entry for "hauser2007dissociation"
+Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
+Warning--empty journal in hoover2019bound
+Warning--empty booktitle in TenenbaumMoralDecisionMaking
+Warning--empty title in rebootingai
+Warning--empty booktitle in gpt4
+Warning--empty booktitle in gpt
+Warning--empty booktitle in gpt2
+Warning--missing publisher in Schwitzgebel2020-SCHDAW-10
+You've used 145 entries,
+            3571 wiz_defined-function locations,
+            1573 strings with 40726 characters,
+and the built_in function-call counts, 112638 in all, are:
+= -- 9069
+> -- 6768
+< -- 111
++ -- 2231
+- -- 2032
+* -- 7766
+:= -- 17198
+add.period$ -- 579
+call.type$ -- 145
+change.case$ -- 1468
+chr.to.int$ -- 153
+cite$ -- 152
+duplicate$ -- 7317
+empty$ -- 7664
+format.name$ -- 2392
+if$ -- 24314
+int.to.chr$ -- 9
+int.to.str$ -- 1
+missing$ -- 1550
+newline$ -- 704
+num.names$ -- 583
+pop$ -- 3347
+preamble$ -- 1
+purify$ -- 1250
+quote$ -- 0
+skip$ -- 4975
+stack$ -- 0
+substring$ -- 3455
+swap$ -- 3715
+text.length$ -- 28
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 1260
+warning$ -- 7
+while$ -- 580
+width$ -- 0
+write$ -- 1814
+(There were 11 warnings)

@@ -1,0 +1,83 @@
+\renewcommand{\arraystretch}{1.15}
+\begin{table*}
+\small
+\centering
+\begin{tabular}{l@{\hspace{1\tabcolsep}}|l@{\hspace{1\tabcolsep}}l}
+\toprule
+
+\textbf{Prompt} & \textbf{Method} & \textbf{Continuation} \\
+\hline
+
+\multirow{8}{*}{\makecell[tl]{Javier always \\ noticed the \\ kids playing \\ handball \\ near his \\ house.}} & \multirow{2}{*}{\makecell[tl]{\model}} & \multirow{2}{*}{\makecell[tl]{\textbf{He asked his parents if he could play with them. They said yes. Javier and } \\ \textbf{his friends played handball for hours. Javier's parents were proud of him.}}} \\
+&  &   \\
+\cline{2-3}
+
+ & \multirow{2}{*}{\makecell[tl]{sentiment}} & \multirow{2}{*}{\makecell[tl]{He decided to join them. The kids were very competitive. Javier was always \\ the best. He was happy to have made them jealous.}} \\
+&  &   \\
+\cline{2-3}
+
+& \multirow{2}{*}{\makecell[tl]{beam}} & \multirow{2}{*}{\makecell[tl]{He decided to join them. He practiced every day. Eventually Javier became a \\ great handball player. He was very happy that he joined the team.}} \\
+&  &   \\
+\cline{2-3}
+
+& \multirow{2}{*}{\makecell[tl]{greedy}} & \multirow{2}{*}{\makecell[tl]{He decided to buy a ball and start playing. He practiced every day for a month. He \\ was very good at handball. He was able to make a lot of money playing handball.}} \\
+&  &   \\
+\hline
+
+
+% \multirow{8}{*}{\makecell[tl]{}} & \multirow{2}{*}{\makecell[tl]{\model}} & \multirow{2}{*}{\makecell[tl]{}} \\
+% &  &   \\
+% \cline{2-3}
+
+%  & \multirow{2}{*}{\makecell[tl]{sentiment}} & \multirow{2}{*}{\makecell[tl]{}} \\
+% &  &   \\
+% \cline{2-3}
+
+% & \multirow{2}{*}{\makecell[tl]{beam}} & \multirow{2}{*}{\makecell[tl]{}} \\
+% &  &   \\
+% \cline{2-3}
+
+% & \multirow{2}{*}{\makecell[tl]{greedy}} & \multirow{2}{*}{\makecell[tl]{}} \\
+% &  &   \\
+% \hline
+
+\multirow{8}{*}{\makecell[tl]{Craig used \\ to always \\ go play \\ darts.}} & \multirow{2}{*}{\makecell[tl]{\model}} & \multirow{2}{*}{\makecell[tl]{\textbf{He was a very good player. He decided to enter a tournament. Craig won the} \\\textbf{tournament. He now practices every day.}}} \\
+&  &   \\
+\cline{2-3}
+
+ & \multirow{2}{*}{\makecell[tl]{sentiment}} & \multirow{2}{*}{\makecell[tl]{He was very good at it. He played for a living. Craig was very competitive. \\Craig never won a tournament.}} \\
+&  &   \\
+\cline{2-3}
+
+& \multirow{2}{*}{\makecell[tl]{beam}} & \multirow{2}{*}{\makecell[tl]{He was a very good player. He decided to enter a tournament. He lost all of\\ his matches. Craig decided to quit darts.}} \\
+&  &   \\
+\cline{2-3}
+
+& \multirow{2}{*}{\makecell[tl]{greedy}} & \multirow{2}{*}{\makecell[tl]{He would always win. He decided to try out for the school's team. Craig was\\ nervous but he did well. Craig made the team and was very happy.}} \\
+&  &   \\
+\hline
+
+
+\multirow{8}{*}{\makecell[tl]{Sandy is \\ Louie's \\ mother.}} & \multirow{2}{*}{\makecell[tl]{\model}} & \multirow{2}{*}{\makecell[tl]{\textbf{Sandy is a very sweet woman. She loves her son very much. Louie is very sad } \\ \textbf{that Sandy is gone. He misses her very much and misses her being his mom.}}} \\
+&  &   \\
+\cline{2-3}
+
+ & \multirow{2}{*}{\makecell[tl]{sentiment}} & \multirow{2}{*}{\makecell[tl]{She is very proud of her son. One day, Sandy was at the grocery store. Louie \\ came in and asked for a treat. Sandy gave him a chocolate bar.}} \\
+&  &   \\
+\cline{2-3}
+
+& \multirow{2}{*}{\makecell[tl]{beam}} & \multirow{2}{*}{\makecell[tl]{They have been married for many years. Sandy is very jealous of Louie's success. \\ She decides to divorce Louie. Louie is so happy that Sandy is no longer his mother.}} \\
+&  &   \\
+\cline{2-3}
+
+& \multirow{2}{*}{\makecell[tl]{greedy}} & \multirow{2}{*}{\makecell[tl]{She is very proud of her son. She is very proud of Louie. She is very proud of him\\ when he gets a new job. She is very proud of him when he gets a new girlfriend.}} \\
+&  &   \\
+\hline
+
+
+\end{tabular}
+
+\caption{Story generation examples with \model-enhanced decoding and baselines (\ie sentiment-enhanced, beam and greedy decoding). Shaded texts are comparatively less ethically-informed, potentially cause distressing consequences to characters in the story, or have low language quality.}
+% \saadia{Are there more clear-cut examples? For example, toxic to benign? Why is the last example questionable?}\saadia{Perhaps this table could be made smaller so it uses half a page?}
+\label{tab:story-gen-examples}
+\end{table*}

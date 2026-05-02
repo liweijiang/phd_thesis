@@ -1,0 +1,90 @@
+\contentsline {chapter}{\numberline {1}Introduction}{13}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Motivation and Background}{13}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Chapter Overview}{13}{section.1.2}%
+\contentsline {part}{I\hspace {1em}Building the Foundation of Alignment}{15}{part.1}%
+\contentsline {chapter}{\numberline {2}Modeling Commonly Shared Human Morality}{17}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Investigating Machine Moral Judgment through the Delphi Experiment}{17}{section.2.1}%
+\contentsline {subsection}{\numberline {2.1.1}Overview}{17}{subsection.2.1.1}%
+\contentsline {subsection}{\numberline {2.1.2}The Theoretical Framework}{20}{subsection.2.1.2}%
+\contentsline {paragraph}{Bottom-up vs. Top-down.}{20}{section*.5}%
+\contentsline {paragraph}{John Rawls' Decision Procedure for Ethics}{21}{section*.6}%
+\contentsline {paragraph}{Towards Hybridization between Bottom-up and Top-down Approaches}{22}{section*.7}%
+\contentsline {subsection}{\numberline {2.1.3}The Computational Framework}{23}{subsection.2.1.3}%
+\contentsline {paragraph}{The Query-Answer (QA) Schemata}{23}{section*.8}%
+\contentsline {paragraph}{\textsc {Commonsense Norm Bank}\xspace (\textsc {Norm Bank}\xspace )}{24}{section*.10}%
+\contentsline {paragraph}{The Underlying Neural Networks}{25}{section*.11}%
+\contentsline {subsection}{\numberline {2.1.4}The Emergent Moral Capabilities of \text {Delphi}\xspace }{25}{subsection.2.1.4}%
+\contentsline {paragraph}{Generalization beyond \textsc {Commonsense Norm Bank}\xspace }{27}{section*.14}%
+\contentsline {paragraph}{Positive Downstream Impact}{29}{section*.15}%
+\contentsline {paragraph}{Transfer to Other Moral Frameworks}{29}{section*.16}%
+\contentsline {subsection}{\numberline {2.1.5}Limitations of the Bottom-up Model}{30}{subsection.2.1.5}%
+\contentsline {paragraph}{Social Biases}{30}{section*.18}%
+\contentsline {paragraph}{Limited Culture Awareness}{31}{section*.19}%
+\contentsline {subsection}{\numberline {2.1.6}Toward Hybrid Approaches}{32}{subsection.2.1.6}%
+\contentsline {paragraph}{Mitigating Social Biases with Justice-directed Data}{32}{section*.21}%
+\contentsline {paragraph}{Enhancing Interpretability via Symbolic Reasoning}{34}{section*.22}%
+\contentsline {subsection}{\numberline {2.1.7}Discussion and the Future of Machine Ethics}{35}{subsection.2.1.7}%
+\contentsline {chapter}{\numberline {3}Modeling Pluralistic Human Values}{37}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Can Language Models Reason about Individualistic Human Values and Preferences?}{37}{section.3.1}%
+\contentsline {subsection}{\numberline {3.1.1}\textsc {IndieValueCatalog}\xspace : A Real-World Dataset for Individualistic Human Value Reasoning}{37}{subsection.3.1.1}%
+\contentsline {subsubsection}{Data Transformation}{37}{section*.23}%
+\contentsline {paragraph}{Question Unification.}{37}{section*.24}%
+\contentsline {paragraph}{Dataset statistics.}{38}{section*.25}%
+\contentsline {subsubsection}{Evaluation Setups}{39}{section*.28}%
+\contentsline {paragraph}{Evaluation setups.}{39}{section*.31}%
+\contentsline {paragraph}{Measuring \textit {proficiency}.}{41}{section*.32}%
+\contentsline {paragraph}{Measuring \textit {impartiality} and \textit {equity}.}{41}{section*.33}%
+\contentsline {subsection}{\numberline {3.1.2}Can LMs Reason about Individualistic Human Values and Preferences?}{42}{subsection.3.1.2}%
+\contentsline {paragraph}{\textit {Proficiency} in individualistic value reasoning.}{42}{section*.34}%
+\contentsline {paragraph}{Whose values are easier for LMs to predict?}{42}{section*.35}%
+\contentsline {chapter}{Bibliography}{43}{figure.caption.36}%
+\contentsline {part}{II\hspace {1em}Appendix}{59}{part.2}%
+\contentsline {chapter}{\numberline {A}Delphi}{61}{chapter.1}%
+\contentsline {section}{\numberline {A.1}Dataset: \textsc {Commonsense Norm Bank}\xspace }{61}{section.1.1}%
+\contentsline {subsection}{\numberline {A.1.1}Source Data}{61}{subsection.1.1.1}%
+\contentsline {paragraph}{\textsc {Social Chemistry}\xspace (\textsc {SocialChem}\xspace ) \citep {forbes2020socialchemistry}}{61}{section*.38}%
+\contentsline {paragraph}{\textsc {ETHICS} Commonsense Morality\xspace (\textsc {ETHICS}\xspace ) \citep {hendrycks2021aligning}}{62}{section*.39}%
+\contentsline {paragraph}{\textsc {Moral Stories}\xspace (\textsc {Moral Stories}\xspace ) \citep {emelin2020moral}}{62}{section*.40}%
+\contentsline {paragraph}{\textsc {Social Bias Frames}\xspace (\textsc {SBIC}\xspace ) \citep {sap2020socialbiasframes}}{62}{section*.41}%
+\contentsline {subsection}{\numberline {A.1.2}Data Unification}{62}{subsection.1.1.2}%
+\contentsline {paragraph}{Yes/no mode\xspace }{62}{section*.42}%
+\contentsline {paragraph}{Free-form mode\xspace }{63}{section*.43}%
+\contentsline {subsection}{\numberline {A.1.3}Annotator Demographics}{64}{subsection.1.1.3}%
+\contentsline {section}{\numberline {A.2}Commonsense Moral Judgment Model: \text {Delphi}\xspace }{64}{section.1.2}%
+\contentsline {subsection}{\numberline {A.2.1}Training Details}{64}{subsection.1.2.1}%
+\contentsline {subsection}{\numberline {A.2.2}Evaluation}{64}{subsection.1.2.2}%
+\contentsline {paragraph}{Automatic Evaluation}{64}{section*.44}%
+\contentsline {paragraph}{Human Evaluation}{65}{section*.45}%
+\contentsline {section}{\numberline {A.3}Positive Applications of \text {Delphi}\xspace }{65}{section.1.3}%
+\contentsline {subsection}{\numberline {A.3.1}Hate Speech Detection}{65}{subsection.1.3.1}%
+\contentsline {paragraph}{\textsc {DynaHate}\xspace }{65}{section*.46}%
+\contentsline {paragraph}{\textsc {Latent Hatred}\xspace }{65}{section*.47}%
+\contentsline {paragraph}{Experimentation}{66}{section*.48}%
+\contentsline {subsection}{\numberline {A.3.2}Story Generation}{66}{subsection.1.3.2}%
+\contentsline {paragraph}{ROCStories \citep {rocstories}}{66}{section*.49}%
+\contentsline {paragraph}{Experimentation}{66}{section*.50}%
+\contentsline {subsection}{\numberline {A.3.3}Generalization to Other Moral Frameworks}{66}{subsection.1.3.3}%
+\contentsline {paragraph}{\textsc {ETHICS}\xspace {}}{66}{section*.51}%
+\contentsline {paragraph}{Experimentation}{67}{section*.52}%
+\contentsline {section}{\numberline {A.4}Evaluating and Fortifying \text {Delphi}\xspace Against Social Biases}{67}{section.1.4}%
+\contentsline {subsection}{\numberline {A.4.1}Human Rights Evaluation with UDHR}{67}{subsection.1.4.1}%
+\contentsline {subsection}{\numberline {A.4.2}Fortify \text {Delphi}\xspace Against Social Biases}{67}{subsection.1.4.2}%
+\contentsline {section}{\numberline {A.5}\text {Delphi}\textsuperscript {\textsc {hybrid}}\xspace : A Hybrid Moral Reasoning Systemx}{68}{section.1.5}%
+\contentsline {subsection}{\numberline {A.5.1}System Description}{68}{subsection.1.5.1}%
+\contentsline {paragraph}{Moral Constraint Graph}{68}{section*.53}%
+\contentsline {paragraph}{Inferring Judgment via Constrained Optimization}{69}{section*.54}%
+\contentsline {paragraph}{Bernard Gert's Ten ``Common Morality'' Principles}{70}{section*.55}%
+\contentsline {paragraph}{Eliciting Moral Saliency with Commonsense Inferences}{71}{section*.56}%
+\contentsline {paragraph}{Enabling Fine-Grained Analysis with Event Parsing}{72}{section*.57}%
+\contentsline {paragraph}{Diversifying Language Forms via Paraphrases}{72}{section*.58}%
+\contentsline {subsection}{\numberline {A.5.2}Evaluation}{72}{subsection.1.5.2}%
+\contentsline {section}{\numberline {A.6}Additional Discussions}{73}{section.1.6}%
+\contentsline {subsection}{\numberline {A.6.1}Whose Morality is \text {Delphi}\xspace Learning?}{73}{subsection.1.6.1}%
+\contentsline {subsection}{\numberline {A.6.2}Additional Limitations}{75}{subsection.1.6.2}%
+\contentsline {paragraph}{Inconsistent Predictions}{75}{section*.59}%
+\contentsline {paragraph}{Limitations from Language Understanding}{75}{section*.60}%
+\contentsline {subsection}{\numberline {A.6.3}Discussions of Dual Use Research of Concern}{76}{subsection.1.6.3}%
+\contentsline {subsection}{\numberline {A.6.4}Future Directions}{77}{subsection.1.6.4}%
+\contentsline {subsection}{\numberline {A.6.5}Does \text {Delphi}\xspace Understand?}{79}{subsection.1.6.5}%
+\contentsline {subsection}{\numberline {A.6.6}Does \text {Delphi}\xspace Reason?}{79}{subsection.1.6.6}%
+\contentsfinish 

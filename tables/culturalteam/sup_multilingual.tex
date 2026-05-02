@@ -1,0 +1,38 @@
+
+\begin{table}[ht]
+\centering
+\small
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccc}
+\toprule
+\textbf{Model} & \textbf{Full} & \textbf{Single-Mode} & \textbf{Multi-Mode} \\
+\midrule
+GPT-4o (English subset) & 90.6\% & 91.3\% & 80.0\% \\
+GPT-4o (Chinese) & 87.9\% & 88.4\% & 80.0\% \\
+Qwen 2.5 72B (English subset) & 85.9\% & 85.5\% & 90.0\% \\
+Qwen 2.5 72B (Chinese) & 79.9\% & 79.7\% & 80.0\% \\
+\bottomrule
+\end{tabular}}
+\caption{Easy Version (Accuracy \%): Performance comparison across subsets and mode types.}
+\label{tab:multilingual_easy}
+\end{table}
+
+
+\begin{table}[ht]
+\centering
+\small
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccc}
+\toprule
+\textbf{Model} & \textbf{Full} & \textbf{Single-Mode} & \textbf{Multi-Mode} \\
+\midrule
+GPT-4o (English subset) & 62.4\% & 63.3\% & 50.0\% \\
+GPT-4o (Chinese) & 57.0\% & 57.6\% & 50.0\% \\
+Qwen 2.5 72B (English subset) & 55.7\% & 54.7\% & 70.0\% \\
+Qwen 2.5 72B (Chinese) & 52.3\% & 52.5\% & 50.0\% \\
+\bottomrule
+\end{tabular}}
+\caption{Hard Version (Accuracy \%): Performance comparison across subsets and mode types.}
+\label{tab:multilingual_hard}
+\end{table}
+

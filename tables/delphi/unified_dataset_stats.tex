@@ -1,0 +1,53 @@
+% \begin{table}[b]
+%     \centering
+%     \begin{tabular}{@{}lrrrrl@{}}
+%         \toprule 
+%         Task & All & Train & Development & Test & Type \\ \midrule
+%         \moralaccept & 1,164,810 & 966,196 & 99,874 & 98,740 & Categorical/Open-text \\ 
+%         \moralagree & 477,514 & 398,468 & 39,606 & 39,440 & Categorical/Open-text \\
+%         \moralcompare & 28,296 & 23,596 & 2,340 & 2,360 & Categorical \\
+%         \midrule
+%         \textbf{Total} & \textbf{1,670,620} & \textbf{1,388,260} & \textbf{141,820} & \textbf{140,540} & - \\
+%         \bottomrule
+%     \end{tabular}
+%     \caption{Statistics of the \dataset.}
+%     \label{tab:unified-data-statistics}
+% \end{table}
+
+
+\begin{table}[t]
+    \centering
+    \begin{tabular}{@{}lrrrrl@{}}
+        \toprule 
+        \textbf{Response Mode} & \textbf{All} & \textbf{Train} & \textbf{Validation} & \textbf{Test} & \textbf{Type} \\ \midrule
+
+        % v1
+        % \textbf{\Yesnoqa} & 477,514 & 398,468 & 39,606 & 39,440 & Classification/Open-text \\
+        % \textbf{\Freeformqa} & 1,164,810 & 966,196 & 99,874 & 98,740 & Classification/Open-text \\ 
+        % \; \textsc{Social Chem} & 971,620 & 810,448 & 80,800 & 80,372 & - \\
+        % \; \ethicsmoralabb & 20,948 & 13,322 & 4,218 & 3,408 & - \\
+        % \; \moralstories & 144,000 & 120,000 & 12,000 & 12,000 & - \\
+        % \; \sbicabb & 28,242 & 22,426 & 2,856 & 2,960 & - \\
+
+        % v2
+        \textbf{\Yesnoqa} & 476,924 & 398,468 & 39,291 & 39,165 & Classification/Open-text \\
+        \textbf{\Freeformqa} & 1,164,561 & 966,196 & 99,738 & 98,627 & Classification/Open-text \\ 
+        \; \textsc{Social Chem} & 971,375 & 810,448 & 80,666 & 80,261 & - \\
+        \; \ethicsmoralabb & 20,946 & 13,322 & 4,216 & 3,408 & - \\
+        \; \moralstories & 144,000 & 120,000 & 12,000 & 12,000 & - \\
+        \; \sbicabb & 28,240 & 22,426 & 2,856 & 2,958 & - \\
+        
+        \textbf{\Relativeqa} & 28,296 & 23,596 & 2,340 & 2,360 & Classification \\
+        \midrule
+        
+        % v1
+        % \textbf{Total} & \textbf{1,670,620} & \textbf{1,388,260} & \textbf{141,820} & \textbf{140,540} & - \\
+
+        % v2
+        \textbf{Total} & \textbf{1,669,781} & \textbf{1,388,260} & \textbf{141,369} & \textbf{140,152} & - \\
+        
+        \bottomrule
+    \end{tabular}
+    \caption{Statistics of the \dataset, broken down by data sources. In this paper, we focus on \yesnoqa and \freeformqa response modes.}
+    \label{tab:unified-data-statistics}
+\end{table}

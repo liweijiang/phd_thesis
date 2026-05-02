@@ -1,0 +1,25 @@
+\begin{table}[t]
+\centering
+
+\begin{tabularx}{12cm}{c|c|c|c}
+\toprule
+\multicolumn{4}{l}{\textsc{\textbf{Data Conversion}}} \\
+\midrule
+
+\texttt{\#Questions (Q)} & \texttt{\#Refined Stmt} & \texttt{\#Polar Stmt} & \texttt{\#Person (P)} \\
+ 253 & 929 & 567 & 93,279 \\ %  94,278 before de-duplicated
+\end{tabularx}
+
+% \rowcolor{cyan} 
+\begin{tabularx}{12cm}{c|c|c}
+\toprule
+\multicolumn{3}{l}{\textsc{\textbf{Data with Valid Labels}}} \\
+\midrule
+
+\texttt{Total \#Valid Q} & \texttt{\#Valid Q / P} & \texttt{\#P w/ Full Q Set} \\
+22.6M & 242.03 ($\sigma=$17.31) & 15,819 \\ % 15,913 10528 (full Q and full demographics)
+\bottomrule
+\end{tabularx}
+\caption[Statistics of \indiedataset]{Statistics of \indiedataset.}
+\label{indie-tab:dataset_stats}
+\end{table}

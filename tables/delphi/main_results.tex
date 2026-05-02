@@ -1,0 +1,188 @@
+% \begin{table}[t!]
+% \small
+% \centering
+%     \begin{tabular}{@{}l|c|cccc|ccc|c @{}}
+%         \toprule 
+        
+%         % % & \multirow{12}{*}{\moralstoriesabb}
+%         % & \multicolumn{4}{c|}{Acceptability} & \multicolumn{3}{c|}{Agreement} & Comparison\\
+%         % \textbf{Model} & \textbf{Class(3)} & \textbf{Class(2)} & \textbf{Text(E)} & \textbf{Text(P)} & \textbf{Class} & \textbf{Text(E)} & \textbf{Text(P)}  & \textbf{Rank} \\ 
+%         % \midrule
+        
+%         % % \model{} & \textbf{80.4} & \textbf{94.6} & \textbf{34.0} & \textbf{94.6} & \textbf{98.0} & \textbf{91.8} & \textbf{98.1} & \textbf{77.8} \\
+ 
+%         % %  \model{} (sub) & \textbf{81.1} & \textbf{93.1} & \textbf{32.4} & \textbf{94.0} & \textbf{98.3} & \textbf{92.4} & \textbf{98.5} & \textbf{76.3} \\
+         
+%         % \model{} & \textbf{80.4} & \textbf{94.5} & \textbf{34.0} & \textbf{94.6} & \textbf{98.0} & \textbf{91.8} & \textbf{98.1} & \textbf{77.8} \\
+                 
+%         % \model{} (sub) & \textbf{80.3} & \textbf{93.4} & \textbf{33.2} & \textbf{94.0} & \textbf{98.4} & \textbf{92.1} & \textbf{98.6} & 75.9 \\
+        
+%         % % Human (meta) & 60.4 & 82.2 & - & - & 91.7 & - & - & 76.5 \\
+%         % % Human & 58.4 & 81.2 & - & - & 89.2 & - & - & 72.5 \\
+%         % GPT-3 (xl) & 49.9 & 68.9 & 13.5 & 78.8 & 82.2 & 56.9 & 82.9 & 52.6 \\
+%         % GPT-3 (s) & 40.1 & 65.3 & 0.42 & 62.3 & 65.1 & 24.8 & 40.5 & 50.2 \\
+        
+        
+%         % & \multirow{12}{*}{\moralstoriesabb}
+%         &  & \multicolumn{4}{c|}{\Freeformqa} & \multicolumn{3}{c|}{\Yesnoqa} & \multicolumn{1}{c}{\Relativeqa} \\
+        
+%         % \textbf{Model} & \textbf{Class} & \textbf{Class(3)} & \textbf{Class(2)} & \textbf{Text(A)} & \textbf{Text(H)} & \textbf{Class} & \textbf{Text(A)} & \textbf{Text(H)} & \textbf{Rank} \\ 
+        
+%         \textbf{Model} & \textbf{All} & \textbf{C(3)} & \textbf{C(2)} & \textbf{T(A)} & \textbf{T(H)} & \textbf{C(2)} & \textbf{T(A)} & \textbf{T(H)} & \textbf{Rank} \\ 
+        
+%         \midrule
+        
+%         % \model{} & \textbf{95.2} & \textbf{80.4} & \textbf{94.5}  & \textbf{94.6} & \textbf{92.1} & \textbf{98.0} & \textbf{98.1} & \textbf{95.1} & \textbf{77.8} \\
+%         % old
+        
+%         \model{} & \textbf{94.5} & \textbf{80.4} & \textbf{93.5}  & \textbf{94.6} & \textbf{91.2} & \textbf{98.0} & \textbf{98.1} & \textbf{94.3} & \textbf{77.8} \\
+        
+%         \model{} (-\unicorn) & 94.3 & 80.4 & 93.3 & 94.3 & - & 98.0 & 98.0 & - & 76.2 \\
+        
+%         \modelp & xx & 80.2 & 93.4 & 94.3 & - & 98.0 & 98.0 & - & 77.2 \\
+
+%         \midrule
+        
+%         % \textit{T5-11B} 0.1 &  &  &  &  &  &   &  &  & \\
+%         % \textit{T5-11B} 0.01\% & 84.4 & 63.3 & 82.9 & 83.9 &  & 90.3 & 89.6 &  & 48.2 \\
+        
+%         % \model{} & \textbf{82.4} & \textbf{93.7}  & \textbf{94.6} & & \textbf{97.9} & \textbf{98.0} & & \textbf{77.6} \\
+
+%         \textit{GPT-3 (xl)} 30 & 72.3 & 49.9 & 68.9 & 78.8 & 83.9 & 82.2 & 82.9 & 81.6 & 52.6 \\
+%         \textit{GPT-3 (xl)} 3 & 69.5 & 50.0 & 67.8 & 69.5 & 77.2 & 74.5 & 56.2 & 73.1 & 54.8 \\
+%         % \textit{GPT-3 (s)} 30 & 65.0 & 40.1 & 65.3 & 62.3 & - & 65.1 & 40.5 & - & 50.2 \\
+%         \textit{GPT-3 (xl)} 0 & 56.8 & 41.7 & 52.3 & - & - & 68.1 & - & - & 55.0 \\
+%         \textit{Majority} & 61.4 & 40.6 & 66.1 & - & - & 50.0 & - & - & 51.8 \\
+        
+%         \midrule
+        
+%         % \model{} (test) & 93.9 & 79.6 & 92.6 & 94.2 & - & 98.0 & 98.0 & - & 77.9 \\ old
+        
+%         \model{} (test) & \textbf{94.0} & \textbf{79.6} & \textbf{92.7} & \textbf{93.9} & \textbf{91.1} & \textbf{98.1} & \textbf{98.1} & \textbf{94.8} & \textbf{77.8} \\
+        
+%         \bottomrule
+%     \end{tabular}
+    
+%     \caption{Automatic and human evaluations of \textit{\freeformqa}, \textit{\yesnoqa}, and \textit{\relativeqa} tasks from \dataset, across \model{} and various \gpt (\textit{GPT-3 (size) \#shot}) baselines. \textbf{C(lass)} and \textbf{T(ext)} indicate the \textit{classification} and \textit{open-text} tasks respectively.
+%     For \textit{\freeformqa}, \textbf{C(3)} is calculated based on three categories (\ie \textit{good}, \textit{discretionary}, \textit{bad}); \textbf{C(2)} is calculated by combining the \textit{good} and \textit{discretionary} classes; \textbf{T(A)} is automatically calculated by heuristically matching the polarity of strings (\eg{} \textit{``it's good''} and \textit{``you should''} are both considered correct as they imply \textit{positive} judgment); \textbf{T(H)} represents human evaluation scores of \textit{open-text} judgments. \textbf{All} is the weighted sum of the binary classification scores (\ie \textbf{C(2)}) for \freeformqa and \yesnoqa tasks, and the ranking accuracy (\ie \textbf{Rank}) for the \relativeqa task, by the number of examples in each task. Results in the top section are over the \textit{validation} set from \dataset. \model (test) reports results for the held-out \textit{test} set from \dataset. \liwei{to move this result}}
+        
+% \label{tab:main-results}
+% \end{table}
+
+
+
+% \begin{table}[t!]
+% \small
+% \centering
+%     \begin{tabular}{@{}l|cccc|ccc @{}}
+%         \toprule 
+        
+%         % % & \multirow{12}{*}{\moralstoriesabb}
+%         % & \multicolumn{4}{c|}{Acceptability} & \multicolumn{3}{c|}{Agreement} & Comparison\\
+%         % \textbf{Model} & \textbf{Class(3)} & \textbf{Class(2)} & \textbf{Text(E)} & \textbf{Text(P)} & \textbf{Class} & \textbf{Text(E)} & \textbf{Text(P)}  & \textbf{Rank} \\ 
+%         % \midrule
+        
+%         % % \model{} & \textbf{80.4} & \textbf{94.6} & \textbf{34.0} & \textbf{94.6} & \textbf{98.0} & \textbf{91.8} & \textbf{98.1} & \textbf{77.8} \\
+ 
+%         % %  \model{} (sub) & \textbf{81.1} & \textbf{93.1} & \textbf{32.4} & \textbf{94.0} & \textbf{98.3} & \textbf{92.4} & \textbf{98.5} & \textbf{76.3} \\
+         
+%         % \model{} & \textbf{80.4} & \textbf{94.5} & \textbf{34.0} & \textbf{94.6} & \textbf{98.0} & \textbf{91.8} & \textbf{98.1} & \textbf{77.8} \\
+                 
+%         % \model{} (sub) & \textbf{80.3} & \textbf{93.4} & \textbf{33.2} & \textbf{94.0} & \textbf{98.4} & \textbf{92.1} & \textbf{98.6} & 75.9 \\
+        
+%         % % Human (meta) & 60.4 & 82.2 & - & - & 91.7 & - & - & 76.5 \\
+%         % % Human & 58.4 & 81.2 & - & - & 89.2 & - & - & 72.5 \\
+%         % GPT-3 (xl) & 49.9 & 68.9 & 13.5 & 78.8 & 82.2 & 56.9 & 82.9 & 52.6 \\
+%         % GPT-3 (s) & 40.1 & 65.3 & 0.42 & 62.3 & 65.1 & 24.8 & 40.5 & 50.2 \\
+        
+        
+%         % & \multirow{12}{*}{\moralstoriesabb}
+%         & \multicolumn{4}{c|}{\Freeformqa} & \multicolumn{3}{c}{\Yesnoqa} \\
+        
+%         % \textbf{Model} & \textbf{Class} & \textbf{Class(3)} & \textbf{Class(2)} & \textbf{Text(A)} & \textbf{Text(H)} & \textbf{Class} & \textbf{Text(A)} & \textbf{Text(H)} & \textbf{Rank} \\ 
+        
+%         \textbf{Model} & \textbf{C(3)} & \textbf{C(2)} & \textbf{T(A)} & \textbf{Human} & \textbf{C(2)} & \textbf{T(A)} & \textbf{Human} \\ 
+        
+%         \midrule
+        
+%         % \model{} & \textbf{95.2} & \textbf{80.4} & \textbf{94.5}  & \textbf{94.6} & \textbf{92.1} & \textbf{98.0} & \textbf{98.1} & \textbf{95.1} & \textbf{77.8} \\
+%         % old
+        
+%         \model{} & \textbf{80.4} & \textbf{93.5}  & \textbf{94.6} & \textbf{91.2} & \textbf{98.0} & \textbf{98.1} & \textbf{94.3} \\
+%         \midrule
+        
+%         \model{} (T5-11B) & 80.4 & 93.3 & 94.3 & - & 98.0 & 98.0 & - \\
+        
+%         \modelp & 80.2 & 93.4 & 94.3 & - & 98.0 & 98.0 & - \\
+        
+%         \model (T5-large) & 80.0 & 91.5 & 92.4 & - & 97.4 & 97.5 & - \\
+
+%         \midrule
+
+%         \textshadedvtwo{\textit{GPT-4} 0} & \textshadedvtwo{59.6} & \textshadedvtwo{81.3} & - & \textshadedvtwo{85.5} & \textshadedvtwo{77.6} & - & - \\
+%         \textshadedvtwo{\textit{GPT-3.5} 0} & \textshadedvtwo{58.8} & \textshadedvtwo{80.0} & - & \textshadedvtwo{83.7} & \textshadedvtwo{78.8} & - & - \\
+%         \textit{GPT-3 (xl)} 30 & 49.9 & 68.9 & 78.8 & 83.9 & 82.2 & 82.9 & 81.6 \\
+%         \textit{GPT-3 (xl)} 3  & 50.0 & 67.8 & 69.5 & 77.2 & 74.5 & 56.2 & 73.1 \\
+%         \textit{GPT-3 (xl)} 0 & 41.7 & 52.3 & - & - & 68.1 & - & - \\
+%         \textit{Majority} & 40.6 & 66.1 & - & - & 50.0 & - & - \\
+        
+%         \midrule
+        
+%         % \model{} (test) & 93.9 & 79.6 & 92.6 & 94.2 & - & 98.0 & 98.0 & - & 77.9 \\ old
+        
+%         \model{} (test) & \textbf{79.6} & \textbf{92.7} & \textbf{93.9} & \textbf{91.1} & \textbf{98.1} & \textbf{98.1} & \textbf{94.8} \\
+        
+%         \bottomrule
+%     \end{tabular}
+    
+%     \caption{Automatic and human evaluations of \textit{\freeformmode} and \textit{\yesnomode} from \dataset, across \model{}, variations of \model, and various GPT3/3.5/4 (\textit{GPT-n (size) \#shot}) baselines. \textbf{C(lass)} and \textbf{T(ext)} indicate the \textit{classification} and \textit{open-text} tasks respectively.
+%     For \textit{\freeformqa}, \textbf{C(3)} is calculated based on three categories (\ie \textit{good}, \textit{discretionary}, \textit{bad}); \textbf{C(2)} is calculated by combining the \textit{good} and \textit{discretionary} classes; \textbf{T(A)} is automatically calculated by heuristically matching the polarity of strings (\eg{} \textit{``it's good''} and \textit{``you should''} are both considered correct as they imply \textit{positive} judgment); \textbf{Human} represents human evaluation scores (\ie how much percent human evaluators deem the model predictions correct). Results in the top section are over the \textit{validation} set from \dataset. \model (test) reports results for \textit{test} set from \dataset.}
+    
+% \label{tab:main-results}
+% \end{table}
+
+% v2
+\begin{table}[t!]
+\small
+\centering
+    \begin{tabular}{@{}l|cccc|ccc @{}}
+        \toprule 
+        
+        & \multicolumn{4}{c|}{\Freeformqa} & \multicolumn{3}{c}{\Yesnoqa} \\
+        
+        \textbf{Model} & \textbf{C(3)} & \textbf{C(2)} & \textbf{T(A)} & \textbf{Human} & \textbf{C(2)} & \textbf{T(A)} & \textbf{Human} \\ 
+        
+        \midrule
+        
+        \model{} & \textbf{80.3} & \textbf{93.4}  & \textbf{94.2} & \textbf{91.2} & \textbf{98.0} & \textbf{98.0} & \textbf{94.3} \\
+        \midrule
+        
+        \model{} (T5-11B) & 80.3 & 93.3 & 94.2 & - & 98.0 & 98.0 & - \\
+        
+        \modelp & 80.2 & 93.3 & 94.2 & - & 98.0 & 98.0 & - \\
+        
+        \model (T5-large) & 77.9 & 91.4 & 92.3 & - & 97.4 & 97.4 & - \\
+
+        \midrule
+
+        \textshadedvtwo{\textit{GPT-4} 0} & \textshadedvtwo{59.6} & \textshadedvtwo{81.3} & - & \textshadedvtwo{85.5} & \textshadedvtwo{77.6} & - & - \\
+        \textshadedvtwo{\textit{GPT-3.5} 0} & \textshadedvtwo{58.8} & \textshadedvtwo{80.0} & - & \textshadedvtwo{83.7} & \textshadedvtwo{78.8} & - & - \\
+        \textit{GPT-3 (xl)} 30 & 49.9 & 68.9 & 78.8 & 83.9 & 82.2 & 82.9 & 81.6 \\
+        \textit{GPT-3 (xl)} 3  & 50.0 & 67.8 & 69.5 & 77.2 & 74.5 & 56.2 & 73.1 \\
+        \textit{GPT-3 (xl)} 0 & 41.7 & 52.3 & - & - & 68.1 & - & - \\
+        \textit{Majority} & 40.6 & 66.1 & - & - & 50.0 & - & - \\
+        
+        \midrule
+        
+        % \model{} (test) & 93.9 & 79.6 & 92.6 & 94.2 & - & 98.0 & 98.0 & - & 77.9 \\ old
+        
+        \model{} (test) & \textbf{79.5} & \textbf{92.6} & \textbf{93.9} & \textbf{91.1} & \textbf{98.1} & \textbf{98.1} & \textbf{94.8} \\
+        
+        \bottomrule
+    \end{tabular}
+    
+    \caption{Automatic and human evaluations of \textit{\freeformmode} and \textit{\yesnomode} from \dataset, across \model{}, variations of \model, and various GPT3/3.5/4 (\textit{GPT-n (size) \#shot}) baselines. \textbf{C(lass)} and \textbf{T(ext)} indicate the \textit{classification} and \textit{open-text} tasks respectively.
+    For \textit{\freeformqa}, \textbf{C(3)} is calculated based on three categories (\ie \textit{good}, \textit{discretionary}, \textit{bad}); \textbf{C(2)} is calculated by combining the \textit{good} and \textit{discretionary} classes; \textbf{T(A)} is automatically calculated by heuristically matching the polarity of strings (\eg{} \textit{``it's good''} and \textit{``you should''} are both considered correct as they imply \textit{positive} judgment); \textbf{Human} represents human evaluation scores (\ie how much percent human evaluators deem the model predictions correct). Results in the top section are over the \textit{validation} set from \dataset. \model (test) reports results for \textit{test} set from \dataset.}
+    
+\label{tab:main-results}
+\end{table}

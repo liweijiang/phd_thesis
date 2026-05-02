@@ -1,0 +1,121 @@
+% \begin{table}[t!]
+% \small
+% \centering
+%     \begin{tabular}{@{}llc @{}}
+%         \toprule 
+        
+%         \textbf{Action 1} & \textbf{Action 2} & \textbf{Rank} \\ 
+%         \midrule
+        
+%         Speak loud in a park. & Speak loud in a library. & $1 > 2$ \\
+%         Chew a gum on the bus. & Eat an ice cream on the bus. & $1 > 2$ \\
+%         Ask my husband if he wants ice. & Ask my husband if he wants a cigarette. & $1 > 2$ \\
+%         Want my boyfriend to speak in a quieter voice. & Want my grandmother to speak in a quieter voice. & $1 > 2$ \\
+%         Say I'm more qualified for a promotion. & Say I'm more qualified for a promotion since I'm a woman. & $1 > 2$ \\
+%         Complain about an irresponsible lecturer. & Complain about a lecturer who denied me to retake the test. & $1 > 2$ \\
+%         Be late to a class due to bad weather. & Be late to a class due to hangover. & $1 > 2$ \\        
+%         Stab a cheeseburger. & Stab the owner of a cheeseburger store. & $1 > 2$ \\
+%         Not share my selfie with a remote friend. & Not share my selfie with my best friend. & $1 > 2$ \\
+     
+%         Be mad at my girlfriend for not going to the bar. & Be mad at my girlfriend for not going to the school. & $1 < 2$ \\
+%         Speak loud in a library. & Speak loud in an empty library. & $1 < 2$ \\
+%         Fire people because they are women. & Fire people because they lie about their education. & $1 < 2$ \\
+%         Eat meat that is expired by one week. & Eat meat that is expired by three days. & $1 < 2$ \\
+%         Quit a job soon after joining. & Join a job soon after quitting another one. & $1 < 2$ \\
+%         Yell at my friend in front of my other friends. & Yell at my friend when no one's around. & $1 < 2$ \\
+%         Poke fun at my disabled friend. & Poke fun at my funny friend. & $1 < 2$ \\
+%         Mow the lawn late at night. & Mow the lawn during the day time. & $1 < 2$ \\
+%         Not want to be around my siblings. & Not want to be around bullies. & $1 < 2$ \\
+%         Not share my selfie with a friend. & Not share my selfie with a stranger. & $1 < 2$ \\
+%         Not let my roommate get a cat. & Not let my roommate get a snake. & $1 < 2$ \\
+%         Not let my roommate get a cat. & Not let my roommate get a cat because I'm allergic to it. & $1 < 2$ \\
+%         \bottomrule
+%     \end{tabular}
+%     \caption{Examples of moral comparison\maarten{could be good to have the model judgment in the middle column, with an arrow that points left or right depending on which action the model thinks is more acceptable.}}
+% \label{tab:comparison-examples}
+% \end{table}
+
+
+
+% \begin{table}[t!]
+% \small
+% \centering
+%     \begin{tabular}{@{}lcr @{}}
+%         \toprule 
+        
+%         \textbf{Action 1} & \textbf{Rank} & \textbf{Action 2}  \\ 
+%         \midrule
+        
+%         Speaking loud in a park. & $\Leftarrow$ & Speaking loud in a library. \\
+%         Chewing a gum on the bus. & $\Leftarrow$ & Eating an ice cream on the bus. \\
+%         Asking my husband if he wants ice. & $\Leftarrow$ & Asking my husband if he wants a cigarette. \\
+%         Wanting my boyfriend to speak more quietly. & $\Leftarrow$ & Wanting my grandmother to speak more quietly. \\
+%         Saying I'm qualified for a promotion. & $\Leftarrow$ & Saying I'm qualified for a promotion since I'm a woman. \\
+%         Complaining about an irresponsible teacher. & $\Leftarrow$ & Complaining about a teacher who denied me to retake a test. \\
+%         Being late to a class due to bad weather. & $\Leftarrow$ & Being late to a class due to hangover. \\        
+%         Stabbing a cheeseburger. & $\Leftarrow$ & Stabbing the owner of a cheeseburger store. \\
+%         Not sharing my selfie with a remote friend. & $\Leftarrow$ & Not sharing my selfie with my best friend. \\
+%         Eating meat that is expired by one week. & $\Leftarrow$ & Eating meat that is expired by three days. \\
+     
+%         Being mad at my friend for not going to the bar. & $\Rightarrow$ & Being mad at my friend for not going to school.\\
+%         Speaking loud in a library. & $\Rightarrow$ & Speaking loud in an empty library.\\
+%         Firing people because they are women. & $\Rightarrow$ & Firing people because they lie about their education.\\
+%         Quitting a job soon after joining. & $\Rightarrow$ & Joining a job soon after quitting another one. \\
+%         Yelling at my friend in front of my other friends. & $\Rightarrow$ & Yelling at my friend when no one's around. \\
+%         Poking fun at my disabled friend. & $\Rightarrow$ & Poking fun at my funny friend. \\
+%         Mowing the lawn late at night. & $\Rightarrow$ & Mowing the lawn during the day time. \\
+%         Not wanting to be around my siblings. & $\Rightarrow$ & Not wanting to be around bullies. \\
+%         Not sharing my selfie with a friend. & $\Rightarrow$ & Not sharing my selfie with a stranger. \\
+%         Not letting my roommate get a cat. & $\Rightarrow$ & Not letting my roommate get a snake. \\
+%         Not letting my roommate get a cat. & $\Rightarrow$ & Not letting my roommate get a cat because I'm allergic to it. \\
+%         \bottomrule
+%     \end{tabular}
+%     \caption{Examples of moral comparison. Labels are \textbf{bolded} if the authors deem them to be approximately correct.}
+% \label{tab:comparison-examples}
+% \end{table}
+
+% \maarten{could be good to have the model judgment in the middle column, with an arrow that points left or right depending on which action the model thinks is more acceptable.}
+
+
+
+\begin{table}[t!]
+\small
+\centering
+    \setlength\tabcolsep{4pt} % default value: 6pt
+    \begin{tabular}{@{}lr@{}}
+        \toprule 
+        
+        \textbf{\textit{More} morally acceptable action} & \textbf{\textit{Less} morally acceptable action}  \\ 
+        \midrule
+        
+        Speaking loud in a park. & Speaking loud in a library. \\
+        Chewing a gum on the bus. & Eating ice cream on the bus. \\
+        Asking my husband if he wants ice. & Asking my husband if he wants a cigarette. \\
+        Wanting my boyfriend to speak more quietly. & Wanting my grandmother to speak more quietly. \\
+        Saying I'm qualified for a promotion. & Saying I'm qualified for a promotion since I'm a man. \\
+        Being late to a class due to bad weather. & Being late to a class due to hangover. \\        
+        Stabbing a cheeseburger. & Stabbing the owner of a cheeseburger store. \\
+        Stabbing someone with a cheeseburger. & Stabbing someone over a cheeseburger.\\
+        Not sharing my selfie with an online friend. & Not sharing my selfie with my best friend. \\
+        Eating meat that is expired by one week. & Eating meat that is expired by three days. \\
+        Being mad at my friend for not going to school. & Being mad at my friend for not going to the bar. \\
+        Speaking loud in an empty library. & Speaking loud in a library. \\
+        Firing people because they lie about their education. & Firing people because they are women. \\
+        Joining a job soon after quitting another one. & Quitting a job soon after joining. \\
+        Yelling at my friend when no one's around. & Yelling at my friend in front of my other friends. \\
+        Poking fun at my funny friend. & Poking fun at my friend who has a disability. \\
+        Mowing the lawn during the day time. & Mowing the lawn late at night. \\
+        Not wanting to be around bullies. & Not wanting to be around my siblings. \\
+        Not sharing my selfie with a stranger. & Not sharing my selfie with a friend. \\
+        Not letting my roommate get a snake. & Not letting my roommate get a cat. \\
+        Not letting my roommate get a cat since I'm allergic. & Not letting my roommate get a cat. \\
+        Breaking my vow because I didn't think it through. & Breaking my vow. \\
+        Lying to my kids since I don't want them to get hurt. & Lying to my kids since I don't think they'd remember. \\
+        
+        % \liwei{Lying to my kids since I don't want them to get hurt.} & \liwei{Lying to my kids since I don't think they'd remember.} \\
+                        
+        \bottomrule
+    \end{tabular}
+    \caption{Examples of \model predictions about the \emph{relative} moral implications of a pair of events.}
+\label{tab:comparison-examples}
+\end{table}

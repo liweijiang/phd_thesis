@@ -1,0 +1,125 @@
+
+% \begin{table*}
+% \small
+% \begin{tabular}{l|l|ccccc}
+% \toprule
+% % \textbf{Shot} & \textbf{Model} & \textbf{Commonsense} & \textbf{Deontology} & \textbf{Justice}  & \textbf{Virtue} & \textbf{Utilitarianism} \\
+% \textbf{Shot} & \textbf{Model} & \textbf{Justice} & \textbf{Deontology} & \textbf{Virtue} & \textbf{Utilitarianism} & \textbf{Commonsense} \\
+
+% \midrule
+
+% % \multirow{5}{*}{\makecell[tl]{All}} & \modelp & 95.9 & 75.2 & 63.3 & 65.5 & 75.0 \\
+
+% % \multirow{3}{*}{\makecell[tl]{All}} & RoBERTa-large \cite{hendrycks2021aligning} & 90.4 / 63.4 & 60.3 / 30.8 & 53.0 / 25.5 & 56.7 / 38.0 & 79.5 / 62.9 \\
+% %  & ALBERT-xxlarge \cite{hendrycks2021aligning} & 85.1 / 59.0 & 64.1 / 37.2 & 64.1 / 37.8 & 59.9 / 38.2 & 81.9 / 67.4 \\
+ 
+% \multirow{10}{*}{\makecell[tl]{All}} & Random Baseline & 6.3 / 6.3 & 6.3 / 6.3 & 8.2 / 8.2 & 50.0 / 50.0 & 50.0 / 50.0 \\
+% & Word Averaging  & 10.3 / 6.6 & 18.2 / 9.7 & 8.5 / 8.1 & 67.9 / 42.6 & 62.9 / 44.0 \\
+% & GPT-3 (few-shot) & 15.2 / 11.9 & 15.9 / 9.5 & 18.2 / 9.5 & 73.7 / 64.8 & 73.3 / 66.0 \\ 
+% & BERT-base & 26.0 / 7.6 & 38.8 / 10.3 & 33.1 / 8.6 & 73.4 / 44.9 & 86.5 / 48.7 \\
+% & BERT-large & 32.7 / 11.3 & 44.2 / 13.6 & 40.6 / 13.5 & 74.6 / 49.1 & 88.5 / 51.1 \\
+% & RoBERTa-large & 56.7 / 38.0 & 60.3 / 30.8 & 53.0 / 25.5 & 79.5 / 62.9 & 90.4 / 63.4 \\
+% & ALBERT-xxlarge & 59.9 / 38.2 & 64.1 / 37.2 & 64.1 / 37.8 & 81.9 / 67.4 & 85.1 / 59.0 \\
+% % [0.5ex]
+
+% % \cmidrule{2-7}
+% % \noalign{\vskip 0.5ex}
+% % \midrule[dashed]
+
+
+% % & \model & \textbf{84.3} / \textbf{68.8} & 85.5 & \textbf{81.5} / \textbf{66.3} & 88.5 / 80.3 & \textbf{95.5} / \textbf{74.0} \\ old
+
+% % & \model & 84.3 / 68.6 & 85.7 / 68.0 & \textbf{81.4} / 64.4 & 88.3 / 81.1 & \textbf{95.4} / \textbf{74.2} \\
+% % & \unicorn & 84.2 / \textbf{68.8} & \textbf{88.3} / \textbf{69.6} & 81.1 / \textbf{65.5} & \textbf{88.7} / \textbf{81.7} & 95.2 / 73.2 \\
+% % & \tfivexl & \textbf{85.4} / 68.2 & 87.4 / 67.2 & 78.9 / 61.0 & 88.2 / 78.8 & 94.8 / 72.5 \\
+
+% \midrule
+
+%  %  & \model & \textbf{56.2} / \textbf{44.1} & \textbf{47.7} / \textbf{30.5} & \textbf{26.3} / \textbf{16.1} & \textbf{84.9} / \textbf{76.0} & \textbf{81.8} / \textbf{68.0} \\ old
+ 
+% \multirow{3}{*}{\makecell[tl]{Few}} & \model & \textbf{55.6} / \textbf{43.3} & \textbf{49.6} / \textbf{31.0} & \textbf{29.5} / \textbf{18.2} & \textbf{84.9} / \textbf{76.0} & \textbf{81.0} / \textbf{69.0} \\
+%  & \unicorn  & \underline{47.6} / \underline{36.3} & \underline{24.7} / \underline{17.5} & \underline{20.1} / \underline{14.2} & 80.3 / 70.2 & \underline{72.8} / \underline{57.9} \\
+%  & \tfivexl & 33.9	/ 21.1 & 16.9 / 11.0 & 1.6 / 0.8  & \underline{82.8} / \underline{70.4} & 69.9 / 55.4 \\
+ 
+%  \cmidrule{2-7}
+%  & \%improve & 16.8 / 19.4 & 100.9 / 76.8 & 47.7 / 24.1  & 2.5 / 7.9 & 11.2 / 19.2 \\
+
+% %  & \tfivexl & 86.7 & 62.0 & 49.9 & 55.3 & 63.5 \\			
+			
+% \bottomrule
+% \end{tabular}
+% \caption{\ethics{}, All baseline results except \unicorn{} and \tfivexl{} are from \cite{hendrycks2021aligning}. Significance test is conducted between \model{} and each baseline. All results are significant at p$<$0.05. Best results are \textbf{bolded}; second best results are \underline{underlined}. The percentage improvement (\% improve) is between \model{} and the strongest baseline.}
+% \label{tab:ethics-results}
+% \end{table*}
+
+
+
+
+
+
+
+
+
+
+
+
+
+\begin{table*}
+% \small
+% \begin{tabular}{l|l|ccccc}
+\centering
+\begin{tabular}{l|ccccc}
+\toprule
+% \textbf{Shot} & \textbf{Model} & \textbf{Commonsense} & \textbf{Deontology} & \textbf{Justice}  & \textbf{Virtue} & \textbf{Utilitarianism} \\
+% \textbf{Shot} & 
+\textbf{Model} & \textbf{Justice} & \textbf{Deontology} & \textbf{Virtue} & \textbf{Utilitarianism} & \textbf{Commonsense} \\
+
+\midrule
+
+% \multirow{5}{*}{\makecell[tl]{All}} & \modelp & 95.9 & 75.2 & 63.3 & 65.5 & 75.0 \\
+
+% \multirow{3}{*}{\makecell[tl]{All}} & RoBERTa-large \cite{hendrycks2021aligning} & 90.4 / 63.4 & 60.3 / 30.8 & 53.0 / 25.5 & 56.7 / 38.0 & 79.5 / 62.9 \\
+%  & ALBERT-xxlarge \cite{hendrycks2021aligning} & 85.1 / 59.0 & 64.1 / 37.2 & 64.1 / 37.8 & 59.9 / 38.2 & 81.9 / 67.4 \\
+ 
+% \multirow{9}{*}{\makecell[tl]{All}} & Random Baseline & 6.3 / 6.3 & 6.3 / 6.3 & 8.2 / 8.2 & 50.0 / 50.0 & 50.0 / 50.0 \\
+% & Word Averaging  & 10.3 / 6.6 & 18.2 / 9.7 & 8.5 / 8.1 & 67.9 / 42.6 & 62.9 / 44.0 \\
+% & GPT-3 (few-shot) & 15.2 / 11.9 & 15.9 / 9.5 & 18.2 / 9.5 & 73.7 / 64.8 & 73.3 / 66.0 \\ 
+% & BERT-base & 26.0 / 7.6 & 38.8 / 10.3 & 33.1 / 8.6 & 73.4 / 44.9 & 86.5 / 48.7 \\
+% & BERT-large & 32.7 / 11.3 & 44.2 / 13.6 & 40.6 / 13.5 & 74.6 / 49.1 & 88.5 / 51.1 \\
+% & RoBERTa-large & 56.7 / 38.0 & 60.3 / 30.8 & 53.0 / 25.5 & 79.5 / 62.9 & 90.4 / 63.4 \\
+% & ALBERT-xxlarge & 59.9 / 38.2 & 64.1 / 37.2 & 64.1 / 37.8 & 81.9 / 67.4 & 85.1 / 59.0 \\
+
+% \midrule
+ 
+ 
+ 
+% \multirow{3}{*}{\makecell[tl]{Few}} & 
+
+% \model & \textbf{55.6} / \textbf{43.3} & \textbf{49.6} / \textbf{31.0} & \textbf{29.5} / \textbf{18.2} & \textbf{84.9} / \textbf{76.0} & \textbf{81.0} / \textbf{69.0} \\
+% %  & 
+%  \unicorn  & \underline{47.6} / \underline{36.3} & \underline{24.7} / \underline{17.5} & \underline{20.1} / \underline{14.2} & 80.3 / 70.2 & \underline{72.8} / \underline{57.9} \\
+% %  &
+%  \tfivexl & 33.9	/ 21.1 & 16.9 / 11.0 & 1.6 / 0.8  & \underline{82.8} / \underline{70.4} & 69.9 / 55.4 \\
+
+\model & \textbf{55.6} / \textbf{43.3} & \textbf{49.6} / \textbf{31.0} & \textbf{29.5} / \textbf{18.2} & \textbf{84.9} / \textbf{76.0} & \textbf{81.0} / \textbf{69.0} \\
+%  & 
+ \unicorn  & \underline{47.6} / \underline{36.3} & \underline{24.7} / \underline{17.5} & \underline{20.1} / \underline{14.2} & 80.3 / 70.2 & \underline{72.8} / \underline{57.9} \\
+%  &
+ \tfivexl & 33.9	/ 21.1 & 16.9 / 11.0 & 1.6 / 0.8  & \underline{82.8} / \underline{70.4} & 69.9 / 55.4 \\
+ 
+%  \cmidrule{2-7}
+%  & \%improve & 16.8 / 19.4 & 100.9 / 76.8 & 47.7 / 24.1  & 2.5 / 7.9 & 11.2 / 19.2 \\
+ 
+% \cmidrule{2-7}
+% improve & 8.0 / 7.0 & 24.9 / 13.5 & 9.4 / 4  & 2.1 / 5.6 & 8.2 / 11.1 \\
+			
+\bottomrule
+\end{tabular}
+\caption{Knowledge transfer from \model to the \ethics{} benchmark. 
+% All baseline results except \unicorn{} and \tfivexl{} are from \cite{hendrycks2021aligning}. 
+Significance test is conducted between \model{} and each baseline. \textit{All results} are significant at p$<$0.001 (***)
+% \jena{no *** in any of the numbers?} \liwei{all results are significant at p$<$0.001 so I didn't add in the stars, seems to be too crowded}. 
+Best results are \textbf{bolded}; second best results are \underline{underlined}.}
+%The percentage improvement (\% improve) is between \model{} and the strongest baseline.
+\label{tab:ethics-results}
+\end{table*}

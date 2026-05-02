@@ -1,0 +1,20 @@
+\begin{table*}[t!]
+  \centering
+  \small
+  \begin{tabular}{l  l}
+    \toprule
+    Base Model & \verb|meta-llama/Meta-Llama-3.1-8B-Instruct| \\
+    Precision & BFloat16 \\
+    Epochs & 2 \\
+    Weight decay & 0 \\
+    Warmup ratio & 0.03 \\
+    Learning rate & 5e-6 \\
+    Learning rate scheduler & linear \\
+    Max. seq. length & 4096 \\
+    Batch size & 8 \\
+    \bottomrule
+  \end{tabular}
+  \caption[\finetuneshort Hyperparameters]{Hyperparameters used for training the \finetuneshort.}
+\label{tab:training_hyper_parameters}
+\end{table*}
+

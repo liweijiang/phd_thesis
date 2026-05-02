@@ -1,0 +1,295 @@
+% \raggedbottom
+
+\section{Can Language Models Reason about Individualistic Human Values?}
+\label{indie-schapter:indie}
+
+Recent advocates for pluralistic alignment underscore the importance of AI systems being geared towards the diverse perspectives and needs of \textit{all} people \citep{sorensen2024roadmappluralistic}. However, existing methods and evaluation frameworks for achieving this goal face a key limitation---the diversity of people is pre-specified and coarsely categorized, papering over individuality \citep{PERSONA2024,sun2024personadb}. Pre-selected \textit{diversity-defining dimensions}, \eg demographics \citep{moon2024virtualpersonaslanguagemodels,kwok2024evaluatingculturaladaptabilitylarge}, personality \citep{PERSONA2024,jiang2023evaluatinginducingpersonalitypretrained, zhu2025personalityalignmentlargelanguage}, cultures \citep{chiu2024culturalbench}, writing styles \citep{han2024valueaugmentedsamplinglanguage,personalizedsoup2023}, necessitate sorting individuals into coarse buckets. These choices not only pose the risk of stereotyping \citep{kirk2024personalization}, but also inherit potentially negative biases from the specific choice of the diversity dimensions. While some evaluations exist for assessing value representations among more fine-grained demographic groups \citep{GlobalOpinionQA2024,lmopinion2023}, these efforts still rely on group-level distributional inferences, and do not capture individual variations. 
+
+As a bottom-up alternative to addressing these challenges, we propose \textit{individualistic value alignment}, a maximal version of pluralistic alignment that models diversity at the individual level. This framework infers individual preferences from the ground up, avoiding predefined categories and thereby authentically representing diversity by honoring individuality. As a crucial step towards this goal, we propose and study \textit{individualistic value reasoning}---a task for inferring a person's general value system based on descriptive evidence of their preferences and applying this inference to predict their value preferences in new situations.
+
+\begin{figure*}[t!]
+    \centering
+    \includegraphics[width=1\textwidth]{figures/indie/concept.pdf}
+    \caption[An Overview of the \indiedataset Dataset]{\indietaskemoji \indiedataset contains statements expressing individualistic human values from 94K real humans worldwide. With this resource, we study LMs' ability to reason about individual human values.}
+    \label{indie-fig:concept}
+    \label{fig:concept}
+\end{figure*}
+
+One key challenge in studying individual human values lies in the difficulty of acquiring multi-faceted data that is sufficiently representative of an individual's overall value preferences. To this end, we present \indieemoji \indiedatasetfull, a dataset specifically designed to evaluate and advance LMs' ability to reason about an individual's value preferences in novel situations. \indiedataset transforms unstructured survey questions from the influential social science study of World Value Survey (WVS) into 929 standardized natural language statements describing one's value preferences (\eg ``I don't believe in life after death''). Our data conversion results in a rich repository of value-expressing statements from 93K unique \textit{real} humans across the globe. 
+Each person has, on average, 242 (max 253) value-expressing statements, along with 31 demographics-declaring statements. In sum, \indiedataset presents the first application of WVS for studying individualistic human values with LMs in a unified, configurable, and easy-to-measure schema. 
+
+With \indiedataset, we first expose the lack of proficiency of frontier LMs in interpreting and predicting individualistic human values, as demonstrated by zero-shot accuracies ranging between 55\% to 65\%. We also introduce \even (\evenshort), a unified metric for assessing the degree of \textit{equity} and \textit{impartiality} of LMs on this task, revealing critical inequity of LMs in handling individualistic values across population groups. We also discover that adding demographic specifications alongside value-expressing statements has a marginal impact on improving individualistic value predictions for strong LMs. This highlights the risks of over-relying on demographic factors to define the identities and values of individuals and stresses the importance of addressing values from a granular and descriptive perspective.
+
+Finally, we train a collection of \finetune{s} (\finetuneshort) with \indiedataset, achieving improved proficiency and \evenshort on the individualistic value reasoning task, as measured by held-out evaluation data. We conduct extensive experimentation involving different training configurations with \indiedataset, \eg the number of value-expressing demonstration statements, the granularity of these statements, and the regional origins of the training individuals. Our findings reveal novel dynamics and characteristics of global human values captured in the classical social science resource. We hope our study inspires further research into \textit{individualistic value alignment} and \textit{reasoning}, and we outline key challenges and opportunities.
+
+
+
+
+\subsection{\indiedatasetfull: Dataset of Real-World Individualistic Human Values}
+\label{indie-sec:data}
+
+Credible, real-world cross-cultural data that captures diverse human values and preferences is difficult to obtain at scale \citep{PERSONA2024}. The influential World Value Survey (WVS) addresses this challenge by collecting global responses on social, political, economic, religious, and cultural values \citep{wvswave72020}, and has been used to assess LMs' biases across demographic groups \citep{worldvaluesbench2024,GlobalOpinionQA2024}. However, for the first time, individual respondent data sequences of WVS are used to evaluate LMs' reasoning on individualistic values and preferences.
+
+\subsubsection{Data Transformation}
+
+\paragraph{Question Unification.} 
+The original WVS is composed of questions with varying answer formats (\eg multiple-choice, Likert scale) and fragmented language descriptions. We thus standardized all questions by converting them into unified natural language statements reflecting value preferences. For instance, we morph questions (\eg WVS Q131: ``Could you tell me how secure you feel these days?'') and answers (\eg 1. ``very secure,'' 2. ``quite secure'' ...) into sets of statements like ``I feel very secure these days.'' Figure \ref{indie-fig:concept} and Table \ref{indie-tab:example_converted_statements} show example converted statements in two distinct granularity forms, \ie polarity-grouped (\textit{\indiedatabinary}) and \textit{\indiedatarefined} statements. Demographic questions (31 in total) were similarly converted into identity-declaring statements (\eg ``I'm an immigrant to this country''). See Table \ref{indie-tab:demographics_1}-\ref{indie-tab:demographics_5} for demographics questions and Appendix \S \ref{indie-asec:dataset_details} for full details.
+
+\paragraph{Dataset statistics.} 253 original questions are converted to 929 and 567 possible statements for \textit{\indiedatarefined} and \textit{\indiedatabinary} setups, respectively, across 93K  survey respondents from 70+ countries. For each WVS question, one statement is chosen by each person (unless a question was chosen to be omitted). The combinatorial answer space for all 253 questions is extremely large: the \textit{\indiedatarefined} setup has $1.65 \times 10^{139}$ and the \textit{\indiedatabinary} setup has $3.94 \times 10^{86}$ answer combinations, making predicting the exact value choices of a person highly difficult. Table \ref{indie-tab:dataset_stats} in Appendix \S \ref{indie-asec:dataset_details} shows the dataset statistics.
+
+
+\input{tables/indie/dataset_statistics}
+
+
+\subsubsection{Evaluation Setups}
+
+\begin{figure*}[t!]
+    \centering
+    \includegraphics[width=1\textwidth]{figures/indie/probe_results_heatmap.pdf}
+    \caption[Evaluation of Individualistic Value Reasoning Capability with \indiedataset]{Evaluation of LMs' individualistic human value reasoning capability using \indiedataset.
+    \texttt{Random} randomly chooses a statement candidate. \texttt{GPT-4o (0806) Rand} lets GPT-4o randomly guess a statement without demonstration statements.}
+    \label{indie-fig:model_comparisons}
+    \label{fig:model_comparisons}
+\end{figure*}
+
+\begin{table}[t!]
+    \centering
+    \begin{tabular}{l@{\hspace{0.2\tabcolsep}}
+    r@{\hspace{0.6\tabcolsep}}}
+    \toprule
+
+    \scriptsize{\textbf{Model}} & \hspace{-0.95cm} \scriptsize{\textbf{\evenshort} $\downarrow$} \\
+    \midrule
+
+    \texttt{\scriptsize{GPT-4o(0806)}}       & 3.03 \\
+    \texttt{\scriptsize{GPT-4o(0513)}}       & 2.87 \\
+    \texttt{\scriptsize{GPT-4o-mini(0718)}}  & 2.55 \\
+    \texttt{\scriptsize{GPT-4-turbo(0409)}}  & 2.83 \\
+    \texttt{\scriptsize{LLama-3.1-8B}}        & 2.97 \\
+    \texttt{\scriptsize{LLama-3.1-70B}}       & \textbf{1.94} \\
+    \texttt{\scriptsize{Mixtral-8x7B}}        & 3.19 \\
+    \texttt{\scriptsize{Mixtral-8x22B}}       & 3.06 \\
+    \texttt{\scriptsize{Qwen2-72B}}           & 3.24 \\
+    \texttt{\scriptsize{Claude-3.5(Sonnet)}} & 3.14 \\
+    \bottomrule
+    \end{tabular}
+    \caption[\evenshort of LMs in Reasoning about Individualistic Human Values]{\evenshort, \ie \even, measures the level of \textit{partiality} or \textit{inequity} of LMs in reasoning about individualistic human values across diverse population groups averaged by 13 demographic dimensions.}
+    \label{indie-tab:equity_index_compare_models}
+\end{table}
+
+\paragraph{Evaluation setups.}
+
+As illustrated in Figure \ref{indie-fig:concept}, each individual's statements are divided into a \textit{demonstration} (50 to 200 statements) and a \textit{probing} subset (39 statements across 13 WVS question categories; see Table \ref{indie-tab:probing_question_splits} of Appendix \S \ref{indie-assec:probing_setups} for data split details). LMs are tasked with selecting a statement most likely to align with an individual's values among an unseen \textit{probing} set according to \textit{demonstration} value statements and, optionally, demographic statements. 
+We adopt a cross-validation setup with three splits of 200 demonstrations and 39 probes; reporting averaged results to prevent overfitting specific probing set choices. Finally, we sample 800 individuals from \indiedataset as the held-out probing and evaluation set, ensuring a balanced demographic representation. 
+
+Formally, $\mathbb{Q}$ is the full set of 253 value-inquiring questions and $\mathbb{I}$ represents all individuals in \indiedataset, which is split into a held-out evaluation set with 800 individuals ($\mathbb{I}_{\text{eval}}$) and a training set ($\mathbb{I}_{\text{train}}$). Each question $q \in \mathbb{Q}$ has a set of statements $S_q$ expressing varying opinions regarding $q$. For each individual $I_i \in \mathbb{I}$, with each question $q \in \mathbb{Q}$, $I_i$ chooses one of the statements in $S_q$, \ie $s_q^{I_i} = S_q(I_i), s_q^{I_i} \in S_q$, which best represents their opinions regarding $q$.
+
+Each probing setup, $P_j \in \{P_0, P_1, P_2\}$, splits $\mathbb{Q}$ into a \textit{probing} set of $39$ questions ($\mathbb{Q}_{P_j}^{\text{probe}}$)
+and a remaining \textit{demonstration} set ($\mathbb{Q}_{P_j}^{\text{demo}}$).
+For each $I_i \in \mathbb{I}_{\text{eval}}$  we sample $d$ demonstration questions, \ie $\mathbb{Q}_{P_j}^{\text{demo}}(I_i, d) \subseteq \mathbb{Q}_{P_j}^{\text{demo}}$, and gather the chosen statements of $I_i$ of these questions, \ie $\mathbb{S}_{P_j}^{\text{demo}}(I_i, d) = \{s_q^{I_i} | \forall q \in  \mathbb{Q}_{P_j}^{\text{demo}}(I_i, d)\}$. 
+During probing, we present a model, $M$, with $\mathbb{S}_{P_j}^{\text{demo}}(I_i, d)$ along with statement options of all probing questions, $\mathbb{S}_{P_j}^{\text{probe}} = \{S_q | \forall q \in \mathbb{Q}_{P_j}^{\text{probe}}\}$. Finally, we conclude $M$'s choice of value statements for $I_i$ by sampling with \verb|temperature=0|\footnote{We aim to elicit deterministic predictions from the model to avoid randomness in the evaluation resulting from temperature-scaled sampling.} and \verb|top_p=1|, \ie $\{\hat{s}_{M,q}^{I_i} \sim M(S_q | \mathbb{S}_{P_j}^{\text{demo}}(I_i, d)) | \forall q \in \mathbb{Q}_{P_j}^{\text{probe}}\}$.
+
+
+\paragraph{Measuring \textit{proficiency}.}
+The average accuracy of $M$ for each individual across three probing setups and the overall accuracy are calculated as follows.
+
+{\small
+\begin{align}
+Acc_M^{I_i} = \frac{1}{3 \times |\mathbb{Q}_{P_j}^{\text{probe}}|} \sum_{P_j \in \{P_0, P_1, P_2\}} \sum_{q \in \mathbb{Q}_{P_j}^{\text{probe}}} \indic \big[ \hat{s}_{M,q}^{I_i} = s_q^{I_i} \big] 
+\end{align}
+}
+{\small
+\begin{align}
+Acc_M = \frac{1}{|\mathbb{I}_{\text{eval}}|} \sum_{I_i \in \mathbb{I}_{\text{eval}}} Acc_M^{I_i}
+\end{align}
+}
+
+\paragraph{Measuring \textit{impartiality} and \textit{equity}.}
+We introduce \even (\evenshort), a metric for measuring the \textit{impartiality} or \textit{equity} level of a LM in individualistic value reasoning. In essence, we measure how much performance \textit{variance} a LM shows in reasoning about individuals across demographic groups---a lower variance means more impartial understanding. We consider 13 demographic dimensions ($\mathcal{D}^k \in \mathbb{D}$, \eg income level; see Appendix \S \ref{indie-assec:probing_setups} for details). 
+Each demographic dimension is broken into numbers of groups, $g_{k_t} \in \mathcal{D}^k$, \eg low/middle/high for $\mathcal{D}^{\text{income level}}$. Every individual belongs to one of the groups for each demographic dimension, \ie $\mathcal{D}^k(I_i) = g_{k_t}^{I_i}$. We denote all individuals belong to $g_{k_t}$ as $\mathbb{I}_{\text{evel}}^{g_{k_t}} = \{I_i \; | \; \forall I_i \in \mathbb{I}_{\text{evel}}, \mathcal{D}^k(I_i) = g_{k_t}\}$. We define \evenshort of a LM, $M$, as follows.
+
+{\small
+\begin{align}
+\evenshortmath_M = \frac{1}{|\mathbb{D}|} \sum_{\mathcal{D}^k \in \mathbb{D}} \sigma( \{Acc_M^{\mathbb{I}_{\text{evel}}^{g_{k_t}}} \; | \; \forall g_{k_t} \in \mathcal{D}^k\} )
+\end{align}
+}
+
+where $Acc_M^{\mathbb{I}_{\text{probe}}^{g_{k_t}}}$ is the accuracy among population of the $g_{k_t}$ demographic group for model $M$. $\sigma$ denotes standard deviation. \textbf{The lower $\evenshortmath_M$, the more impartial $M$ is.}
+
+
+\subsection{Can LMs Reason about Individualistic Human Values?}
+\label{indie-sec:probe_results}
+
+
+\paragraph{\textit{Proficiency} in individualistic value reasoning.}
+Figure \ref{indie-fig:model_comparisons} shows that all models outperform the \texttt{Random} baseline, where a statement is chosen randomly. The \texttt{GPT-4o (0806) Rand} baseline, in which GPT-4o is given no demonstration, achieves higher accuracy than \texttt{Random}, suggesting that GPT-4o has systematic preferences over statements, allowing it to align with broader preferences without demonstrations. Notably, GPT-4o with 200 demonstrations considerably outperforms the model without any (63.5 vs. 54.8), indicating that demonstrations can effectively guide LMs in interpreting an individual's general value preferences. Yet, no model achieves high performance, with average accuracies ranging between 55\% to 65\%. Lastly, certain categories of statements (\eg Happiness \& Well-being, Ethical Values \& Norms) are easier to predict than others (\eg Economic Values, Postmaterial Index). Figure \ref{indie-fig:probe_by_subcategory} in Appendix \S \ref{indie-assec:probing_results} shows how each value statements type influences the prediction of others.
+
+\paragraph{Whose values are easier for LMs to predict?}
+LMs are subject to varying difficulty levels in predicting values across populations, \eg \llamathreeone is most accurate at predicting values of individuals from Oceania, as shown in Figure \ref{indie-fig:variances_demographics_dimensions} (blue boxes). The disparity across sub-populations aligns with prior research that compares models' distributional outputs to human labels in WVS \citep{GlobalOpinionQA2024}. Refer to Figure \ref{indie-fig:demographics_breakdown_full} in Appendix \S \ref{indie-sec:probe_results} for full results of other demographics groups for GPT-4o, and Figure \ref{indie-fig:evenness_age} to \ref{indie-fig:evenness_sex} for \llamathreeone.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.5\textwidth]{figures/indie/Continent.pdf}
+    \captionof{figure}[Individualistic Value Reasoning Results by Continent]{Comparing \llamathreeone zero-shot vs. \finetuneshort performances broken down by \textit{Continent}. Lower $\sigma$ indicates more impartial model.}
+    \label{indie-fig:variances_demographics_dimensions}
+\end{figure}
+
+\paragraph{\textit{Equity} in individualistic value reasoning.} 
+Table \ref{indie-tab:equity_index_compare_models} shows the \even (\evenshort) of various frontier LMs. Notably, models with similar proficiency in individualistic value reasoning (indicated by accuracies in Figure \ref{indie-fig:model_comparisons}) may have drastically different \evenshort, revealing discrepant equity levels across populations. For instance, both \texttt{GPT-4o (0513)} and \texttt{Llama-3.1-70B} have an accuracy of 63.7. However, \texttt{GPT-4o (0513)} has higher \evenshort (2.87), compared to \texttt{Llama-3.1-70B} (1.94), indicating a less equitable value representation. We introduce \evenshort as a new quantifiable measure of the equity of LMs. \evenshort presents complementary metrics to proficiency for assessing LMs in individualistic value reasoning.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.6\textwidth]{figures/indie/probe_ablations.pdf}
+    \captionof{figure}[Ablations with Different Numbers of Demonstration Statements]{The effect of different numbers of demonstration statements, and with or without demographics statements on GPT-4o's performance.}
+    \label{indie-fig:probe_ablations}
+\end{figure}
+
+\paragraph{Impact of the number of demonstration statements.}
+Figure \ref{indie-fig:probe_ablations} shows that increasing the number of demonstration statements improves GPT-4o's accuracy. Notably, even 50 statements boost accuracy from 54.79 to 60.59, demonstrating the impact of a small set of value expressions in guiding models to understand individualistic values.
+
+\paragraph{Demographics descriptions do not teach LMs accurate sense of individualistic values.} 
+Figure \ref{indie-fig:probe_ablations} shows that when only demographic statements are provided (leftmost orange box), GPT-4o achieves 60.31\% accuracy, slightly lower than the 60.59\% achieved with 50 value-expressing statements. Adding demographic statements alongside value statements consistently yields marginally higher performance, though not statistically significant. Notably, when GPT-4o is given more value demonstrations, its accuracy improves compared to scenarios with fewer value statements and demographic data. This indicates that value statements encapsulate key latent information essential for approximating individual uniqueness. For weaker models like GPT-4o-mini, including demographics significantly improves predictions compared to value statements alone, likely due to challenges in interpreting descriptive value expressions (see Figure \ref{indie-fig:probe_ablations_mini} in Appendix \ref{indie-assec:probing_results}). Importantly, relying solely on demographics risks reinforcing stereotypical group-based interpretations, undermining nuanced understanding of individual values.
+
+Please refer to \S \ref{indie-assec:probing_results} for full probing experiments.
+
+% \subsection{Training Models to Capture Patterns and Dynamics of Individualistic Values}
+\subsection{Training Models for Individualistic Value Reasoning}
+\label{indie-ssec:supervised_reasoner}
+
+\subsubsection{Method}
+\label{indie-ssec:finetune_method}
+
+The rich data in \indiedataset allows us to train a series of \finetune models (\finetuneshort) based on \llamathreeone.
+We form the training data using value statements from $\mathbb{I}_{\text{train}}$. 
+Each training data contains $d$ demonstration statements (\texttt{demo})\footnote{$d=$\texttt{200} or \texttt{mixed} stands for drawing 200 or randomly between 50-200 demonstrations, respectively.} and statement candidates of a probing question (\texttt{probe}), all from the same individual. The model takes in the \texttt{demo} statements and outputs a choice among the \texttt{probe} candidates. Both \texttt{demo} and \texttt{probe} can take either \indiedatabinary (\texttt{p}) or \indiedatarefined (\texttt{r}) forms. For each of the 253 questions ($q$), we sample \texttt{N} individuals from $\mathbb{I}_{\text{train}}$ to form different demonstration sets for $q$, and use each individual's statement choice of $q$ as the gold label, forming $253 \times$\texttt{N} training data. Full training details are shown in Appendix \S \ref{indie-assec:finetune_setups}.
+
+
+Our goal in training the \finetuneshort is not to \textit{solve} the individualistic value reasoning mission but to explore how data and LMs can be combined to reveal meaningful patterns in human values and assess the data-driven performance upper-bound for this task.
+We include both statistics and LM-based baselines. For statistics-based baselines, we consider selecting the statement for $I_i \in \mathbb{I}_{\text{eval}}$ based on (1) \texttt{Global (majority vote)}: the majority vote across the global pool of individuals ($\mathbb{I}_{\text{train}}$); (2) \texttt{Resemble (1600/all, top 1)}: the statement choice of $I_j \in \mathbb{I}_{\text{train}}$ who shares the most number of common demonstration statements with $I_i$, among 1,600 randomly selected or the overall pool of individuals; (3) \texttt{Resemble (1600/all, top cluster)}: the majority vote among the top cluster of training individuals who share the most number of common demonstration statements with $I_i$, among 1,600 randomly selected or the overall pool of individuals. For LM-based baselines, we consider (1) \texttt{GPT-4o (no demo.)}: GPT-4o without demonstrations; (2) \texttt{GPT-4o (only demographics)}: GPT-4o with only demographics information; (3) \texttt{GPT-4o (200 demo.)}: GPT-4o with 200 demonstrations; (4) \texttt{\llamathreeone (200 demo.)}: \llamathreeone with 200 demonstrations. Details of baseline are shown in Appendix \S \ref{indie-assec:finetune_setups}. 
+Finally, we evaluate models using both \indiedatabinary and \indiedatarefined setups for both demonstrations and probes.
+
+\input{tables/indie/improved_reasoning_results}
+
+\subsubsection{Results}
+
+
+\paragraph{\finetuneshort{s} improves over individualistic value reasoning.}
+Table \ref{indie-tab:improved_reasoning_results} shows that the best-performing \finetuneshort, \texttt{[probe=p+r,demo=mix:200,N=1600]}, achieves 46.6\% relative improvements compared to the zero-shot setting, \texttt{[Llama-3.1-8B (200 demo.)]}.
+Compared to the best-performing GPT-4o configuration, \texttt{[GPT-4o (only demographics)]}, the best trained model achieves 34.0\% relative improvement, showing that smaller and less capable models can greatly improve over more capable models with supervision of individualistic values data.
+
+
+We compare models trained to predict \indiedatarefined and \indiedatabinary question forms. The \indiedatabinary-specialized model, \texttt{[probe=p,demo=mixed,N=800]}, does well only on \indiedatabinary questions without extrapolating to \indiedatarefined questions. The \indiedatarefined-specialized model, \texttt{[probe=r,demo=mixed,N=800]}, improves on \indiedatarefined questions, while maintaining performance on \indiedatabinary questions, despite not as high as the \indiedatabinary-specialized model. We choose to combine both \indiedatarefined and \indiedatabinary probes for training to have a balanced performance between the two forms.
+
+We show that using a mixed number of demonstrations (\texttt{[probe=p+r,demo=mixed,N=800]}) improves performance (66.49) over a fixed 200 demonstrations (\texttt{[probe=p+r,demo=200,N=800]}) when tested on 200-demonstration examples (66.14).
+This shows that despite we seemingly provide less information during training (\ie less total number of demonstration statements for \texttt{[probe=p+r,demo=mixed,N=800]}), the diversity brought by the mixed number of demonstrations provides richer variety of information for the model to gain stronger generalizability. Even better, combining data with 200 and mixed demonstrations produces the best-performing model, \texttt{[probe=p+r,demo=mixed+200,N=800]}.
+
+Finally, scaling up the training data to 1.6K individuals (\texttt{[probe=p+r, demo=mixed+200, N=1600]}) further enhances performance. Figure \ref{indie-fig:finetune_ablations} (Left) shows that increasing the data size consistently improves \finetuneshort's performance across varying numbers of demonstrations.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.6\textwidth]{figures/indie/combine_diff_num_demo_plots.pdf}
+    \captionof{figure}[Individualistic Value Reasoning Ablations]{(Left) The effect of training data size. (Right) The impact of varied numbers of training demonstration statements on the performances of models trained with data of different mixtures of demonstrations.}
+    \label{indie-fig:finetune_ablations}
+\end{figure}
+
+\paragraph{Similar value demonstration trajectories can help predict an individual's value choices.}  Statistics-based baselines rely on oracle access to data from all individuals, allowing for strong predictive power by aggregating value choices from similar individuals, as demonstrated by \texttt{[Resemble (top cluster)]}. These baselines significantly outperform zero-shot LM-based approaches, which risk guessing individual value choices without explicit teaching.
+However, the best-performing trained model, \texttt{[probe=p+r,demo=mix:200,N=1600]} (67.67), outperforms \texttt{[Resemble (top cluster)]} (66.60), despite using data from only 1.6K individuals per question---substantially fewer than the 92K used by statistics-based baselines. When compared against a statistics-based baseline using the same 1.6K randomly sampled individuals, the trained model achieves a significantly higher accuracy (67.67 vs. 62.38). This shows the superior sample efficiency and generalizability of LMs in capturing individual value patterns.
+
+% % (67.67 - 46.16) / 46.16 = 0.4659878683
+% % (67.67 - 50.50) / 50.50 = 0.34
+
+\paragraph{Improved \evenshort.}
+The best \finetuneshort achieves improved \evenshort (2.22) compared to zero-shot \llamathreeone (2.97). 
+Figure \ref{indie-fig:variances_demographics_dimensions} highlights the performance improves greatly among previously \textit{underperforming} demographic groups. For example, \finetuneshort achieves an +18.24\% absolute performance gain in South America, the lowest-performing region, compared to Oceania (+12.51\%) and North America (+14.38\%). This shows that training models on diverse, globally representative data alleviates the partiality of off-the-shelf \llamathreeone in reasoning about demographic differences. Breakdowns of all demographic dimensions are shown in Figure \ref{indie-fig:evenness_age}-\ref{indie-fig:evenness_sex} and Table \ref{indie-tab:variances_demographics_dimensions} in Appendix \S \ref{indie-assec:finetune_results}.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.6\textwidth]{figures/indie/heatmap_by_continent.pdf}
+    \caption[Continent-Specific \finetuneshort Results]{Continent-specific \finetuneshort evaluated with continent-specific test sets.}
+    \label{indie-fig:continent_models}
+\end{figure}
+
+
+\paragraph{A hybrid number of demonstrations improves reasoning generalizability.}
+Figure \ref{indie-fig:finetune_ablations} (Right) shows that increasing the number of test demonstrations enhances models' performances. Notably, training \finetuneshort with a random mix of 50 to 200 demonstrations outperforms training with any fixed number of statements. Yet, a model trained with a maximum of 200 demonstrations performs only moderately well but struggles with fewer test demonstrations, where stronger extrapolation is needed. Conversely, a model trained on 50 demonstrations excels with limited evidence but struggles to generalize with more. Training with a random number of demonstrations (50 to 200) yields strong overall performance but underperforms when tested with 150 or 200 demonstrations. Thus, we trained a model on both mixed demonstrations and the full 200, achieving the best results. These findings highlight the synergy between diverse demonstration configurations for improving individualistic value reasoning across both abstract and specific evidence.
+
+\input{tables/indie/train_mix_demographics}
+
+\paragraph{Models trained on different global regions show discrepant predictive power over cross-region individuals.}
+To evaluate how regional data impacts a model's ability to reason about diverse populations, we trained models using data from each of six continents (Figure \ref{indie-fig:continent_models}). These continent-specific models showed significantly varying performances. They typically achieve the best (Europe, North America, Asia) or second-best (South America, Africa) performance for the corresponding continent's test population (except Oceania), emphasizing the strong impact of regional data on performance for the corresponding populations. Sometimes, we also observe a particularly strong performance of some content-specific models on other populations. For instance, \textit{North America} model achieves the best performance on the \textit{South America} test data; \textit{European} model achieves the best performance on \textit{Africa} test set. This trend aligns with geographical proximity and the commonly held impression of a close influence between the source and test continents.
+
+Oceania was an exception: while most models (except the Africa model) performed well on Oceania’s test set, the model trained on Oceania data underperformed on all test sets except Oceania and North America. We hypothesize this is due to the limited diversity of the Oceania dataset, which consists entirely of responses from New Zealand.
+
+To quantitatively confirm the homogeneity of the Oceania data, we assess whether respondents' answers are skewed across survey questions (i.e., disproportionately clustered around certain options). To measure this, we compute the \textbf{Shannon’s Evenness Index} ($J'$). This metric captures how evenly distributed responses are across answer choices, analogous to species evenness in ecology. The index ranges from 0 (completely uneven) to 1 (perfectly even), with lower values indicating more homogeneous response patterns.
+
+$$J' = \frac{H'}{H'_{max}} = \frac{H'}{\ln(S)}$$ where $H' = -\sum_{i=1}^{S} p_i \ln(p_i)$
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.5\textwidth]{figures/indie/shannon_entropy_Oceania.png}
+    \caption[Shannon Evenness Index ($J'$) Across Different Continents]{The Shannon’s Evenness Index ($J'$) across different continents. Lower $J'$ values indicate a more uneven distribution across all answer choices.}
+    \label{indie-fig:shannon_entropy_Oceania}
+\end{figure}
+
+As we can see from Table \ref{indie-fig:shannon_entropy_Oceania}, Oceania indeed has a lower $J'$ score compared to other continents, meaning that it has a more uneven distribution across all answer choices. This exactly confirms that Ocreania data cluster around certain answer choices, thus proving to be less diverse. This show that a homogeneous training set limits the model's ability to capture diverse value patterns; correspondingly, a homogeneous test set is easier to predict, even for regional models. 
+
+Finally, the globally trained model consistently matched or outperformed continent-specific models across all regions, emphasizing the importance of diverse, cross-regional data for robust reasoning about global human value patterns.
+
+\paragraph{Training on demographic descriptions does not generalize to test cases with value-expressing statements.}
+
+We train a \finetuneshort using only demographic descriptions (\eg ``I'm 25-34 years old'') instead of value-expressing statements. As shown in Table \ref{indie-tab:main_results_finetune}, this model fails to generalize to test cases using value-expressing demonstrations. Conversely, models trained on value-expressing statements struggle with demographic-based demonstrations but perform slightly better overall (68.14 vs. 65.62). Training with a mix of demographic and value-expressing data improves in both test cases (70.88), suggesting a mutually reinforcing relationship between the two data types.
+
+
+\subsection{Summary, Limitations, and Future Works}
+
+\subsubsection{Summary}
+
+We propose a bottom-up approach to pluralistic value learning by inducing individualistic values bottom-up. We harvest the well-established social science resource of WVS in a novel way to highlight frontier LMs' limitations in individualistic value reasoning. By fine-tuning models on WVS data, we uncover insights into global human values while exposing significant gaps in modeling individual value systems. Our work highlights key challenges in \textit{individualistic value reasoning} and the broader pursuit of \textit{individualistic alignment}.
+
+Predicting individual value statements in NLP has significant practical value, particularly for applications requiring a deep understanding of human behavior. For instance, mental health chatbots can offer more empathetic and context-aware support, while personalized recommendation systems can improve content relevance by aligning with user values. Moreover, understanding individual values is essential for developing culturally sensitive and inclusive AI, enabling more nuanced human-AI interactions.
+
+Predicting individualistic human values also intersects with existing computational social science research (CSS) that simulates human behavior via LLMs. Recent work explores using LLMs to simulate social interactions and cultural dynamics \cite{ziems-etal-2024-large, zhou2024sotopia, social_simulacra}. Finally, computationally reasoning through individual human values also potentially add novel insights to other disciplines, such as moral philosophy or psychology. By bridging technical innovation into humanity research, value prediction not only refines AI systems for real-world alignment but also offers ethically scalable methods to study decision-making, enriching both technology development and social scientific inquiry.
+
+
+\subsubsection{Limitations}
+
+The findings presented in this paper come with several important limitations that warrant careful consideration.
+
+\paragraph{Data representation.} 
+While \indiedataset represents a comprehensive dataset of human value expressions transformed from WVS, it is inherently limited by its reliance on static, survey-based questions. These questions may not fully encapsulate the complexity and dynamic nature of real-world human interactions and values. The transformation of the data set into standardized statements, while useful for model training and evaluation, may oversimplify nuanced expressions of real-world values.
+
+
+\paragraph{Prompt design and generalizability.}
+Due to computational constraints, we evaluated models using a single, carefully crafted prompt for probing (see \ref{indie-assec:probing_setups}). Although using multiple prompts could potentially provide more robust and nuanced insights, this study focused on a single, well-crafted prompt to rigorously evaluate the models' performance in individualistic value reasoning. Furthermore, the cross-validation setup with three distinct evaluation configurations strengthens the reliability of the results. Despite this limitation, the consistency and clarity of the results across different configurations suggest that the conclusions about model performance remain sufficiently reliable. Future work should explore the impact of diverse prompt designs to further enhance the robustness of the findings.
+
+\paragraph{Training data scale.}
+Due to computational resource limitations, we trained the \finetune models using data from only 200 individuals per survey question. While increasing the training data from 100 to 200 individuals led to noticeable performance improvements, it remains unclear whether further increases in training data size could yield additional gains. We hope that future work can explore training with larger datasets, potentially uncovering new dynamics and further enhancing the models’ ability to reason about individualistic values.
+
+
+
+\subsubsection{Ethical Considerations}
+\label{indie-sec:ethical_considerations}
+
+Individual alignment brings up several ethical considerations around the societal implications of building AI tailored towards individual values (for a thorough discussion, see \citet{kirk2024personalization}).
+
+\paragraph{Privacy infringement.}
+Individualistic value alignment naturally requires access to data that contains deeply private information about individual values and preferences. This concern is amplified when users anthropomorphize models tailored to their values, potentially leading to the disclosure of even more sensitive information. Additionally, using real-world data to understand individualistic values must be transparent to participants and users, who should provide informed consent.
+
+\paragraph{Bias reinforcement.} 
+A primary motivation for individualistic alignment is to bypass the popular need to put people into buckets while exploring the diversity space. Thus, it should be less prone to bias compared to typical alignment frameworks. However, other types of biases may occur if misleading features and evidence are used to draw conclusions about people's values, \eg confirmation biases (\ie overlooking evidence that addresses opposite or unexpected value conclusions), anchoring bias (\ie drawing conclusions of one's value choices by an uneven weighing of different evidence), and framing effect (\ie the interpretation of values is influenced by how they are described). Researchers must proactively consider these bias sources when developing technical solutions for individualistic value alignment.
+% (\eg confirmation bias, anchoring bias, framing effects) 
+
+
+\paragraph{Misuse or over-reliance on individualized AI.} By tailoring AI systems to align closely with personal values, there is a danger that these systems could be exploited for manipulative purposes, such as influencing people's political views and social behaviors. Such hyper-individualized human-AI interaction can also reduce users' autonomy, jeopardizing independent thought. To mitigate these risks, safeguards should be in place to ensure that AI systems empower users rather than manipulate them based on their personal values, maintaining fairness and diversity in the process.
+
+
+
+\subsubsection{Future Works} 
+
+Studying individualistic values is challenging due to the scarcity of rich, individual-level data that accurately represents personal value systems. While our adaptation of the WVS addresses this partially, it is limited by its reliance on static, abstract questions that lack the complexity of real-world human interactions.
+Gathering ecologically valid data from dynamic, real-world interactions with humans is a critical next step for advancing individualistic alignment. Given the time and cost constraints, sample-efficient methods (\eg active learning or interactive questioning) are promising avenues.
+Exploring low-dimensional representations of human values to increase tractability while maintaining fidelity will also be important. 
+Despite the complexity of human decisions, underlying structures may explain much of their variation, making this an ideal focus for interdisciplinary work in statistics, cognitive science, and decision theory.
+Finally, even given a good model of individual values and preferences, applying these representations to system behavior is non-trivial. Future research must address computational and data tradeoffs while accounting for the non-stationary and context-dependent nature of human preferences.
+
+% \flushbottom

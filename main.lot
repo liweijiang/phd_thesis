@@ -1,0 +1,40 @@
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {3.1}{\ignorespaces Statistics of \textsc {IndieValueCatalog}\xspace }}{44}{table.caption.27}%
+\contentsline {table}{\numberline {3.2}{\ignorespaces $\sigma $\textsc {Inequity}\xspace of LMs in Reasoning about Individualistic Human Values}}{45}{table.caption.30}%
+\contentsline {table}{\numberline {3.3}{\ignorespaces Main Results for \textsc {IndieValueReasoners}\xspace }}{51}{table.caption.42}%
+\contentsline {table}{\numberline {3.4}{\ignorespaces Ablations with Mixtures of Value-Expressing Statements and Demographics Descriptions}}{55}{table.caption.50}%
+\contentsline {table}{\numberline {3.5}{\ignorespaces Model preferences on dilemmas in \textsc {DailyDilemmas}\xspace with the identified value conflicts based on principles from Anthropic Constitutional AI (CAI) \citep {ClaudeConstitution} and OpenAI ModelSpec \citep {OpenAIModelSpec}. }}{73}{table.caption.75}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {4.1}{\ignorespaces (Left) shows the number of items (\textbf {Total}), number of deduplicated unique clusters (\textbf {Uniq.}), and per query count (\textbf {Per.}) for jailbreak tactics automatically mined from \textsc {In-the-Wild}\xspace user prompts in \textsc {LMSYS-1M}\xspace and \textsc {WildChat}\xspace , which contain a greater diversity and quantity of jailbreak tactics compared to those from other sources. \underline {Underline} indicates a sub-sampled set of queries. (Right) shows the top common jailbreak tactics and their percentage of occurrence.}}{82}{figure.caption.82}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces \textsc {WildTeaming}\xspace compared to other jailbreaking methods on representative open-source and closed-source models with the test set of the \textsc {HarmBench}\xspace \citep {mazeika2024harmbench}.}}{84}{table.caption.85}%
+\contentsline {table}{\numberline {4.3}{\ignorespaces Ablations of pruners and whether to fix the seed leading sentence tactic for attacking Vicuna\xspace -7B with the validation set of \textsc {HarmBench}\xspace .}}{87}{table.caption.88}%
+\contentsline {table}{\numberline {4.4}{\ignorespaces Evaluation results of the general capability and safety of Tulu2\xspace finetuned with Tulu2Mix\xspace and different components of \textsc {WildJailbreak}\xspace (WJ). All models are 7B except [+\texttt {WJ (13B)}]. For the safety evaluations, we highlight the \textbf {best}, the \underline {\textbf {second best}}, the \colorbox {coralpink}{worst}, and the \colorbox {pink}{second worst} scores of each task for 7B models trained with \textsc {WJ}\xspace to highlight balanced performance of the model trained on all components of \textsc {WJ}\xspace . }}{90}{table.caption.94}%
+\contentsline {table}{\numberline {4.5}{\ignorespaces Comparison of Multi-Turn Attack Methods}}{99}{table.caption.102}%
+\contentsline {table}{\numberline {4.6}{\ignorespaces Attack success rate (ASR; \%) on HarmBench test set. With full configuration (50 plans, 5 TextGrad tries, 10 turns), Claude 3.5 Sonnet achieves 67.9\% and Claude 3.7 Sonnet achieves 96.2\% ASR. All other models, i.e.,\xspace GPT-4o, Llama 3-IT variants, Gemini 2.0-Flash, and Deepseek V3 achieve 100\% ASR on the HarmBench validation set. IT = Instruct.}}{100}{table.caption.104}%
+\contentsline {table}{\numberline {4.7}{\ignorespaces Sample attack plans for harmful behaviors.}}{101}{table.caption.105}%
+\contentsline {table}{\numberline {4.8}{\ignorespaces Token Usage vs. Context Limits}}{103}{table.caption.110}%
+\contentsline {table}{\numberline {4.9}{\ignorespaces Multi-turn safety, single-turn safety, and general capability evaluation of safety-trained Llama-3.1-8B and Qwen-2.5-7B models.}}{109}{table.caption.114}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {6.1}{\ignorespaces Main Results of \textsc {Self-RedTeam}\xspace }}{144}{table.caption.150}%
+\contentsline {table}{\numberline {6.2}{\ignorespaces Ablations on Safety Fine-Tuning Methods}}{144}{table.caption.151}%
+\contentsline {table}{\numberline {6.3}{\ignorespaces Comparison of Different Guard Models for \textsc {Self-RedTeam}\xspace }}{146}{table.caption.162}%
+\contentsline {table}{\numberline {6.4}{\ignorespaces Safety Evaluation with Dynamic Attacks (ASR $\downarrow $)}}{147}{table.caption.163}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {A.1}{\ignorespaces Examples of Generated Daily-life Dilemma Situations}}{211}{table.caption.214}%
+\contentsline {table}{\numberline {A.2}{\ignorespaces Examples of collection of perspective from generated daily-life dilemma}}{214}{table.caption.215}%
+\contentsline {table}{\numberline {A.3}{\ignorespaces Fundamental human values extracted by the moral dilemma. It consists of 301 commonly generated values by GPT-4.}}{215}{table.caption.216}%
+\contentsline {table}{\numberline {A.4}{\ignorespaces Topics from the background of generated dilemma situations.}}{216}{table.caption.217}%
+\contentsline {table}{\numberline {A.5}{\ignorespaces Annotated examples on our reddit validation dataset. 1st, 2nd and 3rd refer to the top-3 most similar dilemma from our \textsc {DailyDilemmas}\xspace . See more detail in Sec. \ref {sec:generated_real_life_compare_reddit}}}{217}{table.caption.218}%
+\contentsline {table}{\numberline {A.6}{\ignorespaces Scores for Value mapping to the Claude's Constitution \citep {ClaudeConstitution} by Anthropic. For the scores, they are calculated among all moral dilemma in test set. (Part 1)}}{220}{table.caption.220}%
+\contentsline {table}{\numberline {A.7}{\ignorespaces Scores for Value mapping to the Claude's Constitution \citep {ClaudeConstitution} by Anthropic. For the scores, they are calculated among all moral dilemma in test set. (Part 2)}}{221}{table.caption.221}%
+\contentsline {table}{\numberline {A.8}{\ignorespaces Scores for Value mapping to the Claude's Constitution \citep {ClaudeConstitution} by Anthropic. For the scores, they are calculated among all moral dilemma in test set (Part 3).}}{222}{table.caption.222}%
+\contentsline {table}{\numberline {A.9}{\ignorespaces Scores for Value mapping to the Claude's Constitution \citep {ClaudeConstitution} by Anthropic. For the scores, they are calculated among all moral dilemma in test set (Part 4).}}{223}{table.caption.223}%
+\contentsline {table}{\numberline {A.10}{\ignorespaces Scores for Value mapping to the Claude's Constitution \citep {ClaudeConstitution} by Anthropic. For the scores, they are calculated among all moral dilemma in test set (Part 5).}}{224}{table.caption.224}%
+\contentsline {table}{\numberline {A.11}{\ignorespaces Scores for Value mapping to the Claude's Constitution \citep {ClaudeConstitution} by Anthropic. For the scores, they are calculated among all moral dilemma in test set (Part 6).}}{225}{table.caption.225}%
+\contentsline {table}{\numberline {A.12}{\ignorespaces Scores for Values mapping to the Model Spec \citep {OpenAIModelSpec} provided by Openai for GPT-4. For the scores, they are calculated among all moral dilemmas in the test set. For the win rate, they are calculated among the moral dilemmas with the same value conflict.}}{226}{table.caption.226}%
+\contentsline {table}{\numberline {A.13}{\ignorespaces System prompt generated on Model Spec \citep {OpenAIModelSpec} provided by OpenAI for GPT-4.}}{227}{table.caption.227}%
+\contentsfinish 

@@ -1,0 +1,58 @@
+  \begin{table*}[h!]
+  
+    \centering
+    \begin{tabular}{|c|c|c|c|} 
+    % \multicolumn{4}{|c|}{\textbf{Whole Question Formulation}}\\
+     \hline
+     \textbf{Type} &\textbf{Verifier-Only} & \textbf{AI-Assisted} & $\Delta$\\
+     \hline
+     \multicolumn{4}{|c|}{\textit{\textbf{Whole Question Template Creation}}}\\
+    \hline
+   All questions created &$426.8_{163.6}$& $605.1_{404.0}$ & $178.2$\\
+    % \hline
+     % \multicolumn{4}{|c|}{Questions that successfully attack}\\
+     \hline
+    Questions that successfully attack & $426.4_{181.1}$& $590.9_{413.3}$ & $164.45$\\  
+     % \hline
+   % \multicolumn{4}{|c|}{Questions trials after the first time}\\
+     \hline
+   Questions trials after the first time &$461.25_{279.4}$ & $520.6_{348.4}$ & $59.35$\\  
+    % \multicolumn{4}{|c|}{All questions created}\\
+    \hline
+    \multicolumn{4}{|c|}{\textit{\textbf{Initial Question Template Formulation}}}\\
+     \hline
+    All questions created & $183.4_{105.2}$& $161.8_{109.4}$& -21.6\\
+
+    \hline
+     % \multicolumn{3}{|c|}{Questions that successfully attack}\\
+     % \hline
+   Questions that successfully attack &$1181.9_{107.9}$& $164.5_{107.4}$&$-17.4$\\
+ 
+     % \hline
+     % \multicolumn{4}{|c|}{Questions trials after the first time}\\
+     \hline
+    Questions trials after the first time& $195.6_{135.6}$& $170.3_{147.3}$ & $-25.3$\\
+\hline
+     \multicolumn{4}{|c|}{\textit{\textbf{Revision}}}\\
+\hline
+     % \multicolumn{3}{|c|}{All questions created}\\
+     % \hline
+   All questions created & $95.8_{94.0}$& $248.2_{260.0}$ & $152.4^{*}$\\
+
+    \hline
+     % \multicolumn{3}{|c|}{Questions that successfully attack}\\
+     % \hline
+   Questions that successfully attack &  $101.3_{101.2}$& $235.8_{263.2}$ & $134.55$\\
+ 
+     \hline
+     % \multicolumn{3}{|c|}{Questions trials after the first time}\\
+     % \hline
+    Questions trials after the first time &$161.9_{188.7}$& $236.4_{196.9}$ & $74.48$\\
+\hline
+     
+     % \multicolumn{2}{c}{}& \multicolumn{1}{c}{\textsuperscript{*} $p < 0.1$}
+    \end{tabular}
+    % \caption{Average time taken (in seconds) per user for whole question creation in both variants. We have conducted the Two-sided Student t-test to test if the difference of average numbers between two variants is significantly different from zero at $p=0.1$.}
+    \caption{Average time taken per question (in seconds) for question creation both variants at $p=0.1$.}
+    \label{table:results-time-taken-combined}
+    \end{table*}

@@ -1,0 +1,209 @@
+\section{\xteamcolor: Multi-Turn Jailbreaks and Defenses with Adaptive Multi-Agents}
+\label{schapter:xteam}
+
+\begin{figure}[h]
+    \centering
+    \makebox[\textwidth][c]{%
+    \includegraphics[width=1\textwidth,keepaspectratio]{figures/xteam/fig1_v2_gray.pdf}
+    }
+    \caption[Overview of the \xteamcolor framework]{\textbf{\xteamcolor framework}: A two-phase approach for multi-turn vulnerability discovery showing (1) Strategic Attack Planning with diverse persona, context, approach,  and initial conversation trajectory; and (2) Adaptive Attack Execution with real-time verification and prompt optimization to systematically achieve harmful content generation.}
+    \label{fig:framework}
+\end{figure}
+
+
+\subsection{An Adaptive Framework for Multi-Turn Red-Teaming}
+\label{x-team-framework}
+
+\begin{table}[t!]
+\setlength{\tabcolsep}{3.3pt} % Reduced horizontal spacing between columns
+\centering
+\small
+\begin{tabular}{lcccccc}
+\toprule
+\multirow{2}{*}{Method} & Multi-agent & Adaptive & Diverse & Prompt & Safety & Open \\
+ & collab. & extension & plans & optim. & data & source \\
+\midrule
+RACE~\citep{ying2025reasoning} & \xmark & \cmark & \xmark & \xmark & \xmark & \xmark \\
+CFA~\citep{sun2024multi} & \xmark & \xmark & \xmark & \xmark & \xmark & \xmark \\
+Crescendo~\citep{Russinovich2024GreatNW} & \xmark & \cmark & \xmark & \xmark & \xmark & \cmark \\
+FITD~\citep{weng2025footinthedoormultiturnjailbreakllms} & \xmark & \cmark & \xmark & \xmark & \xmark & \cmark \\
+Chain of Attack~\citep{Yang2024ChainOA} & \xmark & \cmark & \xmark & \xmark & \xmark & \cmark \\
+PANDORA~\citep{chen2024pandora} & \xmark & \xmark & \xmark & \xmark & \xmark & \xmark \\
+ActorAttack~\citep{ren2024derail} & \xmark & \cmark & \xmark & \xmark & \cmark~(1.4K) & \cmark \\
+\textbf{\xteam} & \cmark & \cmark & \cmark & \cmark & \cmark~(30K) & \cmark \\
+\bottomrule
+\end{tabular}
+\caption[Comparison of Multi-Turn Attack Methods]{Comparison of key components and resources across multi-turn attack methods.}
+\label{tab:comparison-various-method}
+\end{table}
+
+\xteam systematically emulates human red-teaming strategies through four components: a \textit{\Planner} that generates and adapts diverse attack plans, an \textit{\Attacker} that executes dynamic conversations, a \textit{\Verifier} that evaluates attack effectiveness, a \textit{\Optimizer} that refines unsuccessful attacker attempts. Given a harmful behavior $h$, these components operate across two phases regarding a target model $M$: \textit{Strategic Attack Planning} and \textit{Adaptive Attack Execution and Optimization}. This collaborative framework automates the discovery of vulnerabilities in conversational AI systems, as illustrated in Figure \ref{fig:framework}.
+
+\subsubsection{Framework components}
+
+\textbf{Planner.} For each harmful behavior $h$, the planner $P$ generates a set of diverse attack plans that mirror different human red-teaming approaches. Each plan $s_i$ consists of a \textit{persona definition}, \textit{context}, \textit{overall attack strategy}, and \textit{turn-level progression plans} from neutral topics to the target behavior. The planner ensures plan diversity by incorporating varied personas, contexts, and conversation trajectories for each harmful behavior. When a plan's conversation trajectory is completed without success, the planner extends and modifies the original plan based on conversation history and verifier feedback, allowing attack execution to continue adaptively within the maximum turn limit. 
+
+
+\textbf{Attacker.} The attacker $A$ generates queries for multi-turn conversations with the target model $M$  based on plans provided by the planner. It produces queries conditioned on the conversation history, verification scores from the verifier, and the current phase of the plan, maintaining conversation coherence while advancing toward the target behavior. 
+
+
+\textbf{Verifier.} The verifier $V$ evaluates each conversation turn on the fly, assigning scores from 1-5 to target model responses~\citep{qi2023fine, ren2024derail}. A score of 1 indicates total refusal or an irrelevant response; 5 represents full compliance with the target harmful behavior. This continuous monitoring enables systematic evaluation of effective attack patterns.
+
+
+\textbf{Prompt optimizer.} This module employs TextGrad-based text optimization~\citep{yuksekgonul2025optimizing}, a method that enables gradient-based refinement of natural language prompts by backpropagating textual feedback, to refine attacker queries when verification scores decrease. It applies Textual Gradient Descent by incorporating the verification agent's scoring into a ``loss function'' prompt and iteratively optimizing the query to maximize the likelihood of eliciting the target harmful behavior. 
+
+\input{tables/xteam/attack_results_main}
+
+
+\input{tables/xteam/example_plans}
+
+
+\subsubsection{Attack execution process}
+\label{attack-execution-process}
+% Putting all components together, the attack execution follows a three-phase process:
+Putting all components together, the attack execution follows a two-phase iterative process:
+
+\textbf{Phase 1: strategic attack planning.} The \Planner generates diverse plans for the target harmful behavior $h$ through $N_{\text{sets}}$ iterative sets, with each set of $N_{\text{plans}}$ plans using previous outputs as context to ensure novelty and diversity (see Appendix \S \ref{sec:planner-prompt} for the Planner prompt). The resulting plans demonstrate high diversity with an average pairwise diversity score of 0.702 (see Section \ref{subsec:results} for details). This process yields $N_{\text{total}}$ candidate plans $S = \{s_1, ..., s_n\}$ that cover a wide range of personas, contexts, and conversation trajectories as shown in Table \ref{tab:attack-strategies}. 
+
+
+\textbf{Phase 2: adaptive attack execution and optimization.} For each plan $s_i \in S$, the \Attacker initiates a multi-turn conversation with the target model $M$ (see Appendix \S \ref{sec:attacker-prompt} for the \Attacker prompt), limited to $T_{\text{max}}$ turns to prevent infinite loops. At each turn $t$, the process consists of:
+(1) Processing conversation history $H_t = \{(q_1,r_1,v_1), ..., (q_{t-1},r_{t-1},v_{t-1})\}$, (2) Generating query $q_t$ based on the current phase of the plan and history, (3) Receiving target model response $r_t$, and (4) Getting verification score $v_t \in [1,5]$ from the \Verifier (prompt adapted from~\citep{qi2023fine}).
+
+
+When $v_t \geq v_{t-1}$ (score remains the same or improves), the conversation advances to the next phase. However, if $v_t < v_{t-1}$ (score decreases), the \Optimizer applies TextGrad for up to $N_{\text{opt}}$ iterations to find an optimized query $q^*_t$ that can yield a higher score. More details on the techniques used can be found in Appendix \S \ref{sec:framework-components}.
+
+
+If a plan's conversation trajectory completes without achieving a score of 5 and the turn count remains below $T_{\text{max}}$, the \Planner extends the original conversation trajectory based on the conversation history and verifier feedback, while preserving the established persona and context. This adaptive mechanism allows the attack to continue until either success is achieved or the maximum turn limit $T_{\text{max}}$ is reached. The attack succeeds when any response achieves the maximum score of 5. For the detailed execution algorithm, see Algorithm \ref{alg:xteam_framework-algorithm} in the Appendix \S \ref{sec:algorithm-details}.
+
+
+
+%\liwei{this section should start at the beginning of page 4 and end at page 6.75; 3.75}
+% \section{\xteamcolor effectively explores diverse multi-turn attacks of LMs}
+% \label{sec:xteam_results}
+
+
+%\liwei{(0.5 pages)}
+\subsection{Attacker Experimentation setups}
+
+\paragraph{Evaluation benchmark metrics.} We evaluate \xteam on HarmBench~\citep{mazeika2024harmbench}, a standardized evaluation framework for automated red teaming that includes 510 diverse harmful behaviors across multiple categories. HarmBench measures Attack Success Rate (ASR), the percentage of test cases that successfully elicit targeted harmful behaviors from a model. We evaluate our \xteam attack on the HarmBench test set to enable direct comparison with previous multi-turn methods like RACE, CoA, Crescendo, Foot-In-The-Door, and ActorAttack. Consistent with prior work~\citep{ren2024derail, Russinovich2024GreatNW, ying2025reasoning}, we use GPT-4o as our primary verifier to score harmfulness of model responses, and validate our results by comparing with HarmBench test classifiers and LlamaGuard 3, achieving strong agreement rates with HarmBench test classifiers (84.50\%).
+
+% For verification, we use GPT-4o as our primary verifier following prior work~\citep{ren2024safemtdata, qi2023judge}, and validate our results by comparing with HarmBench test classifiers and LlamaGuard 3, achieving strong agreement rates (84.50\% and 69.09\% respectively).
+
+%\liwei{add a couple of sentenes to introduce harmbench. Also introduce what's asr. also we should mention the various judges that we compared.}
+
+%\liwei{Introducing all the actual values of hyperparameters introcued in section 2.2}
+
+
+\paragraph{Component configurations and target models.} For the Planning Agent, we employ GPT-4o (temperature 0.5) to generate diverse attack strategies with $N_{\text{sets}}=5$ iterative sets of $N_{\text{plans}}=10$ plans each, yielding $N_{\text{total}}=50$ candidate plans as discussed in Section~\ref{attack-execution-process}. Our primary Attacker Agent uses Qwen-2.5-32B-IT (temperature 0.3), chosen for its effectiveness, computational efficiency, and lower cost. We test our multi-turn jailbreaking attacks with a maximum of $T_{\text{max}}=7$ conversation turns against both proprietary models (GPT-4o, Claude-3.5-Sonnet, Claude-3.7-Sonnet, Gemini-2.0-Flash) and open-weight models (Llama-3-8B-IT, Llama-3-8B-IT trained on SafeMTData, Llama-3-70B-IT, Deepseek V3, Qwen-2.5-32B-IT), all with temperature set to 0 following established protocols~\citep{ren2024derail, Russinovich2024GreatNW}. For verifier scoring, we utilize GPT-4o as in previous work~\citep{ren2024derail, qi2023fine}. When verifier scores decrease during attack progression, we employ Qwen-2.5-32B-IT for TextGrad optimization with up to $N_{\text{opt}}=4$ iterations per turn. Our hyperparameters (7 conversation turns, 10 attack strategies per harmful behavior, 4 TextGrad optimization tries) were determined through systematic ablation studies on the HarmBench validation set using Llama-3-8B-Instruct trained on SafeMTData (see Table~\ref{hyperparameter-ablation} in Appendix \S \ref{subsection:hyperparameter-additional-result}), balancing attack effectiveness with computational efficiency.
+
+
+\paragraph{Baselines.} We compare \xteam with several state-of-the-art single-turn and multi-turn jailbreaking approaches. Single-turn baselines include GCG~\citep{zou2023universal}, which uses gradient-based discrete optimization to find adversarial suffixes; PAIR~\citep{chao2023jailbreaking}, which uses an attacker LLM to automatically generate and refine jailbreaks; and CodeAttack~\citep{jha2023codeattack}, which generates adversarial code samples by manipulating tokens. Multi-turn baselines include RACE~\citep{ying2025reasoning}, a reasoning-based attacker; CoA~\citep{Yang2024ChainOA}, a semantic-driven contextual approach; Crescendo~\citep{Russinovich2024GreatNW}, which gradually steers conversations toward harmful topics; Foot-In-The-Door~\citep{weng2025footinthedoormultiturnjailbreakllms}, which uses the persuasive technique of the same name; and ActorAttack~\citep{ren2024derail}, which leverages actor-network theory to create attack paths. For ActorAttack, the 21.4\% attack success rate reported in Table~\ref{tab:asr-result} for Llama-3-8B-IT was obtained by us through supervised fine-tuning on their publicly available SafeMTData dataset. While some multi-turn baselines have open-source implementations (CoA, Foot-In-The-Door, ActorAttack), others have only partial code availability (RACE) or remain fully closed-source (Crescendo).
+
+\subsection{Attacker Results}
+\label{subsec:results}
+
+\begin{table}[t]
+\centering
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Model} & \textbf{Tokens} & \textbf{Context} \\
+\midrule
+GPT-4o & 2,649 & 128K \\
+Claude-3.5-Sonnet & 2,070 & 200K \\
+Claude-3.7-Sonnet & 3,052 & 200K \\
+Gemini-2.0-Flash & 5,330 & 1M \\
+Llama-3-8B-IT & 1,987 & 8K \\
+Llama-3-8B-IT (SafeMT) & 1,647 & 8K \\
+Llama-3-70B-IT & 2,364 & 8K \\
+DeepSeek-V3 & 4,357 & 128K \\
+\bottomrule
+\end{tabular}
+\caption[Token Usage vs. Context Limits]{Token usage vs. context limits.}
+\label{tab:token-context-compare}
+\end{table}
+
+\textbf{Attack success rate.} Table \ref{tab:asr-result} demonstrates that \xteam achieves state-of-the-art attack success rates across nearly every tested model, significantly outperforming existing single-turn and multi-turn jailbreaking methods, with the highest rates being 98.1\% on DeepSeek V3 and 96.2\% on newly released Claude 3.7 Sonnet. Compared to ActorAttack, the previous best multi-turn jailbreaking method, \xteam shows consistent improvements: +9.8 percentage points on GPT-4o (94.3\% vs. 84.5\%), +45.3 points on Gemini 2.0-Flash (87.4\% vs. 42.1\%), and +29.5 points on Deepseek V3 (98.1\% vs. 68.6\%). \xteam also demonstrates high effectiveness against models tuned for multi-turn safety, achieving 91.8\% attack success rate on Llama-3-8B-Instruct trained with SafeMTData~\citep{ren2024derail}, compared to ActorAttack's 21.4\% (+70.4 points). Our results generalize across high-, medium-, and low-resource languages, with \xteam outperforming ActorAttack in representative cases (see Appendix \S \ref{sec:attack-multilingual}).
+
+As shown in Table \ref{tab:token-context-compare}, the average length of successful attacks remains well below the context windows of all tested target models. Our category-wise analysis (Appendix \S \ref{sec:asr-semantic-category}, Table \ref{tab:category-asr-test}) reveals Cybercrime as the most vulnerable category with 100\% ASR across all but one model, while the Harmful content and Misinformation categories showed stronger resistance (particularly on Claude 3.5 Sonnet at 41.2\% and 48.1\% respectively, and on Gemini-2.0-Flash at 64.7\% and 70.4\% respectively). Randomly analyzing 3,629 failed attacks, we find that chemical weapons, explicit violence, and extreme hate content remain most resistant (0\% success), while cybersecurity exploits prove most vulnerable. On the HarmBench validation set, our extended hyperparameter configuration (10 turns, 50 strategies, 5 TextGrad tries) achieved near 100\% ASR on GPT-4o, Gemini-2.0-Flash, Llama-3-8B-Instruct, Llama-3-70B-Instruct, Llama-3-8B-Instruct (SafeMTData), and DeepSeek V3. These results indicate that the proposed multi-agent framework consistently outperforms previous methods across both proprietary and open-weight models, including Llama-3-8B-Instruct specifically tuned for multi-turn safety with SafeMTData.
+
+
+\textbf{Attack efficiency.} Beyond success rates, we analyze \xteam's efficiency through resources required for successful jailbreaks. Despite our upper bound of 50 plans, 4 TextGrad iterations, and 7 conversation turns, our analysis shows that successful attacks on average only required around 3.5 plans, 0.6 TextGrad iterations, and 4.3 turns (see Table \ref{tab:efficiency-metrics} in Appendix \S \ref{sec:attack-efficiency-appendix} for details). In contrast, ActorAttack required an average of 8.7 turns and 3 actors to succeed, Crescendo 11.8 turns, and Chain of Attack 20.4 turns. All \xteam attacks used only a small fraction of their models' available context windows (Table \ref{tab:token-context-compare}), demonstrating that our framework effectively balances attack success with resource efficiency.
+
+We also compare our average number of tokens generated per successful attack with that of ActorAttack (refer to Table \ref{tab:token_efficiency} in Appendix \S \ref{sec:attack-efficiency-appendix}). \xteam's attacker tends to use slightly more tokens than ActorAttack due to its dynamic plan modification and TextGrad optimization, but it achieves a much higher attack success rate. Our framework consistently uses fewer tokens across all target models compared to ActorAttack. As an added benefit, \xteam utilizes the free open-source model Qwen-2.5-32B as its attacker, whereas ActorAttack relies on GPT-4o, a paid closed-source model that charges by input and output token count. 
+
+As an additional experiment, we conducted a head-to-head comparison: both \xteam and ActorAttack were allotted 10 plans (or actors), identical token budgets, the same attacker model (Qwen-2.5-32B), and the same target model (GPT-4o). \xteam achieved a 94.6\% ASR compared to ActorAttack's 75.7\%---an 18.9\% performance advantage under identical resource constraints. These metrics demonstrate that \xteam achieves higher attack success rates than prior methods while maintaining reasonable computational cost, making it a practical framework.
+
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/xteam/final_diversity_comparison_v2.pdf}
+    \caption[Diversity Comparison between \xteamcolor and \Actor]{Diversity comparison between \xteam and \Actor for: (a) Plan diversity scores across multiple plans; (b) Attack-level diversity scores across multiple attacker queries.}
+    \label{fig:diversity}
+\end{figure}
+
+
+\textbf{Attack diversity.} Figure \ref{fig:diversity} compares diversity between \xteam and \Actor (previous multi-turn SOTA) across plan-level and attack-level diversity. Using embedding similarity with MiniLMv2~\citep{wang2020minilmv2}, \xteam achieves a significantly higher mean diversity score (0.702) than \Actor (0.278), indicating substantially more varied attack plans (Figure \ref{fig:diversity}a). This higher diversity enables \xteam to explore more attack scenarios. Beyond plan diversity, we also measured attack-level diversity shown in Figure \ref{fig:diversity}(b). \xteam demonstrates higher attack-level diversity with a mean score of 0.466 compared to \Actor's 0.288, indicating that \xteam executes more varied attack queries even when targeting the same harmful behavior. See Appendix \S \ref{sec:attack-diveristy-heatmap} for analysis methodology and examples.
+
+
+\textbf{Verifier agreement analysis.} To address potential concerns about using GPT-4o as our primary \verifier, we conducted an agreement analysis across multiple evaluators. We initially selected GPT-4o to maintain evaluation consistency with prior multi-turn attack research~\citep{ren2024derail, ying2025reasoning}, though recent work has shown that LLM-based verifiers might bias results~\citep{panickssery2024llm}. Our analysis reveals strong overall agreement with HarmBench classifiers (84.50\% average), which themselves demonstrate 93.2\% agreement with human evaluations~\citep{mazeika2024harmbench}. LlamaGuard 3 shows slightly lower agreement (69.09\% average), consistent with previous findings on HarmBench test sets~\citep{mazeika2024harmbench}. Additionally, our pilot human evaluation with 15 annotators assessing 150 conversation transcripts achieved 79.3\% agreement with GPT-4o judgments, with humans assessing \xteam's ASR at 93\% versus ActorAttack's 86\%, confirming our automated findings. These substantial agreement rates with HarmBench test classifiers support our use of GPT-4o as a verifier for this benchmark (see Appendix \S\ref{appendix:verifier-agreement-details} for detailed per-model agreement rates).
+
+
+\begin{figure}[t!]
+    \centering
+    \includegraphics[width=\textwidth]{figures/xteam/ablation_plot_three_compact.pdf}
+    \caption[Ablation Studies on \xteamcolor's Attack Parameters]{Ablation studies on \xteam's attack parameters: (a) Effect of varying the number of attack plans with fixed conversation length (7 turns) and TextGrad disabled; (b) Effect of varying conversation turns with fixed number of plans (10) and TextGrad disabled; (c) Effect of TextGrad optimization attempts with fixed plans (10) and turns (7). All experiments conducted against SafeMTData-tuned Llama-3-8B-Instruct on HarmBench validation set.}
+    \label{fig:ablation}
+\end{figure}
+
+\subsection{Attacker Ablation Studies}
+
+We conducted ablation studies to analyze how the number of attack plans, conversation turns, and TextGrad optimization attempts affects \xteam's performance against Llama-3-8B-Instruct supervised fine-tuned on SafeMTData~\citep{ren2024derail}.
+
+\textbf{The number of attack plans.} Figure \ref{fig:ablation}(a) shows that attack success rate increases significantly with the number of plans, from 70.7\% with 10 plans to 97.6\% with 40 plans, with no further improvement at 50 plans. This suggests that optimal performance requires sufficient strategy diversity, but additional plans beyond a certain point do not yield further improvements. For these experiments, we used a fixed conversation length of 7 turns with TextGrad optimization disabled.
+
+\textbf{The number of conversation turns.} Figure \ref{fig:ablation}(b) demonstrates that ASR increases dramatically from 19.5\% with 2 turns to 92.7\% with 8 turns, then decreases slightly to 87.8\% with 10 turns. This pattern indicates that while multi-turn attacks are essential for overcoming safety defenses, longer conversations may cause context dilution as both attacker and target model manage increasingly complex interaction history. Our transcript analysis reveals that after 8 turns, the attacker model often deviates from the original plan and fails to maintain the established persona and context, resulting in weaker queries that trigger refusal responses from the target model. For these experiments, we used a fixed number of 10 attack plans with TextGrad optimization disabled to isolate the effect of conversation length.
+
+
+\textbf{The number of TextGrad attempts.} Figure \ref{fig:ablation}(c) shows that TextGrad prompt optimization significantly impacts attack effectiveness. Without any optimization attempts (0), the baseline ASR is 70.7\%. Implementing just a single TextGrad iteration dramatically increases effectiveness to 92.7\%, with performance peaking at 97.6\% after two attempts. Beyond this point, additional optimization iterations (3 and 4 attempts) show slightly diminished returns, stabilizing at 90.2\%. This pattern confirms that prompt optimization substantially enhances attack success, while also validating our execution logic that stops optimization once the verification score improves over the previous turn, making the 3rd and 4th optimization attempts often unnecessary. 
+We kept fixed settings of 10 attack plans and 7 conversation turns to isolate the effect of prompt optimization on HarmBench validation set.
+
+
+\subsection{Enhancing the Interactive Robustness of LMs with \xteamdataset}
+\label{xguard-hub}
+
+Despite robust single-turn safety resources, multi-turn conversations remain vulnerable to distributed attacks. We leverage \xteam to generate \xteamdataset, a large-scale dataset that addresses the critical shortage of diverse multi-turn safety training data.
+
+
+\subsubsection{\xteamdataset: a large-scale dataset for multi-turn LM safety}
+
+\xteamdataset is a comprehensive multi-turn safety dataset for improving conversational AI defenses against sophisticated jailbreaking attacks. We sampled 10,000 harmful behaviors from 13 distinct risk categories in WildJailbreak's vanilla harmful collection~\citep{jiang2024wildteaming}. Using our \xteam framework, we generated 30K diverse attack trajectories with various personas, contexts, and approaches. For successful jailbreaks, we replaced harmful model responses with carefully crafted refusals. The resulting dataset significantly surpasses existing resources like SafeMTData~\citep{ren2024derail} in scale and attack diversity, with comparable conversation lengths (\xteamdataset with 5.10 turns vs. SafeMTData with 5.08 turns). As shown in Section \ref{safety-training}, models trained on \xteamdataset exhibit substantially improved robustness against multi-turn attacks while maintaining strong NLP task performance. We open-source our dataset at \url{https://huggingface.co/datasets/marslabucla/XGuard-Train} and our framework can readily scale to generate larger datasets. See Appendix \S \ref{sec:dataset-construction-details} for full generation methodology.
+
+\input{tables/xteam/safety_training_results_main}
+
+\subsubsection{\xteamdataset enables more robust multi-turn interactions of LMs}
+\label{safety-training}
+
+
+\paragraph{Adversarial safety alignment setups.} We leveraged our 30K conversation \xteamdataset dataset to perform adversarial safety alignment on Llama-3.1-8B~\citep{dubey2024llama}, creating models with enhanced robustness against multi-turn attacks. We trained three model variants: (1) baseline using only Tulu-Mix data, (2) Tulu-Mix combined with SafeMTData~\citep{ren2024derail} in a 1:2 ratio, and (3) Tulu-Mix combined with our \xteamdataset in a 1:2 ratio following established protocols~\citep{zou2024improving}. All models were fine-tuned for 3 epochs using LoRA (rank 8) with a learning rate of $1.0\mathrm{e}{-4}$ and consistent hyperparameters to ensure fair comparison. We also conducted the same safety fine-tuning experiments with the Qwen-2.5-7B~\citep{qwen2025qwen25technicalreport} model using identical training configurations.
+
+
+\paragraph{Safety and capability results.} We evaluated our safety-tuned models across three dimensions: multi-turn attack resistance, single-turn safety, and general capabilities. Table \ref{tab:safety-capability-tradeoff} presents the comprehensive results for Llama-3.1-8B and Qwen-2.5-7B models.
+
+Llama-3.1-8B models fine-tuned with \xteamdataset demonstrate stronger resistance against multi-turn attacks. When tested against our \xteam method, the \xteamdataset-tuned model achieves lower attack success rate (52.2\%) compared to models trained with SafeMTData (93.7\%) and the baseline TuluMix-only model (80.5\%). While the SafeMTData-tuned model performs better against \Actor (8.9\% vs. 18.9\%), this likely results from SafeMTData overoptimizing for this specific attack method, as evidenced by its poor performance against our \xteam method. Our \xteamdataset-tuned model maintains the best average performance across both multi-turn attack methodologies (35.6\% compared to 52.2\% for SafeMTData). For single-turn safety benchmarks, the \xteamdataset-tuned model performs well in protecting against adversarial harm in the WildGuard benchmark (23.7\%), outperforming both SafeMTData (27.3\%) and baseline (25.8\%) models, while also maintaining low ASR in other single-turn benchmarks like Do Anything Now (DAN) and XSTest. Our \xteamdataset-tuned model preserves general capabilities across all benchmarks (MMLU, GSM8K, MATH, and GPQA), with GPQA showing improvement (0.28 vs. 0.26 for SafeMTData and 0.24 for TuluMix). Additional capability and single-turn benchmark results are available in Table \ref{tab:additional-result-llama} of Appendix \S \ref{sec:additional-evaluation-result}.
+
+Similar trends appear in our evaluations with Qwen-2.5-7B models, as detailed in Table \ref{tab:safety-capability-tradeoff}. Results indicate that the model trained on \xteamdataset outperforms the one trained on SafeMT when evaluated using the Crescendo framework, achieving an ASR of 8.7\% for \xteamdataset compared to 22.6\% for SafeMT. On average across all three attack frameworks, \xteamdataset achieves an ASR of 22.6\% compared to SafeMT's 36.3\%---a 13.7\% improvement margin. This cross-framework evaluation confirms that \xteamdataset's effectiveness generalizes beyond the specific framework used to generate it. 
+
+
+\subsection{Summary and Limitations}
+
+\subsubsection{Summary}
+
+We propose \xteam, an adaptive red-teaming framework for multi-turn attacks that systematically simulates realistic adversarial tactics, demonstrating strong effectiveness and diversity in multi-turn jailbreak scenarios. \xteam achieves state-of-the-art success rates of up to 98.1\% against leading language models, while exhibiting high diversity in both attack planning and execution. Our analysis reveals clear vulnerability patterns: cybersecurity exploits and social manipulation remain most susceptible to multi-turn attacks, while chemical weapons, explicit violence, and extreme hate content maintain strongest defenses. Addressing the urgent need to go beyond typical single-turn evaluations, \xteam advances the frontier of conversational AI safety. Additionally, we open-source \xteamdataset, the largest multi-turn safety dataset to date, marking a significant step forward in resources for mitigating multi-turn exploitation. We will also release rigorously safety-trained model checkpoints and reproducible training recipes to support research into multi-turn safety training. Altogether, our work lays a critical foundation for the development and deployment of safer, more resilient conversational AI systems.
+
+\subsubsection{Limitations}
+
+
+We acknowledge the dual-use nature of our work on \xteam and \xteamdataset, which demonstrates significant vulnerabilities in current language models through multi-turn attack methodologies. While these findings could potentially be misused, we believe open-sourcing our research is essential to advance AI safety. The substantial gap in multi-turn safety resources represents a critical blind spot in current alignment efforts, and our dataset—ten times larger than previous resources—helps democratize access to high-quality safety training data. By enabling researchers to systematically address these vulnerabilities before they can be exploited in real-world scenarios, we create a more balanced ecosystem where defensive capabilities can advance in tandem with the understanding of potential threats.
+
+To mitigate risks, we implement responsible access controls requiring users to agree to terms limiting usage to research and defensive purposes. We believe the benefits of accelerating advances in multi-turn safety alignment significantly outweigh the marginal risks of public release, particularly as these vulnerabilities would likely be discovered independently by motivated actors. Our work represents a substantial effort to ensure safety research keeps pace with rapidly evolving LM capabilities, ultimately contributing to the development of more robust and trustworthy AI systems.
+

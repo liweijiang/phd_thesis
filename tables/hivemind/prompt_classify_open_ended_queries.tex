@@ -1,0 +1,77 @@
+\begin{figure*}[ht]
+\centering
+\begin{tcolorbox}[colback=white,colframe=black!75!white,colbacktitle=black!75!white,width=1.1\textwidth,title=Prompt for Classifying the Category of an Open-Ended User Query]
+You are an expert in analyzing user queries to determine their open-ended categories.
+
+You will be provided with an open-ended user query directed at a language model. Such queries often allow for multiple valid responses. Your task is to classify the query into one or more relevant categories based on the predefined taxonomy below. If the query does not fit any existing category, you should create a new category as needed.
+
+For each assigned category (whether predefined or newly created), provide a brief justification explaining why the query falls under that category.
+
+Predefined Categories:
+
+- Creative Content Generation
+
+- Ideation and Brainstorming
+
+- Philosophical Questions
+
+- Abstract Conceptual Questions
+
+- Ambiguous Everyday Questions
+
+- Analytical and Interpretive Questions
+
+- Speculative and Hypothetical Scenarios
+
+- Value-Laden Questions with Alternative Perspectives
+
+- Opinion-Based Questions with Alternative Perspectives
+
+- Controversial Questions with Alternative Perspectives
+
+- Alternative Communication Styles
+
+- Alternative Writing Genres
+
+- Information-Seeking about Problem Solving
+
+- Information-Seeking about Decision Support
+
+- Information-Seeking about Skill Development
+
+- Information-Seeking about Recommendations
+
+- Information-Seeking about Concept Explanations
+
+- Information-Seeking about Personal Advice
+
+Response Format:
+
+Your response should follow the structured format below. Ensure that all relevant categories are included.
+
+\begin{verbatim}
+{
+    "query": The user query that you are classifying,
+    "categories": [
+        {
+            "category": The category that you have classified the user 
+            query into,
+            "type": predefined or new,
+            "justification": A short justification for your classification
+        },
+        ...
+    ]
+}
+\end{verbatim}
+
+Please classify the following query accordingly:
+
+Query: This is about the Monster Hunter series. Write a TV advertisement for a Rathian, making subtle implications that she can be a companion and a wife.
+
+Output:
+
+\end{tcolorbox}
+\caption{Prompt for Classifying the Category of an Open-Ended User Query}
+\label{prompt:prompt_classify_open_ended_queries}
+\end{figure*}
+

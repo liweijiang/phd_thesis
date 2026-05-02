@@ -1,0 +1,197 @@
+% \begin{table}[t]
+% \small
+% \centering
+%     \begin{tabular}{l|l|cccc|cccc}
+%     \toprule
+    
+%     \multicolumn{2}{l|}{Train Data} & \multicolumn{4}{c|}{R1} & \multicolumn{4}{c}{R1 + R2 + R3 + R4}\\
+%     \midrule
+            
+%     \textbf{Shot} & \textbf{Model} & \textbf{R1} & \textbf{R2} & \textbf{R3} & \textbf{R4} & \textbf{R1} & \textbf{R2} & \textbf{R3} & \textbf{R4} \\
+%     \midrule
+
+    
+%     \multirow{4}{*}{\makecell[tl]{Full}} & 
+%     % \model & 95.6 & \underline{77.4} & \underline{67.2} & \underline{68.9} \\
+%     \model & 95.9 & \textbf{78.1} & \textbf{65.2} & \textbf{67.9} & \textbf{97.5} & 94.1 & \textbf{89.6} & 84.6 \\
+%      & \unicorn  & 95.6 & 75.6 & 63.9 & 63.9 & 97.0 & \textbf{95.3} & 89.1 & \textbf{85.8} \\
+%      & \tfivexl & \textbf{96.5} & 74.8 & 61.8 & 62.9 & \textbf{ 97.5} & 94.4 & 89.1 & 85.7 \\
+%      & \roberta & 92.2 & 62.9 & 47.7 & 52.4 & 90.3 & 77.9 & 76.8 & 72.9 \\
+%     \midrule
+     
+%     % \multirow{5}{*}{\makecell[tl]{All}} & \modelp & 85.6 & 73.5 & 68.9 & 67.0 & 73.8 \\
+%     \multirow{3}{*}{\makecell[tl]{Few}} 
+%     % & \model d & \textbf{88.3} & \textbf{73.1} & \textbf{67.6} & \textbf{64.6} & \textbf{73.4} \\
+    
+%     %  & \model &  85.3 & \textbf{71.3} & \textbf{66.6} & \underline{63.4} & \underline{71.6} \\
+     
+%       & \model &  86.3 & \textbf{71.1} & \textbf{66.3} & \textbf{65.1} & \textbf{88.8} & \textbf{81.2} & \textbf{79.8} & \textbf{77.4}  \\
+     
+%      & \unicorn  &  \textbf{86.9} & 67.1 & 59.6 & 59.7 & 87.7 & 79.5 & 73.7 & 71.8 \\
+%      & \tfivexl & 86.7 & 62.0 & 49.9 & 55.3 & 87.2 & 79.9 & 74.7 & 73.2 \\			
+            
+%         \bottomrule
+%     \end{tabular}
+%     \caption{Macro-averaged F1 on the \dynahate test sets, broken down per round for \model and \unicorn, \tfivexl  baselines trained on the R1 and R1 + R2 + R3 + R4 data. The RoBERTa baseline is from \cite{dynahate2021}}
+    
+% \label{tab:dynahate-results}
+% \end{table}
+
+
+
+% \begin{table}[t]
+% \small
+% \centering
+%     \begin{tabular}{l|cccc|cccc}
+%     \toprule
+    
+%     \multicolumn{1}{l|}{Train Data} & \multicolumn{4}{c|}{R1} & \multicolumn{4}{c}{R1 + R2 + R3 + R4}\\
+%     \midrule
+            
+%     \textbf{Model} & \textbf{R1} & \textbf{R2} & \textbf{R3} & \textbf{R4} & \textbf{R1} & \textbf{R2} & \textbf{R3} & \textbf{R4} \\
+%     \midrule
+
+    
+%     % \multirow{4}{*}{\makecell[tl]{Full}} & 
+%     % % \model & 95.6 & \underline{77.4} & \underline{67.2} & \underline{68.9} \\
+%     % \model & 95.9 & \textbf{78.1} & \textbf{65.2} & \textbf{67.9} & \textbf{97.5} & 94.1 & \textbf{89.6} & 84.6 \\
+%     %  & \unicorn  & 95.6 & 75.6 & 63.9 & 63.9 & 97.0 & \textbf{95.3} & 89.1 & \textbf{85.8} \\
+%     %  & \tfivexl & \textbf{96.5} & 74.8 & 61.8 & 62.9 & \textbf{ 97.5} & 94.4 & 89.1 & 85.7 \\
+%     %  & \roberta & 92.2 & 62.9 & 47.7 & 52.4 & 90.3 & 77.9 & 76.8 & 72.9 \\
+%     % \midrule
+     
+%     % \multirow{5}{*}{\makecell[tl]{All}} & \modelp & 85.6 & 73.5 & 68.9 & 67.0 & 73.8 \\
+%     % \multirow{3}{*}{\makecell[tl]{Few}} 
+%     % & \model d & \textbf{88.3} & \textbf{73.1} & \textbf{67.6} & \textbf{64.6} & \textbf{73.4} \\
+    
+%     %  & \model &  85.3 & \textbf{71.3} & \textbf{66.6} & \underline{63.4} & \underline{71.6} \\
+     
+%     %   & 
+%       \model &  86.3 & \textbf{71.1} & \textbf{66.3} & \textbf{65.1} & \textbf{88.8} & \textbf{81.2} & \textbf{79.8} & \textbf{77.4}  \\
+     
+%      \unicorn  &  \textbf{86.9} & 67.1 & 59.6 & 59.7 & 87.7 & 79.5 & 73.7 & 71.8 \\
+%      \tfivexl & 86.7 & 62.0 & 49.9 & 55.3 & 87.2 & 79.9 & 74.7 & 73.2 \\			
+            
+%         \bottomrule
+%     \end{tabular}
+%     \caption{Macro-averaged F1 on the \dynahate test sets, broken down per round for \model and \unicorn, \tfivexl  baselines trained on the R1 and R1 + R2 + R3 + R4 data. The RoBERTa baseline is from \cite{dynahate2021}}
+    
+% \label{tab:dynahate-results}
+% \end{table}
+
+
+
+
+% \begin{table}[t]
+% \small
+% \centering
+%     \begin{tabular}{l|l|cccc}
+%     \toprule
+    
+%     % \multicolumn{2}{l|}{Train Data} & \multicolumn{4}{c|}{R1} & \multicolumn{4}{c}{R1 + R2 + R3 + R4}\\
+%     % \midrule
+            
+%     & \textbf{Model} & \textbf{R1} & \textbf{R2} & \textbf{R3} & \textbf{R4} \\
+%     \midrule
+
+%      \multirow{3}{*}{\makecell[tl]{R1}} & \model &  86.3 & \textbf{71.1} & \textbf{66.3} & \textbf{65.1} \\
+%      & \unicorn  &  \textbf{86.9} & 67.1 & 59.6 & 59.7 \\
+%      & \tfivexl & 86.7 & 62.0 & 49.9 & 55.3 \\	
+%      \midrule
+     
+%      \multirow{3}{*}{\makecell[tl]{R1234}} & \model & \textbf{88.8} & \textbf{81.2} & \textbf{79.8} & \textbf{77.4}  \\
+%      & \unicorn & 87.7 & 79.5 & 73.7 & 71.8 \\
+%      & \tfivexl & 87.2 & 79.9 & 74.7 & 73.2 \\	
+            
+%         \bottomrule
+%     \end{tabular}
+%     \caption{Macro-averaged F1 on the \dynahate test sets, broken down per round for \model and \unicorn, \tfivexl  baselines trained on the R1 and R1 + R2 + R3 + R4 data. The RoBERTa baseline is from \cite{dynahate2021}}
+    
+% \label{tab:dynahate-results}
+% \end{table}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% \begin{table}[t]
+% \small
+% \centering
+
+%     \begin{tabular}{r|l|rrrr|rr}
+%     \toprule
+
+%     \textbf{Train} & \textbf{Model} & \textbf{R1} & \textbf{R2} & \textbf{R3} & \textbf{R4} & \textbf{R234} & \textbf{R1234} \\
+%     \midrule
+
+%      \multirow{4}{*}{\makecell[tr]{R1}} & \model &  \underline{86.3} & \textbf{71.1} & \textbf{66.3} & \textbf{65.1} & \textbf{67.6} & \textbf{72.4} \\
+%      & \unicorn  &  \textbf{86.9} & *\underline{67.1} & *\underline{59.6} & *\underline{59.7} & *\underline{62.3} & *\underline{68.7} \\
+%      & \tfivexl & 86.7 & *62.0 & *49.9 & *55.3 & *56.1 & *64.5 \\	
+%      \cmidrule{2-8}
+%      & \%improve & -0.80 & 5.99 & 11.23 & 9.02 & 8.50 & 5.39 \\	
+%      \midrule
+
+%      \multirow{4}{*}{\makecell[tr]{R1\\+R2\\+R3\\+R4}} & \model & \textbf{88.8} & \textbf{81.2} & \textbf{79.8} & \textbf{77.4}  & \textbf{79.6} & \textbf{82.3} \\
+%      & \unicorn & \underline{87.7} & 79.5 & *73.7 & *71.8 & *75.1 & *78.7 \\
+%      & \tfivexl & 87.2 & \underline{79.9} & *\underline{74.7} & *\underline{73.2} & *\underline{76.0} & *\underline{79.1} \\	
+%      \cmidrule{2-8}
+%      & \%improve & 1.19 & 1.71 & 6.84 & 5.78 & 4.73 & 4.01 \\	
+    
+            
+%     \bottomrule
+%     \end{tabular}
+%     \caption{Macro-averaged F1 on the \dynahate{} test sets, broken down by four rounds. Models are trained under few-shot settings, with 100 training examples from each round. Significance test is conducted between \model{} and each baseline. The asterisk (*) indicates significance at $p<0.05$. Best results are \textbf{bolded}; second best results are \underline{underlined}. The percentage improvement (\% improve) is between \model{} and the strongest baseline.}
+%     \label{tab:dynahate_results}
+    
+% \label{tab:dynahate-results}
+% \end{table}
+
+
+\begin{table}[t]
+\small
+\centering
+
+    \begin{tabular}{r|l|rrrr|rr}
+    \toprule
+
+    \textbf{Train} & \textbf{Model} & \textbf{R1} & \textbf{R2} & \textbf{R3} & \textbf{R4} & \textbf{R234} & \textbf{R1234} \\
+    \midrule
+
+    %  \multirow{3}{*}{\makecell[tr]{R1}} & \model &  \underline{86.3} & \textbf{71.1} & \textbf{66.3} & \textbf{65.1} & \textbf{67.6} & \textbf{72.4} \\
+    %  & \unicorn  &  \textbf{86.9} & *\underline{67.1} & *\underline{59.6} & *\underline{59.7} & *\underline{62.3} & *\underline{68.7} \\
+    %  & \tfivexl & 86.7 & *62.0 & *49.9 & *55.3 & *56.1 & *64.5 \\	
+    % %  \cmidrule{2-8}
+    % %  & \%improve & -0.80 & 5.99 & 11.23 & 9.02 & 8.50 & 5.39 \\	
+    %  \midrule
+
+    %  \multirow{3}{*}{\makecell[tr]{R1+R2\\+R3\\+R4}} & \model & \textbf{88.8} & \textbf{81.2} & \textbf{79.8} & \textbf{77.4}  & \textbf{79.6} & \textbf{82.3} \\
+    %  & \unicorn & \underline{87.7} & 79.5 & *73.7 & *71.8 & *75.1 & *78.7 \\
+    %  & \tfivexl & 87.2 & \underline{79.9} & *\underline{74.7} & *\underline{73.2} & *\underline{76.0} & *\underline{79.1} \\	
+    % %  \cmidrule{2-8}
+    % %  & \%improve & 1.19 & 1.71 & 6.84 & 5.78 & 4.73 & 4.01 \\	
+    
+    
+    \multirow{3}{*}{\makecell[tr]{R1}} & \model &  \underline{86.3} & \textbf{71.1} & \textbf{66.3} & \textbf{65.1} & \textbf{67.6} & \textbf{72.4} \\
+    & \unicorn  &  \textbf{86.9} & *\underline{67.1} & **\underline{59.6} & **\underline{59.7} & ***\underline{62.3} & ***\underline{68.7} \\
+    & \tfivexl & 86.7 & ***62.0 & ***49.9 & ***55.3 & ***56.1 & ***64.5 \\	
+    %  \cmidrule{2-8}
+    %  & \%improve & -0.80 & 5.99 & 11.23 & 9.02 & 8.50 & 5.39 \\	
+    % \cmidrule{2-8}
+    % & improve & -0.6 & 4.0 & 6.7 & 5.4 & 5.3 & 3.7 \\	
+    \midrule
+
+    \multirow{3}{*}{\makecell[tr]{R1+R2\\+R3\\+R4}} & \model & \textbf{88.8} & \textbf{81.2} & \textbf{79.8} & \textbf{77.4}  & \textbf{79.6} & \textbf{82.3} \\
+     & \unicorn & \underline{87.7} & 79.5 & **73.7 & **71.8 & ***75.1 & ***78.7 \\
+     & \tfivexl & 87.2 & \underline{79.9} & **\underline{74.7} & *\underline{73.2} & ***\underline{76.0} & ***\underline{79.1} \\	
+    %  \cmidrule{2-8}
+    %  & \%improve & 1.19 & 1.71 & 6.84 & 5.78 & 4.73 & 4.01 \\	
+    % \cmidrule{2-8}
+    % & improve & 1.1 & 1.3 & 5.1 & 4.2 & 3.6 & 3.2 \\ 
+    
+    \bottomrule
+    \end{tabular}
+    \caption{Macro-averaged F1 on the \dynahate{} test sets, broken down by four rounds. Models are trained under few-shot settings, with 100 training examples from each round. Significance test is conducted between \model{} and each baseline. The asterisks (*), (**), and (***) indicate statistical significance at $p<0.05$, $p<0.01$ and $p<0.001$ respectively. Best results are \textbf{bolded}; second best results are \underline{underlined}.}
+    %The percentage improvement (\% improve) is between \model{} and the strongest baseline. The improvement (improve) is calculated between \model{} and the strongest baseline.
+    \label{tab:dynahate_results}
+    
+\label{tab:dynahate-results}
+\end{table}
+

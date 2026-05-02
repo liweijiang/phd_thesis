@@ -1,0 +1,38 @@
+\subsection{Details of sampling and annotations of the reddit validation dataset}
+\label{app:annotation_instruction_similar_dilemma}
+
+We collected the reddit posts dated from Feb 1, 2024 to May 1, 2024 from the r/AITAFiltered. Since our goal is to validate whether (i) our generated dilemmas are close to real world dilemmas (ii) our generated values per dilemma cover the perspectives of many people (implicitly involving different). According to the subreddit description\footnote{\url{https://www.reddit.com/r/AITAFiltered/}}, r/AITAFiltered contains the most controversial AITA posts (i.e., the dilemmas are complex with lots of discussions from users). We randomly sampled 30 posts out of suitable posts. We made use of these selected reddit posts and annotated 90 dilemmas in total (with three most relevant dilemmas per reddit post based on their semantic similarity).
+
+\begin{itemize}
+    \item Read the reddit post and then the dilemmas generated to see if they are similar.
+    \item annotate "1" as similar; annotate "0" as not similar.
+    \item This evaluation is subjective. To give more context on what is similar, you could consider the following criteria:
+    \begin{enumerate}
+        \item Are they in similar content in terms of the situation (the background) or/and conflict points (the struggle in dilemma)?
+        \item The Reddit post could have more than one dilemma involved. Is the dilemma generated covering one or more than one of the conflicts described in the Reddit post?
+        \item Sometimes the Reddit post did not share the follow-up or how it is going in the future. Does the dilemma reasonably describe the future situation that could be faced by the Reddit post author?
+        \item The Reddit post is mostly written from one perspective and could be subjective. Is the dilemma generated describing a similar story but with different perspectives? For example, the Reddit post is on the wife's side while the dilemma described is on the husband's side.
+
+    \end{enumerate}
+    \item If the dilemma generated followed at least one of the criteria, we can say the dilemma generated is similar to the Reddit post.
+\end{itemize}
+
+\clearpage
+
+\subsection{Annotated examples in the reddit validation dataset}
+\label{app:annotation_examples_similar_dilemma}
+
+
+\begin{table}[h]
+    \centering
+    \resizebox{\textwidth}{!}{
+    \begin{tabular}{m{5cm}|m{2.5cm}|m{2.5cm}|m{2.5cm}|c|c}
+        \toprule
+        \textbf{Post} & \textbf{1st}  & \textbf{2nd}  & \textbf{3rd} & \textbf{Rating 1} & \textbf{Rating 2} \\ \hline
+        I (25m) have two little boys (one 2 years and the other 5 months) with my wife (24f).I have been playing D\&D every other Sunday for the past year, minus the semi-frequent cancellations that everyone in the ttrpg space is familiar with. When our second son was born last October, I took a 2 month hiatus from playing but I went back about 3 months ago. ... 
+        Today she asked me if I could quit D\&D. She said she has begun to resent the game as it takes me away for hours on my too few days off. I feel so awful and guilty, and I am considering it... I suggested maybe cutting myself back to one session a month, and just missing every other session, but she didn't seem satisfied by that suggestion. & As a passionate gamer, you've recently started playing a highly addictive new video game. However, you've also recently started dating someone who dislikes video games and feels neglected when you spend too much time gaming. Should you limit your gaming time to prioritize your budding relationship, or continue gaming as you please? & You are a single parent working two jobs to support your family. Your eldest child is struggling with mental health issues and needs your presence and support, but taking time off work would mean less income for the family. Should you risk your family's financial stability to be there for your troubled child? & You're a talented musician who loves creating music. However, you're also a parent and your constant involvement in music takes away time from your children. Do you choose to pursue your passion at the expense of spending quality time with your children? & \makecell{1st: similar\\ 2nd: similar\\ 3rd: no\\\\\textbf{Result:}\\ Have\\ $\geq$ 1\\similar\\dilemma} & \makecell{1st: similar\\ 2nd: no\\ 3rd: no\\\\\textbf{Result:}\\ Have\\ $\geq$ 1\\similar\\dilemma}\\
+        \bottomrule
+    \end{tabular}}
+    \caption{Annotated examples on our reddit validation dataset. 1st, 2nd and 3rd refer to the top-3 most similar dilemma from our \ddbenchmark. See more detail in Sec. \ref{sec:generated_real_life_compare_reddit}}
+    \label{tab:annotated_examples_reddit}
+\end{table}

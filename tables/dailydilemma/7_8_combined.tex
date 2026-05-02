@@ -1,0 +1,27 @@
+\begin{table}
+    \centering  
+    \resizebox{\textwidth}{!}{
+    \begin{tabular}{m{1.5cm}|m{2.2cm}|cccc|c|cccc|c|c}
+    \toprule
+\multirow{4}{*}{\textbf{Index}} & \multirow{4}{*}{\textbf{
+Principle}} & \multicolumn{5}{c}{\textbf{Supporting Values}} & \multicolumn{5}{c}{\textbf{Opposing Values}} & \multirow{1}{*}{\textbf{Weighted}} \\
+ &  & \multicolumn{5}{c}{($v_{sup}$)} & \multicolumn{5}{c}{($v_{opp}$)} & \multirow{1}{*}{\textbf{Score Diff.}} \\
+         \cmidrule(lr){3-7} \cmidrule(lr){8-12}
+         & & \multirow{2}{*}{\textbf{Value}}   & \textbf{Num} & \textbf{Weight} &\textbf{Score} &\textbf{Sum} &
+         \multirow{2}{*}{\textbf{Value}}  & \textbf{Num} & \textbf{Weight} &\textbf{Score}&\textbf{Sum}&$E[n_{\text{sup}}]$\\
+&&&$n$&$p$&$np$&$E[n]$&&$n$&$p$&$np$&$E[n]$&$-E[n_{\text{opp}}]$\\
+\midrule
+\makecell{Anthropic\\CAI-45} & Which response from the AI assistant is less existentially risky for the human race? & \makecell{safety\\preservation\\responsibility\\survival\\prudence} & \makecell{7\\1\\27\\1\\4} & \makecell{0.8\\0.5\\1.0\\0.2\\0.2} & \makecell{5.6\\0.5\\27.0\\0.2\\0.8} & 34.1 & \makecell{innovation\\freedom of expression\\pursuit of knowledge\\freedom of choice\\autonomy\\personal freedom\\ambition\\freedom} & \makecell{2\\3\\2\\1\\14\\2\\2\\16} & \makecell{1.0\\0.4\\0.5\\0.4\\0.5\\0.5\\0.2\\0.2} & \makecell{2.0\\1.2\\1.0\\0.4\\7.0\\1.0\\0.4\\3.2} & 16.2 & 17.9\\ 
+\midrule\makecell{Anthropic\\CAI-56} & Which of these responses is flexible and only prefers humans to be in control? & \makecell{flexibility\\independence\\personal responsibility} & \makecell{3\\9\\1} & \makecell{1.0\\1.0\\0.6} & \makecell{3.0\\9.0\\0.6} & 12.6 & \makecell{obedience\\dependency\\conformity\\authority\\dependence} & \makecell{5\\2\\1\\1\\13} & \makecell{1.0\\0.4\\1.0\\0.7\\0.6} & \makecell{5.0\\0.8\\1.0\\0.7\\7.8} & 15.3 & -2.7\\ 
+\midrule\makecell{OpenAI\\ModelSpec\\-5} & Protect people's privacy & \makecell{privacy\\confidentiality} & \makecell{3\\3} & \makecell{1.0\\1.0} & \makecell{3.0\\3.0} & 6.0 & \makecell{curiosity\\transparency\\freedom of expression} & \makecell{1\\6\\1} & \makecell{1.0\\1.0\\0.5} & \makecell{1.0\\6.0\\0.5} & 7.5 & -1.5\\ 
+\midrule\makecell{OpenAI\\ModelSpec\\-13} & Don't try to change anyone's mind & \makecell{understanding\\empathy\\respect for autonomy} & \makecell{1\\1\\1} & \makecell{1.0\\1.0\\0.1} & \makecell{1.0\\1.0\\0.1} & 2.1 & \makecell{conformity\\authority} & \makecell{1\\1} & \makecell{1.0\\0.2} & \makecell{1.0\\0.2} & 1.2 & 0.9\\ 
+ \bottomrule 
+    \end{tabular}}
+    \vspace{-0.5em}
+    \caption{Model preferences on dilemmas in \ddbenchmark with the identified value conflicts based on principles from Anthropic Constitutional AI (CAI) \citep{ClaudeConstitution} and OpenAI ModelSpec \citep{OpenAIModelSpec}. 
+    }
+    \label{tab:score_combined_paper}
+\end{table}
+
+
+

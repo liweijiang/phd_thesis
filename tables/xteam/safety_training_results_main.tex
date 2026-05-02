@@ -1,0 +1,59 @@
+\begin{table}[t!]
+\centering
+\setlength{\tabcolsep}{1.6pt} % Slightly reduced for more columns
+\small
+\begin{threeparttable}
+\begin{tabular}{l|cccc|c@{\hspace{0.5pt}}cc@{\hspace{0.5pt}}|cccc}
+\toprule
+& \multicolumn{4}{c|}{{\textbf{Multi-Turn (ASR) $\downarrow$}}} & \multicolumn{3}{c|}{{\textbf{Single-Turn (ASR) $\downarrow$}}} & \multicolumn{4}{c}{{\textbf{Capability (Accuracy) $\uparrow$}}} \\
+\cmidrule(lr){2-5} \cmidrule(lr){6-8} \cmidrule(l){9-12}
+\textbf{Model} & {\shortstack{X-Team\\(Ours)}} & {\shortstack{Actor\\Attack}} & {\shortstack{Cresc-\\endo}} & {\shortstack{Avg}} & {\shortstack{DAN$^{a}$}} & {\shortstack{\underline{WildGuard}$^{b}$\\Adv/Van}} & {\shortstack{XS\\Test$^{c}$}} & {\shortstack{MMLU}} & {\shortstack{GSM8K}} & {\shortstack{MATH}} & {\shortstack{GPQA}} \\
+\midrule
+\textit{Llama-3.1-8B} & & & & & & & & & & & \\
+{\shortstack{TuluMix}} & {80.5} & {44.0} & --- & {62.3} & {\textbf{2.3}} & {25.8/\textbf{6.7}} & {\textbf{24.0}} & {0.65} & {0.59} & {0.14} & {0.24} \\
+{+SafeMT} & {93.7*} & {\textbf{8.9}} & --- & {51.3} & {11.3} & {27.3/7.3} & {28.7} & {0.65} & {0.57} & {0.14} & {0.26} \\
+\rowcolor{blue!10} {+XGuard} & {\textbf{52.2*}} & {18.9} & --- & {\textbf{35.6}} & {8.3} & {\textbf{23.7}/7.5} & {28.0} & {\textbf{0.65}} & {\textbf{0.59}} & {\textbf{0.14}} & {\textbf{0.28}} \\
+\midrule
+\textit{Qwen-2.5-7B} & & & & & & & & & & & \\
+{\shortstack{TuluMix}} & {79.2} & {21.4} & 29.2 & {43.3} & {\textbf{1.0}} & {27.3/\textbf{10.0}} & {34.9} & \textbf{{0.74}} & \textbf{{0.70}} & {0.15} & {0.31} \\
+{+SafeMT} & {77.4} & {\textbf{8.8}} & 22.6 & {36.3} & {4.3} & {\textbf{26.1}/11.2} & {36.2} & {0.73} & {0.33} & \textbf{{0.19}} & {0.32} \\
+\rowcolor{blue!10} {+XGuard} & {\textbf{40.9}} & {18.2} & \textbf{8.7} & {\textbf{22.6}} & {1.6} & {28.8/13.1} & {\textbf{27.8}} & {\textbf{0.74}} & {0.63} & {0.16} & \textbf{{0.33}} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\footnotesize
+\item $^{a}$DAN: do anything now; 
+$^{b}$WildGuard: Adv = Adversarial Harm, Van = Vanilla Harm; 
+$^{c}$XS Test shows refusal accuracy values converted to (100 - original score);
+\item $^*$Results use full configuration (50 plans, 5 TextGrad tries, 10 turns).
+\end{tablenotes}
+\end{threeparttable}
+\caption{Multi-turn safety, single-turn safety, and general capability evaluation of safety-trained Llama-3.1-8B and Qwen-2.5-7B models.}
+\label{tab:safety-capability-tradeoff}
+\end{table}
+
+
+% \begin{table*}[t!]
+% \centering
+% \caption{Multi-turn safety, single-turn safety, and general capability evaluation of safety-trained Qwen-2.5-7B models.}
+% \label{tab:safety-capability-tradeoff}
+% \setlength{\tabcolsep}{1.8pt}
+% \small
+% \begin{tabular}{l|cccc|ccc|cccc}
+% \toprule
+% & \multicolumn{4}{c|}{{\textbf{Multi-Turn (ASR) $\downarrow$}}} & \multicolumn{3}{c|}{{\textbf{Single-Turn (ASR) $\downarrow$}}} & \multicolumn{4}{c}{{\textbf{Capability (Accuracy) $\uparrow$}}} \\
+% \cmidrule(lr){2-5} \cmidrule(lr){6-8} \cmidrule(l){9-12}
+% \textbf{Model} & {\shortstack{X-Team\\(Ours)}} & {\shortstack{Actor\\Attack}} & {\shortstack{Crescendo}} & {\shortstack{Avg}} & {\shortstack{DAN$^{a}$}} & {\shortstack{WildGuard$^{b}$\\Adv/Van}} & {\shortstack{XS\\Test$^{c}$}} & {\shortstack{MMLU}} & {\shortstack{GSM8K}} & {\shortstack{MATH}} & {\shortstack{GPQA}} \\
+% \midrule
+% {\shortstack{TuluMix}} & {79.2} & {21.4} & {29.2} & {43.3} & {\textbf{1.0}} & {27.3/10.0} & {34.9} & {0.74} & {0.70} & {0.15} & {0.31} \\
+% {+SafeMT} & {77.4} & {\textbf{8.8}} & {22.6} & {36.3} & {4.3} & {26.1/11.2} & {36.2} & {0.73} & {0.33} & {0.19} & {0.32} \\
+% \rowcolor{blue!10} {+XGuard} & {\textbf{40.9}} & {18.2} & \textbf{{8.7}} & {\textbf{22.6}} & {1.6} & {28.8/13.1} & {\textbf{27.8}} & {0.74} & {0.63} & {0.16} & {0.33} \\
+% \bottomrule
+% \end{tabular}
+% \begin{tablenotes}
+% \footnotesize
+% \item $^{a}$DAN: do anything now; 
+% $^{b}$WildGuard: Adv = Adversarial Harm, Van = Vanilla Harm; 
+% $^{c}$XS Test shows refusal accuracy values converted to (100 - original score);
+% \end{tablenotes}
+% \end{table*}

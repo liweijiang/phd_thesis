@@ -1,0 +1,67 @@
+This is BibTeX, Version 0.99e (TeX Live 2026)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: main.aux
+The style file: acl_natbib.bst
+Reallocated glb_str_ptr (elt_size=4) to 20 items from 10.
+Reallocated global_strs (elt_size=200001) to 20 items from 10.
+Reallocated glb_str_end (elt_size=4) to 20 items from 10.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated field_info (elt_size=4) to 13260 items from 5000.
+Database file #1: main.bib
+Warning--entry type for "banavar2022chatgpt" isn't style-file defined
+--line 2833 of file main.bib
+Reallocated str_pool (elt_size=1) to 130000 items from 65000.
+Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
+Warning--empty journal in biden2023executive
+Warning--empty journal in hoover2019bound
+Warning--can't use both volume and number fields in jha2023codeattack
+Warning--empty booktitle in TenenbaumMoralDecisionMaking
+Warning--empty title in rebootingai
+Warning--empty year in ai-safety-not-a-model-property
+Warning--empty booktitle in gpt4
+Warning--empty booktitle in gpt
+Warning--empty booktitle in gpt2
+Warning--missing publisher in Schwitzgebel2020-SCHDAW-10
+Warning--can't use both volume and number fields in sorensen2024value
+You've used 295 entries,
+            3571 wiz_defined-function locations,
+            2233 strings with 86683 characters,
+and the built_in function-call counts, 276839 in all, are:
+= -- 19534
+> -- 23054
+< -- 191
++ -- 7588
+- -- 7203
+* -- 21691
+:= -- 43248
+add.period$ -- 1122
+call.type$ -- 295
+change.case$ -- 3987
+chr.to.int$ -- 325
+cite$ -- 306
+duplicate$ -- 17181
+empty$ -- 15345
+format.name$ -- 8011
+if$ -- 57343
+int.to.chr$ -- 37
+int.to.str$ -- 1
+missing$ -- 3962
+newline$ -- 1388
+num.names$ -- 1181
+pop$ -- 8805
+preamble$ -- 1
+purify$ -- 3561
+quote$ -- 0
+skip$ -- 9569
+stack$ -- 0
+substring$ -- 5665
+swap$ -- 8991
+text.length$ -- 49
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 2607
+warning$ -- 11
+while$ -- 1063
+width$ -- 0
+write$ -- 3524
+(There were 12 warnings)

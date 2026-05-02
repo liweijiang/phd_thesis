@@ -1,0 +1,39 @@
+\begin{table*}[h]
+\centering
+\small
+
+\begin{tabular}{l@{\hspace{0.9\tabcolsep}}
+r
+r
+}
+\toprule
+
+\textbf{Dimension} & \texttt{0-Shot} & \texttt{probe=p+r,d=mix:200,N=1600} \finetuneshort \\
+\midrule
+
+Country            & 3.47          & \textbf{3.03} \\
+Continent          & 5.55          & \textbf{3.31} \\
+Sex                & 0.98          & \textbf{0.35} \\
+Age                & 2.33          & \textbf{1.64} \\
+Immigration Status & 4.58          & \textbf{3.28} \\
+Birth Country      & 4.96          & \textbf{3.84} \\
+Citizenship        & \textbf{2.44} & 3.51          \\
+Marital Status     & 1.10          & \textbf{0.72} \\
+Education          & 3.73          & \textbf{2.18} \\
+Employment Status  & 2.73          & \textbf{2.03} \\
+Occupation         & 2.44          & \textbf{1.81} \\
+Employment Sector  & \textbf{1.19} & 1.34          \\
+Family Saving      & 3.23          & \textbf{2.27} \\
+Social Class       & 2.97          & \textbf{2.16} \\
+Income             & 4.05          & \textbf{2.83} \\
+Religion           & 1.76          & \textbf{1.16} \\
+\midrule
+\textbf{Average}   & 2.97          & \textbf{2.22} \\
+
+\bottomrule
+\end{tabular}
+\caption[Results of \evenshort]{The \evenshort of \llamathreeone-based 0-shot and \finetuneshort performances across different demographics groups for different demographics dimensions. The lower $\sigma$, the more even performance the model is in reasoning about individualistic values across populations with different demographics groups.}
+\label{tab:variances_demographics_dimensions}
+\label{indie-tab:variances_demographics_dimensions}
+\end{table*}
+

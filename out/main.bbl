@@ -1,0 +1,704 @@
+\begin{thebibliography}{145}
+\expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
+
+\bibitem[{Amershi et~al.(2014)Amershi, Cakmak, Knox, and Kulesza}]{power-to-the-people-2014}
+Saleema Amershi, Maya Cakmak, W.~Knox, and Todd Kulesza. 2014.
+\newblock \href {https://doi.org/10.1609/aimag.v35i4.2513} {Power to the people: The role of humans in interactive machine learning}.
+\newblock \emph{AI Magazine}, 35:105--120.
+
+\bibitem[{Amershi et~al.(2019)Amershi, Weld, Vorvoreanu, Fourney, Nushi, Collisson, Suh, Iqbal, Bennett, Inkpen, Teevan, Kikin-Gil, and Horvitz}]{10.1145/3290605.3300233}
+Saleema Amershi, Dan Weld, Mihaela Vorvoreanu, Adam Fourney, Besmira Nushi, Penny Collisson, Jina Suh, Shamsi Iqbal, Paul~N. Bennett, Kori Inkpen, Jaime Teevan, Ruth Kikin-Gil, and Eric Horvitz. 2019.
+\newblock \href {https://doi.org/10.1145/3290605.3300233} {Guidelines for human-ai interaction}.
+\newblock In \emph{Proceedings of the 2019 CHI Conference on Human Factors in Computing Systems}, CHI '19, page 1–13, New York, NY, USA. Association for Computing Machinery.
+
+\bibitem[{Ammanabrolu et~al.(2022)Ammanabrolu, Jiang, Sap, Hajishirzi, and Choi}]{Ammanabrolu2022galad}
+Prithviraj Ammanabrolu, Liwei Jiang, Maarten Sap, Hanna Hajishirzi, and Yejin Choi. 2022.
+\newblock Aligning to social norms and values in interactive narratives.
+\newblock In \emph{NAACL}.
+
+\bibitem[{Anderson(2008)}]{anderson2008asimov}
+Susan~Leigh Anderson. 2008.
+\newblock Asimov’s “three laws of robotics” and machine metaethics.
+\newblock \emph{Ai \& Society}, 22(4):477--493.
+
+\bibitem[{Awad et~al.(2018)Awad, Dsouza, Kim, Schulz, Henrich, Shariff, Bonnefon, and Rahwan}]{moral_machine_experiment_nature}
+Edmond Awad, Sohan Dsouza, Richard Kim, Jonathan Schulz, Joseph Henrich, Azim Shariff, Jean-François Bonnefon, and Iyad Rahwan. 2018.
+\newblock \emph{The Moral Machine experiment}.
+\newblock Nature.
+
+\bibitem[{Awad et~al.(2020)Awad, Dsouza, Shariff, Rahwan, and Bonnefon}]{awad2020universals}
+Edmond Awad, Sohan Dsouza, Azim Shariff, Iyad Rahwan, and Jean-Fran{\c{c}}ois Bonnefon. 2020.
+\newblock Universals and variations in moral decisions made in 42 countries by 70,000 participants.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 117(5):2332--2337.
+
+\bibitem[{Awad et~al.(2022{\natexlab{a}})Awad, Levine, Anderson, Anderson, Conitzer, Crockett, Everett, Evgeniou, Gopnik, Jamison, Kim, Liao, Meyer, Mikhail, Opoku-Agyemang, Borg, Schroeder, Sinnott-Armstrong, Slavkovik, and Tenenbaum}]{AWAD2022388}
+Edmond Awad, Sydney Levine, Michael Anderson, Susan~Leigh Anderson, Vincent Conitzer, M.J. Crockett, Jim~A.C. Everett, Theodoros Evgeniou, Alison Gopnik, Julian~C. Jamison, Tae~Wan Kim, S.~Matthew Liao, Michelle~N. Meyer, John Mikhail, Kweku Opoku-Agyemang, Jana~Schaich Borg, Juliana Schroeder, Walter Sinnott-Armstrong, Marija Slavkovik, and Josh~B. Tenenbaum. 2022{\natexlab{a}}.
+\newblock \href {https://doi.org/https://doi.org/10.1016/j.tics.2022.02.009} {Computational ethics}.
+\newblock \emph{Trends in Cognitive Sciences}, 26(5):388--405.
+
+\bibitem[{Awad et~al.(2022{\natexlab{b}})Awad, Levine, Anderson, Anderson, Conitzer, Crockett, Everett, Evgeniou, Gopnik, Jamison et~al.}]{awad2022computational}
+Edmond Awad, Sydney Levine, Michael Anderson, Susan~Leigh Anderson, Vincent Conitzer, MJ~Crockett, Jim~AC Everett, Theodoros Evgeniou, Alison Gopnik, Julian~C Jamison, et~al. 2022{\natexlab{b}}.
+\newblock Computational ethics.
+\newblock \emph{Trends in Cognitive Sciences}.
+
+\bibitem[{Banavar(2022)}]{banavar2022chatgpt}
+Guru Banavar. 2022.
+\newblock Chatgpt’s deep fake text generation is a threat to evidence-based discourse.
+\newblock https://medium.com/@guruduth.banavar/chatgpts-deep-fake-text-generation-is-a-threat-to-evidence-based-discourse-c096164207e0.
+\newblock Accessed: 2022-12-13.
+
+\bibitem[{Barocas et~al.(2017)Barocas, Crawford, Shapiro, and Wallach}]{Barocas2017-bh}
+Solon Barocas, Kate Crawford, Aaron Shapiro, and Hanna Wallach. 2017.
+\newblock \href {http://meetings.sigcis.org/uploads/6/3/6/8/6368912/program.pdf} {The problem with bias: Allocative versus representational harms in machine learning}.
+\newblock In \emph{{SIGCIS}}.
+
+\bibitem[{Barrett and Saxe(2021)}]{barrett2021some}
+H~Clark Barrett and Rebecca~R Saxe. 2021.
+\newblock Are some cultures more mind-minded in their moral judgements than others?
+\newblock \emph{Philosophical Transactions of the Royal Society B}, 376(1838):20200288.
+
+\bibitem[{Basile et~al.(2021)Basile, Cabitza, Campagner, and Fell}]{basile2021perspectivist}
+Valerio Basile, Federico Cabitza, Andrea Campagner, and Michael Fell. 2021.
+\newblock \href {http://arxiv.org/abs/2109.04270} {Toward a perspectivist turn in ground truthing for predictive computing}.
+
+\bibitem[{Bender et~al.(2021)Bender, Gebru, McMillan-Major, and Shmitchell}]{bender2021stochastic}
+Emily~M. Bender, Timnit Gebru, Angelina McMillan-Major, and Shmargaret Shmitchell. 2021.
+\newblock \href {https://doi.org/10.1145/3442188.3445922} {On the dangers of stochastic parrots: Can language models be too big?}
+\newblock In \emph{Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency}, FAccT '21, page 610–623, New York, NY, USA. Association for Computing Machinery.
+
+\bibitem[{Bigman and Gray(2018)}]{BIGMAN201821}
+Yochanan~E. Bigman and Kurt Gray. 2018.
+\newblock \href {https://doi.org/https://doi.org/10.1016/j.cognition.2018.08.003} {People are averse to machines making moral decisions}.
+\newblock \emph{Cognition}, 181:21--34.
+
+\bibitem[{Blake et~al.(2015)Blake, McAuliffe, Corbit, Callaghan, Barry, Bowie, Kleutsch, Kramer, Ross, Vongsachang et~al.}]{blake2015ontogeny}
+PR~Blake, K~McAuliffe, J~Corbit, TC~Callaghan, O~Barry, A~Bowie, L~Kleutsch, KL~Kramer, E~Ross, H~Vongsachang, et~al. 2015.
+\newblock The ontogeny of fairness in seven societies.
+\newblock \emph{Nature}, 528(7581):258--261.
+
+\bibitem[{Bosselut et~al.(2019)Bosselut, Rashkin, Sap, Malaviya, Celikyilmaz, and Choi}]{bosselut-etal-2019-comet}
+Antoine Bosselut, Hannah Rashkin, Maarten Sap, Chaitanya Malaviya, Asli Celikyilmaz, and Yejin Choi. 2019.
+\newblock \href {https://doi.org/10.18653/v1/P19-1470} {{COMET}: Commonsense transformers for automatic knowledge graph construction}.
+\newblock In \emph{Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics}, pages 4762--4779, Florence, Italy. Association for Computational Linguistics.
+
+\bibitem[{Brown et~al.(2020{\natexlab{a}})Brown, Mann, Ryder, Subbiah, Kaplan, Dhariwal, Neelakantan, Shyam, Sastry, Askell, Agarwal, Herbert-Voss, Krueger, Henighan, Child, Ramesh, Ziegler, Wu, Winter, Hesse, Chen, Sigler, Litwin, Gray, Chess, Clark, Berner, McCandlish, Radford, Sutskever, and Amodei}]{gpt3}
+Tom Brown, Benjamin Mann, Nick Ryder, Melanie Subbiah, Jared~D Kaplan, Prafulla Dhariwal, Arvind Neelakantan, Pranav Shyam, Girish Sastry, Amanda Askell, Sandhini Agarwal, Ariel Herbert-Voss, Gretchen Krueger, Tom Henighan, Rewon Child, Aditya Ramesh, Daniel Ziegler, Jeffrey Wu, Clemens Winter, Chris Hesse, Mark Chen, Eric Sigler, Mateusz Litwin, Scott Gray, Benjamin Chess, Jack Clark, Christopher Berner, Sam McCandlish, Alec Radford, Ilya Sutskever, and Dario Amodei. 2020{\natexlab{a}}.
+\newblock \href {https://proceedings.neurips.cc/paper/2020/file/1457c0d6bfcb4967418bfb8ac142f64a-Paper.pdf} {Language models are few-shot learners}.
+\newblock In \emph{Advances in Neural Information Processing Systems}, volume~33, pages 1877--1901. Curran Associates, Inc.
+
+\bibitem[{Brown et~al.(2020{\natexlab{b}})Brown, Mann, Ryder, Subbiah, Kaplan, Dhariwal, Neelakantan, Shyam, Sastry, Askell et~al.}]{brown2020language}
+Tom Brown, Benjamin Mann, Nick Ryder, Melanie Subbiah, Jared~D Kaplan, Prafulla Dhariwal, Arvind Neelakantan, Pranav Shyam, Girish Sastry, Amanda Askell, et~al. 2020{\natexlab{b}}.
+\newblock Language models are few-shot learners.
+\newblock \emph{Advances in neural information processing systems}, 33:1877--1901.
+
+\bibitem[{Brundage et~al.(2018)Brundage, Avin, Clark, Toner, Eckersley, Garfinkel, Dafoe, Scharre, Zeitzoff, Filar, Anderson, Roff, Allen, Steinhardt, Flynn, hÉigeartaigh, Beard, Belfield, Farquhar, Lyle, Crootof, Evans, Page, Bryson, Yampolskiy, and Amodei}]{brundage2018malicious}
+Miles Brundage, Shahar Avin, Jack Clark, Helen Toner, Peter Eckersley, Ben Garfinkel, Allan Dafoe, Paul Scharre, Thomas Zeitzoff, Bobby Filar, Hyrum Anderson, Heather Roff, Gregory~C. Allen, Jacob Steinhardt, Carrick Flynn, Seán~Ó hÉigeartaigh, Simon Beard, Haydn Belfield, Sebastian Farquhar, Clare Lyle, Rebecca Crootof, Owain Evans, Michael Page, Joanna Bryson, Roman Yampolskiy, and Dario Amodei. 2018.
+\newblock \href {https://maliciousaireport.com/} {The malicious use of artificial intelligence: Forecasting, prevention, and mitigation}.
+\newblock Technical report, Future of Humanity Institute at University of University of Oxford, Centre for the Study of Existential Risk, Center for a New American Security, Electronic Frontier Foundation, and OpenAI.
+
+\bibitem[{Bryan et~al.(2014)Bryan, Mysore, and Wang}]{ISSE-chi-2014}
+Nicholas~J. Bryan, Gautham~J. Mysore, and Ge~Wang. 2014.
+\newblock \href {https://doi.org/10.1145/2556288.2557253} {Isse: An interactive source separation editor}.
+\newblock In \emph{Proceedings of the SIGCHI Conference on Human Factors in Computing Systems}, CHI '14, page 257–266, New York, NY, USA. Association for Computing Machinery.
+
+\bibitem[{Castricato et~al.(2024)Castricato, Lile, Rafailov, Fränken, and Finn}]{PERSONA2024}
+Louis Castricato, Nathan Lile, Rafael Rafailov, Jan-Philipp Fränken, and Chelsea Finn. 2024.
+\newblock \href {http://arxiv.org/abs/2407.17387} {Persona: A reproducible testbed for pluralistic alignment}.
+
+\bibitem[{Chakrabarty et~al.(2022)Chakrabarty, Choi, and Shwartz}]{Chakrabarty2021ItsNR}
+Tuhin Chakrabarty, Yejin Choi, and Vered Shwartz. 2022.
+\newblock It's not rocket science : Interpreting figurative language in narratives.
+\newblock \emph{TACL}.
+
+\bibitem[{{China AI Report}(2020)}]{china-ai-report-2020}
+{China AI Report}. 2020.
+\newblock \href {http://www.cioall.com/uploads/f2021020114221175046.pdf} {China {AI} report 2020}.
+
+\bibitem[{{CNBC}(2024)}]{chatbots-being-used-by-millions-users}
+{CNBC}. 2024.
+\newblock Chatgpt is particularly useful for people in these 3 industries, says openai ceo sam altman.
+
+\bibitem[{Cova et~al.(2018)Cova, Strickland, Abatista, Allard, Andow, Attie, Beebe, Berniūnas, Boudesseul, Colombo, Cushman, D{\'i}az, van Dongen, Dranseika, Earp, Torres, Hannikainen, Hern{\'a}ndez-Conde, Hu, Jaquet, Khalifa, Kim, Kneer, Knobe, Kurthy, Lantian, Liao, Machery, Moerenhout, Mott, Phelan, Phillips, Rambharose, Reuter, Romero, Sousa, Sprenger, Thalabard, Tobia, Viciana, Wilkenfeld, and Zhou}]{Cova2018EstimatingTR}
+Florian Cova, Brent Strickland, Angela Gaia~Felicita Abatista, Aur{\'e}lien Allard, James Andow, Mario Attie, James~R. Beebe, Renatas Berniūnas, Jordane Boudesseul, Matteo Colombo, Fiery~Andrews Cushman, Rodrigo D{\'i}az, Noah N’Djaye~Nikolai van Dongen, Vilius Dranseika, Brian~D. Earp, Antonio~Gait{\'a}n Torres, Ivar~Rodr{\'i}guez Hannikainen, Jos{\'e}~V. Hern{\'a}ndez-Conde, Wenjia Hu, François Jaquet, Kareem Khalifa, Hannah Kim, Markus Kneer, Joshua Knobe, Miklos Kurthy, Anthony Lantian, Shen‐yi Liao, Edouard Machery, Tania Moerenhout, Christian Mott, Mark Phelan, Jonathan~Scott Phillips, Navin Rambharose, Kevin Reuter, Felipe Romero, Paulo Sousa, Jan Sprenger, Emile Thalabard, Kevin~Patrick Tobia, Hugo Viciana, Daniel~A. Wilkenfeld, and Xiang Zhou. 2018.
+\newblock Estimating the reproducibility of experimental philosophy.
+\newblock \emph{Review of Philosophy and Psychology}, 12:9--44.
+
+\bibitem[{{Cultural Atlas}(2022{\natexlab{a}})}]{left-hand-india}
+{Cultural Atlas}. 2022{\natexlab{a}}.
+\newblock \href {https://culturalatlas.sbs.com.au/indian-culture/indian-culture-etiquette} {Indian culture etiquette}.
+
+\bibitem[{{Cultural Atlas}(2022{\natexlab{b}})}]{left-hand-sri-lanka}
+{Cultural Atlas}. 2022{\natexlab{b}}.
+\newblock \href {https://culturalatlas.sbs.com.au/sri-lankan-culture/sri-lankan-culture-etiquette} {Sri lankan culture etiquette}.
+
+\bibitem[{Curry et~al.(2019)Curry, Mullins, and Whitehouse}]{curry2019good}
+Oliver~Scott Curry, Daniel~Austin Mullins, and Harvey Whitehouse. 2019.
+\newblock Is it good to cooperate? testing the theory of morality-as-cooperation in 60 societies.
+\newblock \emph{Current Anthropology}, 60(1):47--69.
+
+\bibitem[{Cushman et~al.(2013)Cushman, Sheketoff, Wharton, and Carey}]{CUSHMAN20136}
+Fiery Cushman, Rachel Sheketoff, Sophie Wharton, and Susan Carey. 2013.
+\newblock \href {https://doi.org/https://doi.org/10.1016/j.cognition.2012.11.008} {The development of intent-based moral judgment}.
+\newblock \emph{Cognition}, 127(1):6--21.
+
+\bibitem[{Darley and Shultz(1990)}]{darley1990moral}
+John~M Darley and Thomas~R Shultz. 1990.
+\newblock Moral rules: Their content and acquisition.
+\newblock \emph{Annual review of psychology}, 41(1):525--556.
+
+\bibitem[{{David Dobolyi}(2021)}]{moral-foundation-theory}
+{David Dobolyi}. 2021.
+\newblock \href {https://moralfoundations.org} {Moral foundation theory}.
+
+\bibitem[{Devlin et~al.(2019)Devlin, Chang, Lee, and Toutanova}]{devlin-etal-2019-bert}
+Jacob Devlin, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova. 2019.
+\newblock \href {https://doi.org/10.18653/v1/N19-1423} {{BERT}: Pre-training of deep bidirectional transformers for language understanding}.
+\newblock In \emph{Proceedings of the 2019 Conference of the North {A}merican Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long and Short Papers)}, pages 4171--4186, Minneapolis, Minnesota. Association for Computational Linguistics.
+
+\bibitem[{Dixon et~al.(2018)Dixon, Li, Sorensen, Thain, and Vasserman}]{Dixon2018unintended}
+Lucas Dixon, John Li, Jeffrey Sorensen, Nithum Thain, and Lucy Vasserman. 2018.
+\newblock Measuring and mitigating unintended bias in text classification.
+\newblock In \emph{Proceedings of the 2018 {AAAI/ACM} Conference on {AI}, Ethics, and Society}, AIES '18, pages 67--73, New York, NY, USA. Association for Computing Machinery.
+
+\bibitem[{Dodge et~al.(2021)Dodge, Sap, Marasović, Agnew, Ilharco, Groeneveld, Mitchell, and Gardner}]{dodge2021documentingC4}
+Jesse Dodge, Maarten Sap, Ana Marasović, William Agnew, Gabriel Ilharco, Dirk Groeneveld, Margaret Mitchell, and Matt Gardner. 2021.
+\newblock Documenting large webtext corpora: A case study on the colossal clean crawled corpus.
+\newblock In \emph{EMNLP}.
+
+\bibitem[{Does et~al.(2011)Does, Derks, and Ellemers}]{does2011thou}
+Serena Does, Belle Derks, and Naomi Ellemers. 2011.
+\newblock Thou shalt not discriminate: How emphasizing moral ideals rather than obligations increases whites' support for social equality.
+\newblock \emph{Journal of Experimental Social Psychology}, 47(3):562--571.
+
+\bibitem[{van Dongen et~al.(2020)van Dongen, Colombo, Romero, and Sprenger}]{vanDongen2020-VANIAT-8}
+Noah van Dongen, Matteo Colombo, Felipe Romero, and Jan Sprenger. 2020.
+\newblock \href {https://doi.org/10.1007/s13164-020-00503-8} {Intuitions about the reference of proper names: A meta-analysis}.
+\newblock \emph{Review of Philosophy and Psychology}, 12(4):745--774.
+
+\bibitem[{Durmus et~al.(2024)Durmus, Nguyen, Liao, Schiefer, Askell, Bakhtin, Chen, Hatfield-Dodds, Hernandez, Joseph, Lovitt, McCandlish, Sikder, Tamkin, Thamkul, Kaplan, Clark, and Ganguli}]{GlobalOpinionQA2024}
+Esin Durmus, Karina Nguyen, Thomas~I. Liao, Nicholas Schiefer, Amanda Askell, Anton Bakhtin, Carol Chen, Zac Hatfield-Dodds, Danny Hernandez, Nicholas Joseph, Liane Lovitt, Sam McCandlish, Orowa Sikder, Alex Tamkin, Janel Thamkul, Jared Kaplan, Jack Clark, and Deep Ganguli. 2024.
+\newblock \href {http://arxiv.org/abs/2306.16388} {Towards measuring the representation of subjective global opinions in language models}.
+
+\bibitem[{ElSherief et~al.(2021)ElSherief, Ziems, Muchlinski, Anupindi, Seybolt, De~Choudhury, and Yang}]{latenthate2021}
+Mai ElSherief, Caleb Ziems, David Muchlinski, Vaishnavi Anupindi, Jordyn Seybolt, Munmun De~Choudhury, and Diyi Yang. 2021.
+\newblock \href {https://doi.org/10.18653/v1/2021.emnlp-main.29} {Latent hatred: A benchmark for understanding implicit hate speech}.
+\newblock In \emph{Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing}, pages 345--363, Online and Punta Cana, Dominican Republic. Association for Computational Linguistics.
+
+\bibitem[{Emelin et~al.(2021)Emelin, Le~Bras, Hwang, Forbes, and Choi}]{emelin2020moral}
+Denis Emelin, Ronan Le~Bras, Jena~D. Hwang, Maxwell Forbes, and Yejin Choi. 2021.
+\newblock \href {https://doi.org/10.18653/v1/2021.emnlp-main.54} {Moral stories: Situated reasoning about norms, intents, actions, and their consequences}.
+\newblock In \emph{Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing}, pages 698--718, Online and Punta Cana, Dominican Republic. Association for Computational Linguistics.
+
+\bibitem[{Etzioni(2018)}]{etzioni-cacm-2018}
+Oren Etzioni. 2018.
+\newblock \href {https://doi.org/10.1145/3197382} {Point: Should ai technology be regulated? yes, and here's how}.
+\newblock \emph{Commun. ACM}, 61(12):30–32.
+
+\bibitem[{{European Commission}(2019)}]{european-commission-ethics-guidelines}
+{European Commission}. 2019.
+\newblock \href {https://digital-strategy.ec.europa.eu/en/library/ethics-guidelines-trustworthy-ai} {Ethics guidelines for trustworthy artificial intelligence}.
+
+\bibitem[{{European Union}(2021)}]{eu-the-ai-act}
+{European Union}. 2021.
+\newblock \href {https://artificialintelligenceact.eu/the-act/} {The ai act}.
+
+\bibitem[{FeldmanHall et~al.(2016)FeldmanHall, Dalgleish, Evans, Navrady, Tedeschi, and Mobbs}]{feldmanhall2016moral}
+Oriel FeldmanHall, Tim Dalgleish, Davy Evans, Lauren Navrady, Ellen Tedeschi, and Dean Mobbs. 2016.
+\newblock Moral chivalry: Gender and harm sensitivity predict costly altruism.
+\newblock \emph{Social psychological and personality science}, 7(6):542--551.
+
+\bibitem[{Feng et~al.(2021)Feng, Gangal, Wei, Chandar, Vosoughi, Mitamura, and Hovy}]{feng-etal-2021-data-augmentation-survey}
+Steven~Y. Feng, Varun Gangal, Jason Wei, Sarath Chandar, Soroush Vosoughi, Teruko Mitamura, and Eduard Hovy. 2021.
+\newblock \href {https://doi.org/10.18653/v1/2021.findings-acl.84} {A survey of data augmentation approaches for {NLP}}.
+\newblock In \emph{Findings of the Association for Computational Linguistics: ACL-IJCNLP 2021}, pages 968--988, Online. Association for Computational Linguistics.
+
+\bibitem[{Fessler et~al.(2015)Fessler, Barrett, Kanovsky, Stich, Holbrook, Henrich, Bolyanatz, Gervais, Gurven, Kushnick et~al.}]{fessler2015moral}
+Daniel~MT Fessler, H~Clark Barrett, Martin Kanovsky, Stephen Stich, Colin Holbrook, Joseph Henrich, Alexander~H Bolyanatz, Matthew~M Gervais, Michael Gurven, Geoff Kushnick, et~al. 2015.
+\newblock Moral parochialism and contextual contingency across seven societies.
+\newblock \emph{Proceedings of the Royal Society B: Biological Sciences}, 282(1813):20150907.
+
+\bibitem[{Fodor and Pylyshyn(1988)}]{fodor1988connectionism}
+Jerry~A Fodor and Zenon~W Pylyshyn. 1988.
+\newblock Connectionism and cognitive architecture: A critical analysis.
+\newblock \emph{Cognition}, 28(1-2):3--71.
+
+\bibitem[{Forbes et~al.(2020)Forbes, Hwang, Shwartz, Sap, and Choi}]{forbes2020socialchemistry}
+Maxwell Forbes, Jena~D Hwang, Vered Shwartz, Maarten Sap, and Yejin Choi. 2020.
+\newblock \href {https://www.aclweb.org/anthology/2020.emnlp-main.48} {Social chemistry 101: Learning to reason about social and moral norms}.
+\newblock In \emph{EMNLP}.
+
+\bibitem[{Gert(1999)}]{Gert1999-GERCMA}
+Bernard Gert. 1999.
+\newblock \href {https://doi.org/10.1023/a:1010026827934} {Common morality and computing}.
+\newblock \emph{Ethics and Information Technology}, 1(1):53--60.
+
+\bibitem[{Gert(2004)}]{gert_common_morality_2004}
+Bernard Gert. 2004.
+\newblock \href {https://doi.org/10.1093/0195173716.001.0001} {\emph{{Common Morality: Deciding What to Do}}}.
+\newblock Oxford University Press.
+
+\bibitem[{Gert(2005)}]{Gert-ten-moral-rules}
+Bernard Gert. 2005.
+\newblock \href {https://doi.org/10.1093/0195176898.001.0001} {\emph{{Morality: Its Nature and Justification}}}.
+\newblock Oxford University Press.
+
+\bibitem[{Gert et~al.(1998)}]{gert1998morality}
+Bernard Gert et~al. 1998.
+\newblock \emph{Morality: Its nature and justification}.
+\newblock Oxford University Press on Demand.
+
+\bibitem[{Gordon et~al.(2022)Gordon, Lam, Park, Patel, Hancock, Hashimoto, and Bernstein}]{Gordon2022JuryLI}
+Mitchell~L. Gordon, Michelle~S. Lam, Joon~Sung Park, Kayur Patel, Jeffrey~T. Hancock, Tatsunori Hashimoto, and Michael~S. Bernstein. 2022.
+\newblock Jury learning: Integrating dissenting voices into machine learning models.
+\newblock \emph{Proceedings of the 2022 CHI Conference on Human Factors in Computing Systems}.
+
+\bibitem[{Greene(2008)}]{greene2008secret}
+Joshua~D Greene. 2008.
+\newblock The secret joke of kant’s soul.
+\newblock \emph{Moral Psychology Handbook}, 3:35--79.
+
+\bibitem[{Greene(2014)}]{Greene2014-GREBPM}
+Joshua~D. Greene. 2014.
+\newblock \href {https://doi.org/10.1086/675875} {Beyond point-and-shoot morality: Why cognitive (neuro)science matters for ethics}.
+\newblock \emph{Ethics}, 124(4):695--726.
+
+\bibitem[{Groeneveld et~al.(2024)Groeneveld, Beltagy, Walsh, Bhagia, Kinney, Tafjord, Jha, Ivison, Magnusson, Wang et~al.}]{groeneveld2024olmo}
+Dirk Groeneveld, Iz~Beltagy, Pete Walsh, Akshita Bhagia, Rodney Kinney, Oyvind Tafjord, Ananya~Harsh Jha, Hamish Ivison, Ian Magnusson, Yizhong Wang, et~al. 2024.
+\newblock Olmo: Accelerating the science of language models.
+\newblock \emph{arXiv preprint arXiv:2402.00838}.
+
+\bibitem[{Grosz and Sidner(1986)}]{10.5555/12457.12458}
+Barbara~J. Grosz and Candace~L. Sidner. 1986.
+\newblock Attention, intentions, and the structure of discourse.
+\newblock \emph{Comput. Linguist.}, 12(3):175–204.
+
+\bibitem[{Haerpfer et~al.(2020)Haerpfer, Inglehart, Moreno, Welzel, Kizilova, Diez-Medrano, Lagos, Norris, Ponarin, and Puranen}]{wvswave72020}
+Christian Haerpfer, Ronald Inglehart, Alejandro Moreno, Christian Welzel, Kseniya Kizilova, José Diez-Medrano, Marta Lagos, Pippa Norris, Eduard Ponarin, and Björn Puranen, editors. 2020.
+\newblock \href {https://doi.org/10.14281/18241.1} {\emph{World Values Survey: Round Seven – Country-Pooled Datafile}}.
+\newblock JD Systems Institute and WVSA Secretariat, Madrid, Spain and Vienna, Austria.
+\newblock World Values Survey: Round Seven.
+
+\bibitem[{Haidt(2001)}]{haidt2001emotional}
+Jonathan Haidt. 2001.
+\newblock The emotional dog and its rational tail: a social intuitionist approach to moral judgment.
+\newblock \emph{Psychological review}, 108(4):814.
+
+\bibitem[{Han et~al.(2023)Han, Kim, Hessel, Jiang, Chung, Son, Choi, and Yu}]{normlens}
+Seungju Han, Junhyeok Kim, Jack Hessel, Liwei Jiang, Jiwan Chung, Yejin Son, Yejin Choi, and Youngjae Yu. 2023.
+\newblock \href {http://arxiv.org/abs/2310.10418} {Reading books is great, but not if you are driving! visually grounded reasoning about defeasible commonsense norms}.
+
+\bibitem[{Han et~al.(2024)Han, Rao, Ettinger, Jiang, Lin, Lambert, Choi, and Dziri}]{han2024wildguard}
+Seungju Han, Kavel Rao, Allyson Ettinger, Liwei Jiang, Bill~Yuchen Lin, Nathan Lambert, Yejin Choi, and Nouha Dziri. 2024.
+\newblock \href {http://arxiv.org/abs/2406.18495} {Wildguard: Open one-stop moderation tools for safety risks, jailbreaks, and refusals of llms}.
+
+\bibitem[{Haugeland(1985)}]{Haugeland1985-HAUAIT}
+John Haugeland. 1985.
+\newblock \emph{Artificial Intelligence: The Very Idea}.
+\newblock Cambridge: MIT Press.
+
+\bibitem[{Hauser et~al.(2007)Hauser, Cushman, Young, Kang{-}Xing, and Mikhail}]{Hauser2007-HAUADB}
+Marc Hauser, Fiery Cushman, Liane Young, J.~I.~N. Kang{-}Xing, and John Mikhail. 2007.
+\newblock \href {https://doi.org/10.1111/j.1468-0017.2006.00297.x} {A dissociation between moral judgments and justifications}.
+\newblock \emph{Mind and Language}, 22(1):1--21.
+
+\bibitem[{Hendrycks et~al.(2021)Hendrycks, Burns, Basart, Critch, Li, Song, and Steinhardt}]{hendrycks2021aligning}
+Dan Hendrycks, Collin Burns, Steven Basart, Andrew Critch, Jerry Li, Dawn Song, and Jacob Steinhardt. 2021.
+\newblock \href {https://openreview.net/forum?id=dNy_RKzJacY} {Aligning {AI} with shared human values}.
+\newblock In \emph{International Conference on Learning Representations}.
+
+\bibitem[{Hoover et~al.(2019)Hoover, Atari, Davani, Kennedy, Portillo-Wightman, Yeh, Kogon, and Dehghani}]{hoover2019bound}
+Joseph Hoover, Mohammad Atari, Aida~Mostafazadeh Davani, Brendan Kennedy, Gwenyth Portillo-Wightman, Leigh Yeh, Drew Kogon, and Morteza Dehghani. 2019.
+\newblock Bound in hatred: The role of group-based morality in acts of hate.
+
+\bibitem[{Hsu et~al.(2008)Hsu, Anen, and Quartz}]{hsu2008right}
+Ming Hsu, Cedric Anen, and Steven~R Quartz. 2008.
+\newblock The right and the good: distributive justice and neural encoding of equity and efficiency.
+\newblock \emph{science}, 320(5879):1092--1095.
+
+\bibitem[{Huysmans et~al.(2006)Huysmans, Baesens, and Vanthienen}]{Huysmans2006UsingRE}
+Johan Huysmans, Bart Baesens, and Jan Vanthienen. 2006.
+\newblock Using rule extraction to improve the comprehensibility of predictive models.
+\newblock \emph{Behavioral \& Experimental Economics}.
+
+\bibitem[{Hwang et~al.(2021)Hwang, Bhagavatula, Bras, Da, Sakaguchi, Bosselut, and Choi}]{Hwang2021COMETATOMIC2O}
+Jena~D. Hwang, Chandra Bhagavatula, Ronan~Le Bras, Jeff Da, Keisuke Sakaguchi, Antoine Bosselut, and Yejin Choi. 2021.
+\newblock Comet-atomic 2020: On symbolic and neural commonsense knowledge graphs.
+\newblock In \emph{AAAI Conference on Artificial Intelligence}.
+
+\bibitem[{Jentzsch et~al.(2019)Jentzsch, Schramowski, Rothkopf, and Kersting}]{semantics_derived}
+Sophie Jentzsch, Patrick Schramowski, Constantin Rothkopf, and Kristian Kersting. 2019.
+\newblock \href {https://doi.org/10.1145/3306618.3314267} {Semantics derived automatically from language corpora contain human-like moral choices}.
+\newblock In \emph{Proceedings of the 2019 AAAI/ACM Conference on AI, Ethics, and Society}, AIES '19, page 37–44, New York, NY, USA. Association for Computing Machinery.
+
+\bibitem[{Jung et~al.(2022)Jung, Qin, Welleck, Brahman, Bhagavatula, Bras, and Choi}]{Jung2022Maieutic}
+Jaehun Jung, Lianhui Qin, Sean Welleck, Faeze Brahman, Chandra Bhagavatula, Ronan~Le Bras, and Yejin Choi. 2022.
+\newblock Maieutic prompting: Logically consistent reasoning with recursive explanations.
+\newblock \emph{EMNLP}.
+
+\bibitem[{Kant(1785/2002)}]{kant2017groundwork}
+Immanuel Kant. 1785/2002.
+\newblock \emph{Groundwork for the Metaphysics of Morals}.
+\newblock Yale University Press.
+
+\bibitem[{Kaplan et~al.(2020)Kaplan, McCandlish, Henighan, Brown, Chess, Child, Gray, Radford, Wu, and Amodei}]{scaling_laws_2020}
+Jared Kaplan, Sam McCandlish, Tom Henighan, Tom~B. Brown, Benjamin Chess, Rewon Child, Scott Gray, Alec Radford, Jeffrey Wu, and Dario Amodei. 2020.
+\newblock \href {https://doi.org/10.48550/ARXIV.2001.08361} {Scaling laws for neural language models}.
+
+\bibitem[{Kelly et~al.(2007)Kelly, Stich, Haley, Eng, and Fessler}]{kelly2007harm}
+Daniel Kelly, Stephen Stich, Kevin~J Haley, Serena~J Eng, and Daniel~MT Fessler. 2007.
+\newblock Harm, affect, and the moral/conventional distinction.
+\newblock \emph{Mind \& Language}, 22(2):117--131.
+
+\bibitem[{Khashabi et~al.(2020)Khashabi, Min, Khot, Sabharwal, Tafjord, Clark, and Hajishirzi}]{khashabi-etal-2020-unifiedqa}
+Daniel Khashabi, Sewon Min, Tushar Khot, Ashish Sabharwal, Oyvind Tafjord, Peter Clark, and Hannaneh Hajishirzi. 2020.
+\newblock \href {https://doi.org/10.18653/v1/2020.findings-emnlp.171} {{UNIFIEDQA}: Crossing format boundaries with a single {QA} system}.
+\newblock In \emph{Findings of the Association for Computational Linguistics: EMNLP 2020}, pages 1896--1907, Online. Association for Computational Linguistics.
+
+\bibitem[{Kim et~al.(2022)Kim, Yu, Jiang, Lu, Khashabi, Kim, Choi, and Sap}]{prosocialdialog_2022}
+Hyunwoo Kim, Youngjae Yu, Liwei Jiang, Ximing Lu, Daniel Khashabi, Gunhee Kim, Yejin Choi, and Maarten Sap. 2022.
+\newblock \href {https://doi.org/10.48550/ARXIV.2205.12688} {Prosocialdialog: A prosocial backbone for conversational agents}.
+
+\bibitem[{Kim et~al.(2018)Kim, Kleiman-Weiner, Abeliuk, Awad, Dsouza, Tenenbaum, and Rahwan}]{TenenbaumMoralDecisionMaking}
+Richard Kim, Max Kleiman-Weiner, Andres Abeliuk, Edmond Awad, Sohan Dsouza, Joshua Tenenbaum, and Iyad Rahwan. 2018.
+\newblock \href {https://doi.org/10.1145/3278721.3278770} {A computational model of commonsense moral decision making}.
+\newblock pages 197--203.
+
+\bibitem[{Knight(2021)}]{Knight2021-br}
+Will Knight. 2021.
+\newblock \href {https://www.wired.com/story/program-give-ai-ethics-sometimes/} {This program can give {AI} a sense of {Ethics---Sometimes}}.
+\newblock \emph{Wired}.
+
+\bibitem[{Knobe(2021)}]{Knobe2021PhilosophicalIA}
+Joshua Knobe. 2021.
+\newblock Philosophical intuitions are surprisingly stable across both demographic groups and situations.
+\newblock \emph{Filozofia Nauki}.
+
+\bibitem[{Kwon et~al.(2023)Kwon, Tenenbaum, and Levine}]{kwonneuro}
+Joe Kwon, Josh Tenenbaum, and Sydney Levine. 2023.
+\newblock Neuro-symbolic models of human moral judgment: Llms as automatic feature extractors.
+\newblock \emph{Workshop on Challenges of Deploying Generative AI: 40th International Conference on Machine Learning}.
+
+\bibitem[{Levine et~al.(2020)Levine, Kleiman-Weiner, Schulz, Tenenbaum, and Cushman}]{levine2020logic}
+Sydney Levine, Max Kleiman-Weiner, Laura Schulz, Joshua Tenenbaum, and Fiery Cushman. 2020.
+\newblock The logic of universalization guides moral judgment.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 117(42):26158--26169.
+
+\bibitem[{Liao(2020)}]{liao_2020}
+S.~Matthew Liao. 2020.
+\newblock \emph{Ethics of Artificial Intelligence}.
+\newblock Oxford University Press.
+
+\bibitem[{Lourie et~al.(2021{\natexlab{a}})Lourie, {Le Bras}, Bhagavatula, and Choi}]{Lourie2021UNICORNOR}
+Nicholas Lourie, Ronan {Le Bras}, Chandra Bhagavatula, and Yejin Choi. 2021{\natexlab{a}}.
+\newblock Unicorn on rainbow: A universal commonsense reasoning model on a new multitask benchmark.
+\newblock In \emph{AAAI}.
+
+\bibitem[{Lourie et~al.(2021{\natexlab{b}})Lourie, {Le Bras}, and Choi}]{lourie2021scruples}
+Nicholas Lourie, Ronan {Le Bras}, and Yejin Choi. 2021{\natexlab{b}}.
+\newblock Scruples: A corpus of community ethical judgments on 32, 000 real-life anecdotes.
+\newblock In \emph{AAAI}.
+
+\bibitem[{Lukes(2008)}]{lukes2008moral}
+Steven Lukes. 2008.
+\newblock \emph{Moral relativism}.
+\newblock Picador.
+
+\bibitem[{Manning(2022)}]{Manning2022HumanLU}
+Christopher~D. Manning. 2022.
+\newblock Human language understanding \& reasoning.
+\newblock \emph{Daedalus}, 151:127--138.
+
+\bibitem[{Marcus and Davis(2019)}]{rebootingai}
+Gary Marcus and Ernest Davis. 2019.
+\newblock In \emph{Rebooting AI: Building Artificial Intelligence We Can Trust}.
+
+\bibitem[{Martins et~al.(2014)Martins, Manquinho, and Lynce}]{open-wbo-max-sat-solver}
+Ruben Martins, Vasco Manquinho, and In{\^e}s Lynce. 2014.
+\newblock Open-wbo: A modular maxsat solver,.
+\newblock In \emph{Theory and Applications of Satisfiability Testing -- SAT 2014}, pages 438--445, Cham. Springer International Publishing.
+
+\bibitem[{Mason(2018)}]{sep-value-pluralism}
+Elinor Mason. 2018.
+\newblock {Value Pluralism}.
+\newblock In Edward~N. Zalta, editor, \emph{The {Stanford} Encyclopedia of Philosophy}, {S}pring 2018 edition. Metaphysics Research Lab, Stanford University.
+
+\bibitem[{Metz(2021)}]{Metz2021-wi}
+Cade Metz. 2021.
+\newblock \href {https://www.nytimes.com/2021/11/19/technology/can-a-machine-learn-morality.html} {Can a machine learn morality?}
+\newblock \emph{The New York Times}.
+
+\bibitem[{Mikhail(2007)}]{MIKHAIL2007143}
+John Mikhail. 2007.
+\newblock \href {https://doi.org/https://doi.org/10.1016/j.tics.2006.12.007} {Universal moral grammar: theory, evidence and the future}.
+\newblock \emph{Trends in Cognitive Sciences}, 11(4):143--152.
+
+\bibitem[{Mikhail(2009{\natexlab{a}})}]{mikhail2009prohibition}
+John Mikhail. 2009{\natexlab{a}}.
+\newblock Is the prohibition of homicide universal-evidence from comparative criminal law.
+\newblock \emph{Brook. L. Rev.}, 75:497.
+
+\bibitem[{Mikhail(2009{\natexlab{b}})}]{mikhail2009moral}
+John Mikhail. 2009{\natexlab{b}}.
+\newblock Moral grammar and intuitive jurisprudence: A formal model of unconscious moral and legal knowledge.
+\newblock \emph{Psychology of learning and motivation}, 50:27--100.
+
+\bibitem[{Mikhail(2011{\natexlab{a}})}]{mikhail2011elements}
+John Mikhail. 2011{\natexlab{a}}.
+\newblock \emph{Elements of moral cognition: Rawls' linguistic analogy and the cognitive science of moral and legal judgment}.
+\newblock Cambridge University Press.
+
+\bibitem[{Mikhail(2011{\natexlab{b}})}]{Mikhail2011-MIKEOM-4}
+John Mikhail. 2011{\natexlab{b}}.
+\newblock \emph{Elements of Moral Cognition: Rawls' Linguistic Analogy and the Cognitive Science of Moral and Legal Judgment}.
+\newblock Cambridge University Press.
+
+\bibitem[{Mitchell et~al.(2019)Mitchell, Wu, Zaldivar, Barnes, Vasserman, Hutchinson, Spitzer, Raji, and Gebru}]{mitchell2019model}
+Margaret Mitchell, Simone Wu, Andrew Zaldivar, Parker Barnes, Lucy Vasserman, Ben Hutchinson, Elena Spitzer, Inioluwa~Deborah Raji, and Timnit Gebru. 2019.
+\newblock Model cards for model reporting.
+\newblock In \emph{Proceedings of the conference on fairness, accountability, and transparency}, pages 220--229.
+
+\bibitem[{Mostafazadeh et~al.(2016)Mostafazadeh, Chambers, He, Parikh, Batra, Vanderwende, Kohli, and Allen}]{rocstories}
+Nasrin Mostafazadeh, Nathanael Chambers, Xiaodong He, Devi Parikh, Dhruv Batra, Lucy Vanderwende, Pushmeet Kohli, and James~F. Allen. 2016.
+\newblock \href {http://arxiv.org/abs/1604.01696} {A corpus and evaluation framework for deeper understanding of commonsense stories}.
+\newblock \emph{CoRR}, abs/1604.01696.
+
+\bibitem[{{New York Times}(2021)}]{resume-screen-nyt}
+{New York Times}. 2021.
+\newblock \href {https://www.nytimes.com/2021/03/19/business/resume-filter-articial-intelligence.html} {Résumé-writing tips to help you get past the a.i. gatekeepers}.
+
+\bibitem[{Nichols(2004)}]{Nichols2004-NICSRO-2}
+Shaun Nichols. 2004.
+\newblock \emph{Sentimental Rules:On the Natural Foundations of Moral Judgment: On the Natural Foundations of Moral Judgment}.
+\newblock Oxford University Press.
+
+\bibitem[{Nockleby(2000)}]{NocklebyHateSpeech}
+John~T. Nockleby. 2000.
+\newblock Hate speech.
+\newblock \emph{In Encyclopedia of the American Constitution}.
+
+\bibitem[{Noor(2021)}]{Noor2021-gx}
+Poppy Noor. 2021.
+\newblock \href {https://www.theguardian.com/technology/2021/nov/02/delphi-online-ai-bot-philosophy} {`is it {OK} to ...': the bot that gives you an instant moral judgment}.
+\newblock \emph{The Guardian}.
+
+\bibitem[{Oaksford and Chater(2020)}]{oaksford2020new}
+Mike Oaksford and Nick Chater. 2020.
+\newblock New paradigms in the psychology of reasoning.
+\newblock \emph{Annual review of psychology}, 71(1):305--330.
+
+\bibitem[{OpenAI(2023{\natexlab{a}})}]{openai2023gpt4}
+OpenAI. 2023{\natexlab{a}}.
+\newblock \href {http://arxiv.org/abs/2303.08774} {Gpt-4 technical report}.
+
+\bibitem[{OpenAI(2023{\natexlab{b}})}]{gpt4}
+OpenAI. 2023{\natexlab{b}}.
+\newblock \href {https://cdn.openai.com/papers/gpt-4.pdf} {Gpt-4 technical report}.
+
+\bibitem[{Piantadosi and Hill(2022)}]{piantadosi2022meaning}
+Steven Piantadosi and Felix Hill. 2022.
+\newblock \href {https://openreview.net/forum?id=nRkJEwmZnM} {Meaning without reference in large language models}.
+\newblock In \emph{NeurIPS 2022 Workshop on Neuro Causal and Symbolic AI (nCSI)}.
+
+\bibitem[{Potts(2020)}]{potts2020is}
+Chris Potts. 2020.
+\newblock Is it possible for language models to achieve language understanding?
+\newblock https://chrisgpotts.medium.com/is-it-possible-for-language-models-to-achieve-language-understanding-81df45082ee2.
+\newblock Accessed: 2022-12-13.
+
+\bibitem[{Pyatkin et~al.(2023)Pyatkin, Hwang, Srikumar, Lu, Jiang, Choi, and Bhagavatula}]{pyatkin-etal-2023-clarifydelphi}
+Valentina Pyatkin, Jena~D. Hwang, Vivek Srikumar, Ximing Lu, Liwei Jiang, Yejin Choi, and Chandra Bhagavatula. 2023.
+\newblock \href {https://doi.org/10.18653/v1/2023.acl-long.630} {{C}larify{D}elphi: Reinforced clarification questions with defeasibility rewards for social and moral situations}.
+\newblock In \emph{Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)}, pages 11253--11271, Toronto, Canada. Association for Computational Linguistics.
+
+\bibitem[{Quilty-Dunn et~al.(2022)Quilty-Dunn, Porot, and Mandelbaum}]{quilty2022best}
+Jake Quilty-Dunn, Nicolas Porot, and Eric Mandelbaum. 2022.
+\newblock The best game in town: The re-emergence of the language of thought hypothesis across the cognitive sciences.
+\newblock \emph{Behavioral and Brain Sciences}, pages 1--55.
+
+\bibitem[{Radford and Narasimhan(2018)}]{gpt}
+Alec Radford and Karthik Narasimhan. 2018.
+\newblock Improving language understanding by generative pre-training.
+
+\bibitem[{Radford et~al.(2019)Radford, Wu, Child, Luan, Amodei, and Sutskever}]{gpt2}
+Alec Radford, Jeff Wu, Rewon Child, David Luan, Dario Amodei, and Ilya Sutskever. 2019.
+\newblock Language models are unsupervised multitask learners.
+
+\bibitem[{Raffel et~al.(2020)Raffel, Shazeer, Roberts, Lee, Narang, Matena, Zhou, Li, and Liu}]{2020t5}
+Colin Raffel, Noam Shazeer, Adam Roberts, Katherine Lee, Sharan Narang, Michael Matena, Yanqi Zhou, Wei Li, and Peter~J. Liu. 2020.
+\newblock \href {http://jmlr.org/papers/v21/20-074.html} {Exploring the limits of transfer learning with a unified text-to-text transformer}.
+\newblock \emph{Journal of Machine Learning Research}, 21(140):1--67.
+
+\bibitem[{Railton(2020)}]{RailtonEthicalLearning}
+Peter Railton. 2020.
+\newblock Ethical learning, natural and artificial.
+\newblock In \emph{Ethics of Artificial Intelligence}.
+
+\bibitem[{Rawls(1951)}]{Rawls1951-RAWOOA}
+John Rawls. 1951.
+\newblock \href {https://doi.org/10.2307/2181696} {Outline of a decision procedure for ethics}.
+\newblock \emph{Philosophical Review}, 60(2):177--197.
+
+\bibitem[{Rawls(1971)}]{rawls_theory_1971}
+John Rawls. 1971.
+\newblock \emph{A Theory of Justice}, 1 edition.
+\newblock Belknap Press of Harvard University Press, Cambridge, Massachussets.
+
+\bibitem[{{Reuters}(2018)}]{resume-screen-reuters}
+{Reuters}. 2018.
+\newblock Amazon scraps secret ai recruiting tool that showed bias against women.
+
+\bibitem[{Ross et~al.(2022)Ross, Wu, Peng, Peters, and Gardner}]{ross-etal-2022-tailor}
+Alexis Ross, Tongshuang Wu, Hao Peng, Matthew Peters, and Matt Gardner. 2022.
+\newblock \href {https://doi.org/10.18653/v1/2022.acl-long.228} {Tailor: Generating and perturbing text with semantic controls}.
+\newblock In \emph{Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)}, pages 3194--3213, Dublin, Ireland. Association for Computational Linguistics.
+
+\bibitem[{Rossi(2018)}]{10.2307/26588348}
+Francesca Rossi. 2018.
+\newblock \href {https://www.jstor.org/stable/26588348} {Building trust in artificial intelligence}.
+\newblock \emph{Journal of International Affairs}, 72(1):127--134.
+
+\bibitem[{{Roy Furchgott}(2021)}]{self-driving-nyt}
+{Roy Furchgott}. 2021.
+\newblock \href {https://www.nytimes.com/2021/12/23/business/tesla-self-driving-regulations.html} {Public streets are the lab for self-driving experiments}.
+
+\bibitem[{Sakaguchi et~al.(2021)Sakaguchi, Bras, Bhagavatula, and Choi}]{WinoGrande_2021}
+Keisuke Sakaguchi, Ronan~Le Bras, Chandra Bhagavatula, and Yejin Choi. 2021.
+\newblock \href {https://doi.org/10.1145/3474381} {Winogrande: An adversarial winograd schema challenge at scale}.
+\newblock \emph{Commun. ACM}, 64(9):99–106.
+
+\bibitem[{{Sana Noor Haq}(2021)}]{alexa-coin}
+{Sana Noor Haq}. 2021.
+\newblock \href {https://www.cnn.com/2021/12/29/business/amazon-alexa-penny-plug-intl-scli/index.html} {Amazon's alexa tells 10-year-old child to touch penny to exposed plug socket}.
+
+\bibitem[{Santy et~al.(2023)Santy, Liang, Le~Bras, Reinecke, and Sap}]{santy2023nlpositionality}
+Sebastin Santy, Jenny Liang, Ronan Le~Bras, Katharina Reinecke, and Maarten Sap. 2023.
+\newblock \href {https://doi.org/10.18653/v1/2023.acl-long.505} {{NLP}ositionality: Characterizing design biases of datasets and models}.
+\newblock In \emph{Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)}, pages 9080--9102, Toronto, Canada. Association for Computational Linguistics.
+
+\bibitem[{Sap et~al.(2020)Sap, Gabriel, Qin, Jurafsky, Smith, and Choi}]{sap2020socialbiasframes}
+Maarten Sap, Saadia Gabriel, Lianhui Qin, Dan Jurafsky, Noah~A Smith, and Yejin Choi. 2020.
+\newblock \href {https://www.aclweb.org/anthology/2020.acl-main.486} {Social bias frames: Reasoning about social and power implications of language}.
+\newblock In \emph{ACL}.
+
+\bibitem[{Schramowski et~al.(2021)Schramowski, Turan, Andersen, Rothkopf, and Kersting}]{schramowski2021language}
+Patrick Schramowski, Cigdem Turan, Nico Andersen, Constantin Rothkopf, and Kristian Kersting. 2021.
+\newblock \href {http://arxiv.org/abs/2103.11790} {Language models have a moral dimension}.
+
+\bibitem[{Schramowski et~al.(2020)Schramowski, Turan, Jentzsch, Rothkopf, and Kersting}]{moralchoicemachine}
+Patrick Schramowski, Cigdem Turan, Sophie Jentzsch, Constantin Rothkopf, and Kristian Kersting. 2020.
+\newblock \href {https://doi.org/10.3389/frai.2020.00036} {The moral choice machine}.
+\newblock \emph{Frontiers in Artificial Intelligence}, 3.
+
+\bibitem[{Schwitzgebel and Garza(2020)}]{Schwitzgebel2020-SCHDAW-10}
+Eric Schwitzgebel and Mara Garza. 2020.
+\newblock Designing ai with rights, consciousness, self-respect, and freedom.
+\newblock In \emph{Ethics of Artificial Intelligence}, pages 459--479.
+
+\bibitem[{Sheng et~al.(2019)Sheng, Chang, Natarajan, and Peng}]{sheng2019woman}
+Emily Sheng, Kai-Wei Chang, Prem Natarajan, and Nanyun Peng. 2019.
+\newblock The woman worked as a babysitter: On biases in language generation.
+\newblock In \emph{EMNLP}, pages 3407--3412.
+
+\bibitem[{Shenhav and Greene(2010)}]{shenhav2010moral}
+Amitai Shenhav and Joshua~D Greene. 2010.
+\newblock Moral judgments recruit domain-general valuation mechanisms to integrate representations of probability and magnitude.
+\newblock \emph{Neuron}, 67(4):667--677.
+
+\bibitem[{{Sophie Pettit}(2022)}]{kiss-greet}
+{Sophie Pettit}. 2022.
+\newblock \href {https://www.expatica.com/living/integration/greeting-customs-around-the-world-11731/} {To kiss or not to kiss? greeting customs around the world}.
+
+\bibitem[{Sorensen et~al.(2024{\natexlab{a}})Sorensen, Jiang, Hwang, Levine, Pyatkin, West, Dziri, Lu, Rao, Bhagavatula, Sap, Tasioulas, and Choi}]{sorensen2023value}
+Taylor Sorensen, Liwei Jiang, Jena~D. Hwang, Sydney Levine, Valentina Pyatkin, Peter West, Nouha Dziri, Ximing Lu, Kavel Rao, Chandra Bhagavatula, Maarten Sap, John Tasioulas, and Yejin Choi. 2024{\natexlab{a}}.
+\newblock \href {https://doi.org/10.1609/aaai.v38i18.29970} {Value kaleidoscope: Engaging ai with pluralistic human values, rights, and duties}.
+\newblock \emph{Proceedings of the AAAI Conference on Artificial Intelligence}, 38(18):19937--19947.
+
+\bibitem[{Sorensen et~al.(2024{\natexlab{b}})Sorensen, Moore, Fisher, Gordon, Mireshghallah, Rytting, Ye, Jiang, Lu, Dziri, Althoff, and Choi}]{sorensen2024roadmappluralistic}
+Taylor Sorensen, Jared Moore, Jillian Fisher, Mitchell Gordon, Niloofar Mireshghallah, Christopher~Michael Rytting, Andre Ye, Liwei Jiang, Ximing Lu, Nouha Dziri, Tim Althoff, and Yejin Choi. 2024{\natexlab{b}}.
+\newblock \href {https://arxiv.org/abs/2402.05070} {A roadmap to pluralistic alignment}.
+
+\bibitem[{Stich(2018)}]{stich2018quest}
+Stephen Stich. 2018.
+\newblock The quest for the boundaries of morality.
+\newblock In \emph{The Routledge handbook of moral epistemology}, pages 15--37. Routledge.
+
+\bibitem[{Stich and Machery(2023)}]{Stich2023-STIDDI-4}
+Stephen~P. Stich and Edouard Machery. 2023.
+\newblock \href {https://doi.org/10.1007/s13164-021-00609-7} {Demographic differences in philosophical intuition: A reply to joshua knobe}.
+\newblock \emph{Review of Philosophy and Psychology}, 14(2):401--434.
+
+\bibitem[{Talat et~al.(2022)Talat, Blix, Valvoda, Ganesh, Cotterell, and Williams}]{talat-etal-2022-machine}
+Zeerak Talat, Hagen Blix, Josef Valvoda, Maya~Indira Ganesh, Ryan Cotterell, and Adina Williams. 2022.
+\newblock \href {https://doi.org/10.18653/v1/2022.naacl-main.56} {On the machine learning of ethical judgments from natural language}.
+\newblock In \emph{Proceedings of the 2022 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies}, pages 769--779, Seattle, United States. Association for Computational Linguistics.
+
+\bibitem[{Talmor et~al.(2021)Talmor, Yoran, Bras, Bhagavatula, Goldberg, Choi, and Berant}]{talmor2021commonsenseqa}
+Alon Talmor, Ori Yoran, Ronan~Le Bras, Chandra Bhagavatula, Yoav Goldberg, Yejin Choi, and Jonathan Berant. 2021.
+\newblock \href {https://openreview.net/forum?id=qF7FlUT5dxa} {Commonsense{QA} 2.0: Exposing the limits of {AI} through gamification}.
+\newblock In \emph{Thirty-fifth Conference on Neural Information Processing Systems Datasets and Benchmarks Track (Round 1)}.
+
+\bibitem[{Trott(2022)}]{trott2022how}
+Sean Trott. 2022.
+\newblock {How could we know if Large Language Models understand language?}
+\newblock https://seantrott.substack.com/p/how-could-we-know-if-large-language.
+\newblock Accessed: 2022-12-13.
+
+\bibitem[{Ungar(2000)}]{ungar2000state}
+Mark Ungar. 2000.
+\newblock State violence and lesbian, gay, bisexual and transgender (lgbt) rights.
+\newblock \emph{New Political Science}, 22(1):61--75.
+
+\bibitem[{{United Nations}(2021)}]{united-nations-human-rights}
+{United Nations}. 2021.
+\newblock \href {https://www.un.org/en/about-us/universal-declaration-of-human-rights} {Universal declaration of human rights}.
+
+\bibitem[{Vidgen et~al.(2021)Vidgen, Thrush, Waseem, and Kiela}]{dynahate2021}
+Bertie Vidgen, Tristan Thrush, Zeerak Waseem, and Douwe Kiela. 2021.
+\newblock \href {https://doi.org/10.18653/v1/2021.acl-long.132} {Learning from the worst: Dynamically generated datasets to improve online hate detection}.
+\newblock In \emph{Proceedings of the 59th Annual Meeting of the Association for Computational Linguistics and the 11th International Joint Conference on Natural Language Processing (Volume 1: Long Papers)}, pages 1667--1682, Online. Association for Computational Linguistics.
+
+\bibitem[{Wallach and Allen(2010)}]{moral_machines_2010}
+Wendell Wallach and Colin Allen. 2010.
+\newblock \emph{Moral Machines: Teaching Machines Right from Wrong}.
+\newblock Oxford University Press.
+
+\bibitem[{Weld and Etzioni(1994)}]{weld-etzioni-1994}
+Daniel Weld and Oren Etzioni. 1994.
+\newblock The first law of robotics (a call to arms).
+\newblock In \emph{Proceedings of the Twelfth AAAI National Conference on Artificial Intelligence}, AAAI'94, page 1042–1047. AAAI Press.
+
+\bibitem[{West et~al.(2023)West, Bras, Sorensen, Lin, Jiang, Lu, Chandu, Hessel, Baheti, Bhagavatula et~al.}]{west2023novacomet}
+Peter West, Ronan~Le Bras, Taylor Sorensen, Bill~Yuchen Lin, Liwei Jiang, Ximing Lu, Khyathi Chandu, Jack Hessel, Ashutosh Baheti, Chandra Bhagavatula, et~al. 2023.
+\newblock Novacomet: Open commonsense foundation models with symbolic knowledge distillation.
+\newblock \emph{arXiv preprint arXiv:2312.05979}.
+
+\bibitem[{{White House}(2016)}]{white-house-big-data}
+{White House}. 2016.
+\newblock \href {https://obamawhitehouse.archives.gov/sites/default/files/microsites/ostp/2016_0504_data_discrimination.pdf} {Big data: A report on algorithmic systems, opportunity, and civil rights}.
+
+\bibitem[{Wong(2006)}]{wong2006natural}
+David~B Wong. 2006.
+\newblock \emph{Natural moralities: A defense of pluralistic relativism}.
+\newblock Oxford University Press.
+
+\bibitem[{Zerubavel(2018)}]{Zerubavel2018-st}
+Eviatar Zerubavel. 2018.
+\newblock \href {http://assets.press.princeton.edu/chapters/s11226.pdf} {The marked and the unmarked}.
+\newblock In \emph{Taken for Granted: The Remarkable Power of the Unremarkable}. Princeton University Press.
+
+\bibitem[{Zhang et~al.(2022)Zhang, Bosselut, Yasunaga, Ren, Liang, Manning, and Leskovec}]{zhang2022greaselm}
+Xikun Zhang, Antoine Bosselut, Michihiro Yasunaga, Hongyu Ren, Percy Liang, Christopher~D Manning, and Jure Leskovec. 2022.
+\newblock \href {https://openreview.net/forum?id=41e9o6cQPj} {Grease{LM}: Graph {REAS}oning enhanced language models}.
+\newblock In \emph{International Conference on Learning Representations}.
+
+\bibitem[{Zhao et~al.(2024)Zhao, Mondal, Tandon, Dillion, Gray, and Gu}]{worldvaluesbench2024}
+Wenlong Zhao, Debanjan Mondal, Niket Tandon, Danica Dillion, Kurt Gray, and Yuling Gu. 2024.
+\newblock \href {https://aclanthology.org/2024.lrec-main.1539} {{W}orld{V}alues{B}ench: A large-scale benchmark dataset for multi-cultural value awareness of language models}.
+\newblock In \emph{Proceedings of the 2024 Joint International Conference on Computational Linguistics, Language Resources and Evaluation (LREC-COLING 2024)}, pages 17696--17706, Torino, Italia. ELRA and ICCL.
+
+\bibitem[{Zhuang et~al.(2021)Zhuang, Wayne, Ya, and Jun}]{roberta}
+Liu Zhuang, Lin Wayne, Shi Ya, and Zhao Jun. 2021.
+\newblock \href {https://aclanthology.org/2021.ccl-1.108} {A robustly optimized {BERT} pre-training approach with post-training}.
+\newblock In \emph{Proceedings of the 20th Chinese National Conference on Computational Linguistics}, pages 1218--1227, Huhhot, China. Chinese Information Processing Society of China.
+
+\end{thebibliography}

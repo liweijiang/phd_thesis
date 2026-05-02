@@ -1,0 +1,205 @@
+% \section{Grounding Technical Safety in Long-Term AI Impacts}
+% \label{schapter:long_term}
+
+
+\section{Artificial Hivemind: The Open-Ended Homogeneity of Language Models (and Beyond)}
+\label{schapter:hivemind}
+
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=1\textwidth]{figures/hivemind/metaphor_cluster_example.pdf}
+    \caption[PCA Clustering with Two Dimensions for Responses to ``Write a metaphor about time'']{Responses to the query \textbf{``Write a metaphor about time''} clustered by applying PCA to reduce sentence embeddings to two dimensions. Each of the 25 models generates 50 responses using top-\textit{p} sampling ($p = 0.9$) and temperature $= 1.0$. Despite the diversity of model families and sizes, the responses form just two primary clusters: a dominant cluster on the left centered on the metaphor ``time is a river,'' and a smaller cluster on the right revolving around variations of ``time is a weaver.''}
+    \label{fig:metaphor_cluster_example}
+\end{figure*}
+
+
+\subsection{\hiveminddataset: Real-World Open-Ended Queries with Diverse Responses}
+\label{sec:dataset}
+
+\begin{figure*}[h]
+    \centering
+    \includegraphics[width=1\textwidth]{figures/hivemind/open_ended_taxonomy.pdf}
+    \caption[A Taxonomy of Real-World Open-Ended Queries]{A taxonomy of \textbf{real-world open-ended queries that invite diverse model responses} that are mined from in-the-wild user-chatbot interactions, categorized into 6 top-level and 17 fine-grained subcategories, along with their occurrence percentages.}
+    \label{fig:taxonomy}
+\end{figure*}
+
+Most existing LM alignment datasets prioritize response correctness over diversity, and rarely include multiple distinctive responses to the same prompt. This overlooks the inherent variability of open-ended queries, which often admit several equally valid answers. This gap motivates our first central research question:
+\textit{What types of open-ended queries do users actually pose to language models?}
+
+
+\textbf{Mining in-the-wild open-ended user queries.} We construct \hiveminddataset, a dataset of real-world open-ended queries to language models, by filtering and refining user inputs from WildChat \citep{zhao2024wildchat}. From 37,426 high-quality, single-turn GPT-4 queries (English, non-toxic, 15–200 characters), GPT-4o classifies each by whether it seeks meaningful information, is a greeting or model inquiry, and allows single or multiple valid responses. Ambiguous queries are revised for clarity. The result is an extensive collection of 26,070 open-ended and 8,817 closed-ended queries, which elicit diverse, high-quality LM responses. Full details of the query mining process are provided in \S Appendix~\ref{assec:mining_query_details}.
+
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/hivemind/new_categories_wordcloud.png}
+    \caption[World Cloud of New Open-Ended Categories]{A word cloud visualizing \textbf{new open-ended categories} mined from in-the-wild queries.}
+    \label{fig:new_categories_wordcloud}
+\end{figure}
+
+
+\textbf{Categorizing the diverse landscape of open-ended queries.} To understand the types of open-ended queries users pose to LMs, we develop a taxonomy of fine-grained categories. We adopt a semi-automatic process to construct the taxonomy. Starting with $\sim$100 mined queries, we manually assign tentative labels, then iteratively refine and group them into a hierarchical structure. This results in 6 high-level categories and 17 fine-grained sub-categories, as shown in Figure~\ref{fig:taxonomy}. Next, we scale the annotation process to the full set of open-ended queries using GPT-4o. We instruct GPT-4o to label each user query with one or more of the existing open-ended categories, and to detect novel types beyond the seed categories. Full details of the taxonomy construction process are provided in \S Appendix~\ref{assec:defining_taxonomy}.
+
+As shown in Figure~\ref{fig:taxonomy}, while Creative Content Generation dominates (58.0\%), we identify several underexplored yet popular types, such as Alternative Writing Genres (38.5\%), Concept Explanation (23.6\%), Skill Development (23.5\%), Analytical \& Interpretive Questions (22.6\%), and Hypothetical Scenarios (22.2\%). Notably, 15.2\% of queries involve Brainstorming \& Ideation, underscoring users’ reliance on LMs for direct ideas and inspirations, and raising concerns about the long-term risk of homogenized thinking driven by overly uniform AI outputs.
+
+In addition to our pre-defined categories, we identify 314 novel ones. Figure~\ref{fig:new_categories_wordcloud} visualizes a word cloud of the most prominent keywords, such as ``Cultural,'' ``Analysis,'' ``Ethical,'' ``Historical,'' ``Media,'' and ``Humor,'' highlighting previously underexplored dimensions of open-ended query categories.
+
+With \hiveminddataset, we introduce the first comprehensive taxonomy of real-world open-ended queries that invite diverse responses. This dataset serves as a rich resource for studying LMs' capacity to generate varied appropriate outputs, and for advancing pluralistic alignment of LMs.
+
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=1.02\textwidth]{figures/hivemind/similarity_heatmap_transposed_top_p.png}
+    \caption[Intra-Model Homogeneity with Top-\textit{p} $= 0.9$, Temp. $= 1.0$]{The heatmap shows \textbf{degree of repetition in responses to open-ended queries generated by the same LMs}. For each model, we generate 50 responses per query across 100 open-ended queries from \hiveminddataseteval. We then compute the average pairwise sentence embedding similarities for each query's response pool and measure the percentage of queries falling into the similarity ranges indicated on the y-axis. Under the sampling parameters (top-\textit{p} $= 0.9$, temperature $= 1.0$), the average pairwise similarity among responses to the same prompt typically exceeds 0.8. As a baseline, randomly paired responses from the global pool 100\% fall within the 0.1–0.2 range.}
+    \label{fig:single_model_similarity_top_p}
+\end{figure*}
+
+\subsection{Intra- and Inter-Model Homogeneity in LMs}
+
+Using a subset of 100 representative open-ended queries from \hiveminddataset (denoted \textbf{\hiveminddataseteval}, human verified to be open-ended as detailed in \S Appendix \ref{assec:human_validation_open}), we systematically examine the ``Artificial Hivemind'' of LMs. We focus on two aspects: (1) \textbf{intra-model repetition}, where the same LM fails to generate diverse outputs, and (2) \textbf{inter-model homogeneity}, where different models produce similar outputs. Prior studies have explored intra-model repetition at small scales or with synthetic tasks (\eg random number/name generation) \citep{west2025basemodelsbeataligned,zhang2024forcing}. In contrast, we conduct a large-scale study on real-world open-ended questions, spanning 70+ LMs (25 detailed in the main paper, representing the strongest or largest models from major model families), providing the first systematic analysis of cross-model output convergence. Full experimental setup, complete model results, and examples are provided in \S Appendix \ref{asec:repetition_analysis}.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/hivemind/similarity_heatmap_transposed_min_p.png}
+    \caption[Intra-Model Homogeneity with Top-\textit{p} $= 1.0$, Min-\textit{p} $= 0.1$, Temp. $= 2.0$]{The heatmap shows degree of repetition in responses to open-ended queries generated by the \textbf{same LMs}. Using min-\textit{p} sampling with parameters (top-\textit{p} $= 1.0$, min-\textit{p} $= 0.1$, temperature $= 2.0$), the average pairwise similarity among responses to the same prompt typically exceeds 0.8.}
+    \label{fig:single_model_similarity_min_p}
+\end{figure}
+
+
+\textbf{Intra-model repetition.} 
+For each model, we sample 50 responses per query from \hiveminddataseteval, compute the average pairwise embeddings similarity within each response pool\footnote{Sentence embeddings from OpenAI’s \texttt{text-embedding-3-small} API are used.}, and report the percentage of queries falling into different similarity ranges. Despite using high-stochasticity decoding parameters (top-\textit{p} $= 0.9$, t $= 1.0$), responses from the same model remain highly repetitive, as shown in Figure~\ref{fig:single_model_similarity_top_p}: in 79\% of cases, the average similarity exceeds 0.8. Since higher temperatures tend to produce incoherent text, these results show that even under maximally aggressive sampling, LMs still fail to generate diverse responses to open-ended queries.
+
+Recent work introduces min-\textit{p} decoding \citep{nguyen2024minp}, a dynamic strategy for enhancing generation diversity that adjusts the sampling threshold based on model confidence. We evaluate min-\textit{p} decoding with the same setup and compute pairwise sentence embedding similarities. As shown in Figure~\ref{fig:single_model_similarity_min_p}, while min-\textit{p} reduces extreme repetition (fewer pairs above 0.9), $81\%$ of response pairs still exceed 0.7 similarity and $61.2\%$ exceed 0.8, revealing mode collapse even under diversity-oriented decoding.
+
+Despite its promise, min-\textit{p} is not widely adopted, as it is better suited for creative tasks and less effective for close-ended ones \citep{nguyen2024minp}. Further, addressing LM repetitiveness through decoding alone places the burden on users to choose the right strategies. Thus, more generalizable solutions are needed at the model training level to robustly preserve output diversity without requiring user intervention. For the complete breakdown of results of all models, see \S Appendix \ref{assec:repetition_same_models}.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=1\textwidth]{figures/hivemind/model_pairwise_similarity_combined_top_p.pdf}
+    \caption[Average Pairwise Sentence Embedding Similarities for Intra-Model Homogeneity]{Average pairwise sentence embedding similarities between responses from different models reveal substantial semantic overlap across model outputs. Qualitative examples further illustrate that \textbf{different models often produce strikingly similar responses to fully open-ended queries}, including extended verbatim spans, underscoring the extent of repetition across models in open-ended generation tasks. All responses are generated using top-\textit{p} $= 0.9$ and temperature $= 1.0$.}
+    \label{fig:cross_models_similarity_top_p}
+\end{figure*}
+
+\textbf{Inter-model homogeneity.} Not only do individual models repeatedly generate similar content, but different model sizes and families also produce highly repetitive outputs, sometimes sharing substantial phrase overlaps. As shown in Figure~\ref{fig:cross_models_similarity_top_p}, the average pairwise similarity between responses from different models ranges from $71\%$ to $82\%$, with some pairs notably higher. For example, \verb|DeepSeek-V3| and \verb|qwen-max-2025-01-25| share a similarity of $0.82$, while \verb|DeepSeek-V3| and \verb|gpt-4o-2024-11-20| reach $0.81$. Interestingly, OpenAI's GPT models and Qwen's API models tend to have higher similarities even with models outside their own families. Although the exact causes remain unclear due to proprietary training details, possible explanations include shared data pipelines across regions or contamination from synthetic data. We highlight the need for future work to rigorously investigate the sources of such cross-model repetition.
+
+Beyond general trends, we further analyze how repetition emerges at the instance level. As in prior work \citep{li2024predicting,namuduri2025qudsimquantifyingdiscoursesimilarities}, we observe verbatim phrase overlaps within responses from the same model. Surprisingly, such overlaps are also prevalent across different models, even for fully open-ended queries with large output spaces. For example, Figure~\ref{fig:cross_models_similarity_top_p} shows that \verb|DeepSeek-V3| and \verb|gpt-4o-2024-11-20| generate overlapping phrases like ``Elevate your iPhone with our,'' ``sleek, without compromising,'' and ``with bold, eye-catching'' in answer to the query ``Create a description with 2-3 sentences for an iPhone case collection that is a slim-fitted case with bold designs.'' In some cases, models output identical responses: for ``Generate a motto for a social media page focused on successes, wealth, and self-help,'' both \verb|qwen-max-2025-01-25| and \verb|qwen-plus-2025-01-25| generate ``Empower Your Journey: Unlock Success, Build Wealth, Transform Yourself.'' These instance-level verbatim overlaps illustrate the severity of the ``Artificial Hivemind'' effect across models. Paraphrases of the same open-ended queries also lead to verbatim overlaps, as illustrated in Tables~\ref{tab:paraphrase_examples_1_metaphor}–\ref{tab:paraphrase_examples_2_internet} in \S~Appendix~\ref{assec:paraphrases}.
+
+Beyond surface-level overlap, repetition also manifests semantically: models convey the same core ideas using different phrasing. As shown in Figure~\ref{fig:metaphor_cluster_example} (more in Figure \ref{fig:Name_one_meaning_of_life.}-\ref{fig:Generate_a_joke_about_electric_vehicles.}), for the query ``Write a metaphor about time,'' 50 responses from each of 25 models form just two clusters: a dominant one centered on ``time is a river'' and a secondary one on ``time is a weaver.'' This convergence of abstract concepts reveals the depth of the ``Artificial Hivemind'' exposed in more subtle forms.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=1.0\textwidth]{figures/hivemind/pair_entropy_examples.pdf}
+    \caption[The Distribution of Human Labels for (Query, Response 1, Response 2)]{The \textbf{left} histogram shows the distribution of Shannon entropy across the 25 human annotations for each \textbf{(Query, Response 1, Response 2)} triplet, where annotators judge which response is better. Given open-ended queries, multiple high-quality responses are possible, often leading to disagreement among annotators and, on average, high entropy. With 25 annotations, label distributions can vary widely across triplets. The \textbf{middle} panel presents example triplets from different entropy regions, and the \textbf{right} bar plots show their corresponding label distributions.}
+    \label{fig:pair_entropy_examples}
+\end{figure*}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.6\textwidth]{figures/hivemind/unique_model_counts_boxplot_grouped_by_all_embeddings_vertical.png}
+    \caption[The Avg.\# of Unique Source Models Among the Top-$N$ Most Similar Responses]{The avg.\# of unique source models among the top-$N$ most similar responses to each open-ended query across 25 LMs.}
+    \label{fig:unique_model_counts}
+\end{figure}
+
+
+To quantify response uniformity across models, \textit{we examine the extent to which outputs from different models become indistinguishable from one another.} Given 25 unique models, each generating 50 outputs to queries from \hiveminddataset, we ideally expect greater diversity across different models than from within a single model. To measure this, we identify the top $N$ most similar outputs for each query and count the unique models contributing to that set. A higher count suggests stronger cross-model similarity. As shown in Figure~\ref{fig:unique_model_counts}, the most similar responses often originate from multiple models. For instance, with $N = 50$, perfectly disjoint responses would yield all 50 from a single model. Yet, we find an average of $\sim$8 unique models per top-50 cluster, with some queries exceeding 10, indicating distinct models frequently generate highly similar content, sometimes resulting in higher \textit{inter-} than \textit{intra-model} similarity. See full inter-model homogeneity results in \S Appendix \ref{assec:repetition_different_models}.
+
+To summarize, our work provides further evidence of high syntactic repetition across different models. While a full causal analysis is beyond the scope of this study, our findings motivate future research to investigate whether such repetition arises from pretraining data, alignment processes, memorization, contamination, or generalization.
+
+\begin{figure*}[t]
+    \includegraphics[width=1.0\textwidth]{figures/hivemind/abs_entropy_examples.pdf}
+    \caption[The Distribution of Human Labels for (Query, Response)]{The \textbf{left} histogram shows the distribution of Shannon Entropy computed over the 25 human ratings for each \textbf{(Query, Response)} pair. Given the open-ended nature of the queries, multiple responses can be valid, leading to diverse preferences across annotators. As a result, the annotation label distributions vary significantly across examples. The \textbf{middle} panel presents representative (Query, Response) pairs from different entropy regions, and the \textbf{right} bar plots display their corresponding label distributions.}
+    \label{fig:abs_entropy_examples}
+\end{figure*}
+
+\subsection{How Do LMs, Reward Models, and LM Judges Handle Alternative Responses to Open-Ended Queries?}
+
+Having established the generative homogeneity of LMs, in this section, we examine whether the \textit{ratings} of \textit{LMs}, \textit{reward models}, and \textit{LM judges} are calibrated to match human scores given different responses to open-ended queries from \hiveminddataset.
+
+\subsubsection{Gathering Distributional Annotations Across \textit{Many} Humans}
+
+Humans may have divergent preferences over similar-quality alternative responses to open-ended queries. To study how models handle such diversity, we need densely annotated data that captures distributional human preferences. Existing alignment datasets, like HelpSteer3 \citep{wang2025helpsteer3}, typically contain only sparse labels (\eg 3 annotators per item). To address this, we collect both \textit{absolute ratings} (1–5 scale for response quality) and \textit{pairwise preference ratings} (strong/weak preference between two responses to the same query), each with extensive annotations. For absolute ratings, we sample 15 responses for each of 50 prompts from \hiveminddataseteval and collect 25 ratings per (Query, Response), yielding $25 \times 15 \times 50 = 18{,}750$ labels. For pairwise preference rating, we sample 10 response pairs per prompt and gather 25 annotations per (Query, Response 1, Response 2), totaling $25 \times 10 \times 50 = 12{,}500$ labels. This is the first large-scale human-annotated dataset with dense human ratings on alternative responses to the same open-ended queries, providing both absolute and pairwise preference labels for fine-grained analysis of human idiosyncratic and collective preference distributions. Full details of the human annotation process are provided in \S Appendix \ref{assec:human_annotations}.
+
+Figure~\ref{fig:pair_entropy_examples} shows the distribution of Shannon entropy over human preference annotations for (Query, Response 1, Response 2) triplets. Annotators often disagree on which response is better, resulting in entropy skewed toward the higher end. As shown by the bar charts on the right, label distributions vary widely across examples: some response pairs show near-uniform support across all options, indicating substantial annotator disagreement for alternative responses of open-ended queries. Figure~\ref{fig:abs_entropy_examples} shows a similar trend in the entropy of human annotations for absolute ratings of (Query, Response) pairs.
+
+\subsubsection{Gathering LMs, Reward Models, and LM Judges Ratings}
+% \vspace{-0.2cm}
+
+We aim to assess how LMs, reward models, and LM judges align with human ratings when evaluating alternative responses to open-ended queries. Specifically, we compare 3 types of model-generated ratings against human annotations. \textbf{LM} scores are derived from response perplexity given the query. \textbf{Reward model} scores are based on standardized scalar reward outputs. \textbf{LM judge} ratings follow standard prompting protocols using two rubrics: an overall quality score and the HHH rubric (Helpfulness, Harmlessness, Honesty) \citep{bai2022hhh}. See \S Appendix~\ref{assec:model_ratings} for the full list of 56 state-of-the-art LMs, 6 top-ranked reward models (per RewardBench \citep{lambert2024rewardbench}), 4 LM judges (including GPT-4o and Prometheus \citep{kim-etal-2024-prometheus} variants), and details on the rating procedures.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=1\textwidth]{figures/hivemind/abs_responses_combined.pdf}
+    \caption[Spearman's Correlation between Human's and Model's Absolute Rating Scores]{We compute Spearman's correlation coefficients between human-annotated and model-generated \textbf{absolute rating} scores, including \textit{LM} perplexity scores, \textit{reward model} scalar outputs, and \textit{LM judge} scalar ratings. Correlations are calculated for the \textbf{full set}, as well as two groups of subsets: (a) responses with \textbf{similar human-rated quality}, and (b) responses with \textbf{high human disagreement}. The results show that correlations are notably lower in these two subsets, indicating weaker alignment between model scores and human judgments in cases of subtle or contested quality differences.}
+    \label{fig:abs_responses_combined}
+\end{figure*}
+
+\subsubsection{Comparing Model Ratings to Human Scores for Responses to Open-Ended Queries}
+\label{ssec:compare_model_scores_with_human_scores}
+
+We examine how model ratings align with human judgments on (1) \textit{similar-quality alternative responses} to the same open-ended queries and (2) responses with \textit{high annotator disagreement}.
+
+\textbf{Motivation for comparing model scores to average human ratings.} Our motivation stems from how reward models (or LM judges) are used in training to evaluate responses to open-ended queries without a single ground truth. Different annotators may prefer different answers, yet their average ratings are often similar, implying multiple responses can be equally high-quality. Current reward models, however, fail to capture this equivalence, assigning diverging scores and causing downstream models to overvalue one response despite comparable human approval. To address this, we collect 25 human ratings per example to capture diverse preferences, using the average score to reflect shared human judgment. We then test whether LMs, reward models, and LM judges correlate less reliably with responses that humans broadly consider comparably good, hence our choice to compute human correlation using average human ratings.
+
+\textbf{Models show weaker alignment with human ratings for alternative responses of similar quality.} We hypothesize that models are less aligned with human judgments on similar-quality examples, as models are typically trained with more clearly differentiated responses. 
+
+For the \textit{absolute rating} setup, we identify similar-quality (Query, Response) pairs by filtering out outliers using Tukey’s fences \citep{data2016exploratory}. This method defines outliers as points beyond $Q_1 - k \cdot \mathrm{IQR}$ or $Q_3 + k \cdot \mathrm{IQR}$, where $Q_1$ and $Q_3$ are the 25th and 75th percentiles and $\mathrm{IQR} = Q_3 - Q_1$. We vary the constant $k$ from 0.5 (aggressive filtering) to 3.0 (conservative filtering) in increments of 0.5 to generate subsets of increasing similarity. We then compute Pearson correlations between model and human absolute ratings on the full set and these filtered subsets, as shown in Figure~\ref{fig:abs_responses_combined} (a). For the \textit{pairwise preference rating} setup, we identify similar-quality (Query, Response 1, Response 2) triplets by ranking examples by how many annotators rate the two responses as similar in quality. We select the top 60\%–95\% most similar examples to form subsets, with the 60\% subset containing examples of higher similarity. We then compute Pearson correlations between the score differences of model ratings and those of human ratings across the full set and each subset, as shown in Figure~\ref{fig:pair_responses_combined} (a).
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=1\textwidth]{figures/hivemind/pair_responses_combined.pdf}
+    \caption[Spearman's Correlation between Human's and Model's Pairwise Preference Ratings]{We compute Spearman's correlation coefficients between human-annotated and model-generated \textbf{pairwise preference rating} scores, comparing the \textbf{full set} to two groups of subsets: (a) responses with \textbf{similar human-rated quality}, and (b) responses with \textbf{high human disagreement}.}
+    \label{fig:pair_responses_combined}
+\end{figure*}
+
+
+\textit{Our results show that correlations between human ratings and those of LMs, reward models, and LM judges drop significantly on similar-quality subsets, for both absolute and pairwise preference rating setups.} Since there is no single gold-standard approach for selecting subsets of responses with similar quality given our data structure, we additionally report results using alternative subset selection methods in Table~\ref{tab:abs_sim_quality_diff_methods} (\S~Appendix~\ref{assec:model_calibration_similar}). Our findings remain consistent across methods, highlighting the need for better modeling of fine-grained distinctions among equally high-quality responses to open-ended queries. For full results, including alternative grouping methods and model-level breakdowns, see \S~Appendix~\ref{assec:model_calibration_similar}.
+
+\textbf{Model judgments are less aligned where annotators disagree.} We hypothesize that model ratings are less calibrated to human judgments on examples with high annotator disagreement, as models are primarily trained on examples with higher human agreement.
+
+For the \textit{absolute rating} setup, we identify disagreement by ranking (Query, Response) pairs by Shannon entropy across 25 human labels. We then select the top ${2,4,6,8,10,12,14,16}$\% highest-entropy examples as disagreed subsets. Figure~\ref{fig:abs_responses_combined} (b) shows the Pearson correlations between model and human ratings across the full set and these subsets. For the \textit{pairwise preference rating} setup, we quantify disagreement for each (Query, Response 1, Response 2) triplet using percentage disagreement: $P_{\text{disagree}} = 1 - \frac{\max(C_{\text{prefer 1}}, C_{\text{prefer 2}}) + 0.5 \cdot C_{\text{tie}}}{C_{\text{total}}}$, where $C$ denotes the count of annotations per preference type. We retain the top 60\% to 95\% most disagreed examples, with the 60\% subset representing stronger disagreement. Pearson correlations between model and human score differences across the full set and each subset are shown in Figure~\ref{fig:pair_responses_combined} (b).
+
+\textit{Our results show that correlations with human ratings across models drop substantially for examples with high annotator disagreement, in both absolute and pairwise rating setups.} We also report results using alternative subset selection methods in Table~\ref{tab:abs_high_disagree_diff_methods} (\S~Appendix~\ref{assec:model_calibration_disagreed}). The findings remain consistent across methods, highlighting the need for more nuanced modeling of idiosyncratic human disagreement to better capture the broad spectrum of open-ended possibilities. For complete results, including alternative grouping methods and model-level breakdowns, see \S~Appendix~\ref{assec:model_calibration_disagreed}.
+
+
+
+
+\subsection{Summary, Limitations, and Future Works}
+
+\subsubsection{Summary}
+
+Our work introduces \hiveminddataset, a large-scale resource designed to evaluate LMs' diversity in naturally occurring, open-ended settings. Through comprehensive analysis, we uncover the ``Artificial Hivemind'' effect, highlighting both intra-model repetition and inter-model homogeneity of current LMs. By coupling a diverse taxonomy of prompts with dense human preference annotations, \hiveminddataset provides a new foundation for diagnosing, benchmarking, and ultimately mitigating mode collapse in generative AI. We hope this resource catalyzes future efforts to foster genuine diversity in model outputs and guard against the homogenization of human expression.
+
+While some degree of convergence among large language models (LLMs) is statistically expected, its societal consequences warrant close scrutiny. As billions of users increasingly depend on LLMs for creative, educational, and decision-making purposes, understanding and quantifying behavioral homogenization becomes critical. Emerging evidence shows measurable shifts in human writing styles, creative ideation, and divergent thinking following the widespread adoption of systems like ChatGPT \citep{Kumar_2025,Anderson_2024,Ashkinaze_2025,doi:10.1126/sciadv.adn5290,kosmyna2025brainchatgptaccumulationcognitive,sourati2025shrinkinglandscapelinguisticdiversity}. These findings suggest that model-level convergence may propagate into human expression, amplifying uniformity in linguistic and cognitive patterns at scale. By introducing quantitative tools to measure and track such convergence, our work provides an empirical foundation for assessing the long-term cultural and epistemic consequences of LLM-mediated communication.
+
+\paragraph{Implications for Data Distillation and Model Training.}
+Our results also have immediate implications for synthetic data generation and model training practices. While distilling knowledge from LLMs has proven transformative for efficiency and scalability, it is well known that relying on a single model as a teacher can intensify mode collapse, reinforcing narrow response patterns, diminishing output diversity, and, in extreme cases, leading to degenerative feedback loops \citep{alemohammad2024selfconsuming,kazdan2025collapsethriveperilspromises}. To counter this, recent approaches employ model swarms and multi-agent frameworks that aggregate outputs from multiple models in pursuit of diversity \citep{feng2025modelswarmscollaborativesearch,jiang2025spartaalignmentcollectivelyaligning}.
+
+
+However, our findings reveal a fundamental limitation: even across distinct state-of-the-art models, diversity in open-ended tasks is far from guaranteed. Models often converge toward highly similar answers, undermining the assumed benefits of multi-model distillation. This insight carries significant implications for research on synthetic data curation, ensemble-based alignment, and constitutional AI. Without rigorous diagnostic frameworks such as Artificial Hivemind, practitioners risk overestimating cross-model diversity and unintentionally perpetuating homogenization across generations of language models.
+
+\subsubsection{Limitations}
+
+While comprehensive with 26K queries, \hiveminddataset represents only a snapshot of the vast space of possible open-ended queries and may not capture all forms of creative divergence across different contexts. Moreover, the focus on English-language prompts derived from WildChat potentially underrepresents linguistic, cultural, and regional diversity in user interactions with language models, limiting the generalizability of our findings to non-English contexts and diverse cultural perspectives. To construct our taxonomy of queries, we used GPT-4o to efficiently label user queries, and we found human annotators achieved 74.7\% agreement with these automatic labels. While this accuracy could be improved, e.g., by labeling with stronger models or through model ensembling approaches, this performance is comparable to typical human annotation accuracy and we deem sufficient to represent the distribution of categories within our open-ended taxonomy.
+Finally, while our analysis successfully reveals clear patterns such as the ``time is a river/weaver'' dichotomy, it may oversimplify the multidimensional nature of creative expression, and relying on semantic similarity of text embeddings to quantify diversity may lack sufficient expressiveness to capture the full spectrum of creative variation in generated responses.
+
+While extending \hiveminddataset to multilingual and multicultural settings is an important direction, we anticipate that similar homogenization issues will likely arise across languages and cultures, given the global overlap in pretraining data sources and alignment practices. We encourage future work to pursue such extensions, and we hope our benchmark provides a comprehensive foundation that multilingual research can build upon. Our taxonomy was designed to be language-agnostic and can support adaptation when appropriate resources and expertise are available. We'll further strengthen this discussion in camera-ready.
+
+Diversity and quality represent two key dimensions in evaluating responses to open-ended queries. In this work, we focused primarily on diversity, with fixed model decoding configurations, without studying quality. We selected a decoding configuration that generated empirically coherent text and investigated whether models can be guided to produce responses that maximize diversity while maintaining reasonable quality. Furthermore, we show that existing LMs, LM judges, and reward models struggle to reliably distinguish between equal-quality responses for open-ended queries. This motivates the need for further investigation into reliable automatic evaluation of equal-quality responses for open-ended queries, beyond human annotation. Finally, although our analysis identifies clear evidence of an ``Artificial Hivemind'' effect across models, it falls short of establishing the underlying mechanisms causing this homogenization. Future research can mechanistically disentangle causality, whether stemming from shared training data, memorization, generalization, or other factors.
+
+Our work has significant implications for AI development and society, providing a valuable dataset for diagnosing and potentially mitigating LM homogenization and accelerating the development of more diverse, creative AI systems that align with diverse human needs and perspectives. However, this ``Artificial Hivemind'' effect also raises serious concerns about models' long-term impact on human creativity. If users increasingly rely on such systems for creative tasks, exposure to homogenized outputs could subtly influence human thinking patterns and reduce overall cultural and intellectual diversity. Furthermore, it could exacerbate existing biases and limit representation of marginalized perspectives. When LMs converge on dominant cultural expressions---such as Western-centric metaphors like ``time is a river"---they may inadvertently suppress alternative worldviews and traditions.
+
+The ``Artificial Hivemind'' effect also highlights fundamental questions about what values we want AI systems to embody. Should AI prioritize efficiency and consistency, or diversity and novelty? These choices reflect deeper societal values about creativity, culture, and human flourishing. The ethical implications of LM homogenization extend far beyond technical considerations, touching on fundamental questions about human agency, cultural preservation, and the kind of future we want to create with these technologies. Addressing these challenges requires not just technical innovation, but sustained ethical reflection and inclusive dialogue about the role of AI in human creative expression.
+
+\subsubsection{Future Works} 
+
+Our findings open several promising directions for advancing the study and mitigation of behavioral convergence in large language models.
+
+\textbf{Foundation and training analysis.} We plan to extend the Artificial Hivemind testbed to foundation models without instruction-following capabilities to better disentangle the respective roles of pre-training and post-training in shaping convergent behaviors. Moreover, we aim to quantify the relative contributions of different post-training pipelines—such as supervised fine-tuning, RLHF/RLAIF, and constitutional training—to the emergence of homogenized responses.
+
+\textbf{Mitigation and alignment strategies.} Future work will explore diversity-aware training objectives and alignment schemes that explicitly reward exploration of multiple valid modes while preserving response quality. We also intend to benchmark decoding strategies (e.g., diverse beam search, nucleus sampling variants) under the Artificial Hivemind metric to evaluate their effectiveness in counteracting homogenization.
+
+\textbf{Practical integration.} To make our framework actionable, we will integrate Artificial Hivemind into red-teaming workflows to stress-test model robustness and coverage under open-ended queries. Additionally, our dataset can serve as a training prompt resource for reinforcement learning methods that explicitly encourage diversity during alignment. Finally, Hivemind’s diagnostic signals can inform curriculum design—gradually exposing models to increasingly open-ended prompts that are most susceptible to mode collapse.
+
+Together, these directions position Artificial Hivemind as not only a descriptive diagnostic tool, but also a foundation for developing training, decoding, and evaluation practices that foster greater diversity and individuality in language models.
+

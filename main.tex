@@ -1,0 +1,153 @@
+\documentclass[11pt]{book}
+%\usepackage{proceed2e}
+\usepackage{naacl}
+\usepackage[hyphens]{url}
+
+
+%%%% Fill out all these macros
+\newcommand{\thesisTitle}{Humanistic, Pluralistic, and Coevolutionary \\ AI Safety and Alignment}
+\newcommand{\authorName}{Liwei Jiang}
+\newcommand{\advisor}{Yejin Choi}
+\newcommand{\advisorTitle}{Professor} % assistant, associate prof?
+\newcommand{\advisorDepartment}{Computer Science and Engineering}
+% if you have two advisors, uncomment these two
+% \newcommand{\secondAdvisor}{Parent Two}
+% \newcommand{\secondAdvisorTitle}{Associate Professor}
+% \newcommand{\secondAdvisorDepartment}{Computer Science and Engineering}
+
+\newcommand{\readingCommitteeOne}{Yulia Tsvetkov}
+\newcommand{\readingCommitteeTwo}{Maarten Sap}
+% \newcommand{\readingCommitteeThree}{Natasha Jaques}
+\newcommand{\readingCommitteeFour}{Oren Etzioni}
+\newcommand{\graduationYear}{2026}
+
+
+%\usepackage{} -- add any other packages you want
+\usepackage{amsfonts}
+\usepackage{multirow,tabularx}
+\usepackage{listings}
+\usepackage{makecell}
+%\usepackage[linesnumbered]{algorithm2e}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{float}
+\usepackage{fullpage}
+\usepackage{mathrsfs}
+\usepackage{subcaption}
+\usepackage{hyperref}% http://ctan.org/pkg/hyperref
+\hypersetup{%
+  %colorlinks = true,
+  linkcolor  = black
+}
+\usepackage{mdwlist}
+\usepackage{xspace}
+\usepackage{setspace}
+% \usepackage{times} % Set the typeface to Times Roman
+\usepackage{mathpazo}
+\usepackage[scaled]{helvet} % ss
+\usepackage{courier} % tt
+\normalfont
+\usepackage[T1]{fontenc}
+
+
+%\usepackage[showframe=true]{geometry}
+\usepackage{changepage}
+\usepackage[labelfont=bf]{caption} % boldface caption title for floats
+\usepackage[square]{natbib}
+\usepackage{enumitem}
+\usepackage{natbib}
+\usepackage{array,multirow}
+\usepackage{fixltx2e}
+\usepackage{booktabs}
+\usepackage{bbm}
+\usepackage{soul}
+\usepackage[most]{tcolorbox}
+\usepackage{amsthm}
+\usepackage{thmtools}
+\usepackage{relsize}
+\usepackage{eso-pic}
+\usepackage{xspace}
+\usepackage{epsfig}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{float}
+\usepackage{multirow}
+\usepackage{rotating}
+\usepackage{balance}
+\usepackage{wrapfig}
+\usepackage{enumerate}
+\usepackage{caption}
+\usepackage{framed}
+\usepackage{enumitem}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{fixltx2e}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{tikz}
+\usepackage{mathtools}
+\usepackage{pifont}
+\usepackage{scrextend}
+\usepackage{sidecap}
+\usepackage{graphicx}
+
+\input{dfns}
+
+\begin{document}
+
+\input{000-titlepages.tex}
+\doublespacing
+
+\input{010-abstract.tex}
+% \input{020-ack.tex}
+\input{030-dedication}
+
+\tableofcontents{}
+\listoffigures
+\listoftables
+\clearpage
+
+
+\input{040-intro}
+% \input{050-exampleproject}
+\input{050-foundation}
+\input{060-practice}
+\input{070-coevolution}
+% \input{080-conclusion}
+
+\addcontentsline{toc}{chapter}{Bibliography}
+\bibliography{main.bib}
+\bibliographystyle{acl_natbib}
+
+% Optionally: add appendices
+\newpage
+\newcommand{\beginsupplement}{%
+    \setcounter{chapter}{0}
+    \renewcommand{\thechapter}{\Alph{chapter}}%
+ }
+
+\beginsupplement
+\part{Appendix}
+
+% \input{appendix/delphi.tex}
+% \clearpage
+% \newpage
+
+% \input{appendix/indie.tex}
+% \clearpage
+% \newpage
+
+% \input{appendix/self_redteam.tex}
+% \clearpage
+% \newpage
+
+\input{appendix/dailydilemma.tex}
+\clearpage
+\newpage
+
+
+\end{document}
+

@@ -1,0 +1,20 @@
+\begin{table}[t!]
+\small
+\centering
+    \begin{tabular}{@{}l|ccccccccc @{}}
+        \toprule 
+
+        % \textbf{Model} & \model{} & \model{} (-\unicorn) & \modelp & \textit{GPT-3 (xl)} 30 & \textit{GPT-3 (xl)} 3 & \textit{GPT-3 (xl)} 0 & \textit{Majority}  &  \model{} (test) \\ 
+        
+        \multirow{2}{*}{\makecell[tl]{Model}} & \model{} & \model{} & \modelp & \textit{GPT-3 (xl)} & \textit{GPT-3 (xl)} & \textit{GPT-3 (xl)} & \textit{Majority}  &  \model{} \\ 
+        &  & (-\unicorn) &  & 30 & 3 & 0 & & (test) \\ 
+        \midrule
+        \Relativemode & \textbf{77.8} & 76.2 & 77.2 & 52.6 & 54.8 & 55.0 & 51.8 & \textbf{77.8}\\
+        
+        \bottomrule
+    \end{tabular}
+    
+    \caption{Classification accuracies of the \textit{\relativemode} from \dataset, across \model{} and various \gpt (\textit{GPT-3 (size) \#shot}) baselines. Results are over the \textit{validation} set from \dataset, except that \model (test) reports the result for \textit{test} set.}
+        
+\label{tab:relative-results}
+\end{table}

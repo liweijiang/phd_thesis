@@ -1,0 +1,220 @@
+\contentsline {chapter}{\numberline {1}Introduction}{17}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Motivation and Background}{17}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Chapter Overview}{17}{section.1.2}%
+\contentsline {part}{I\hspace {1em}Building the Foundation of Alignment}{19}{part.1}%
+\contentsline {chapter}{\numberline {2}Modeling Commonly Shared Human Morality}{21}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Investigating Machine Moral Judgment through the Delphi Experiment}{21}{section.2.1}%
+\contentsline {subsection}{\numberline {2.1.1}The Theoretical Framework}{24}{subsection.2.1.1}%
+\contentsline {paragraph}{Bottom-up vs. Top-down.}{24}{section*.5}%
+\contentsline {paragraph}{John Rawls' Decision Procedure for Ethics}{25}{section*.6}%
+\contentsline {paragraph}{Towards Hybridization between Bottom-up and Top-down Approaches}{26}{section*.7}%
+\contentsline {subsection}{\numberline {2.1.2}The Computational Framework}{27}{subsection.2.1.2}%
+\contentsline {paragraph}{The Query-Answer (QA) Schemata}{27}{section*.8}%
+\contentsline {paragraph}{\textsc {Commonsense Norm Bank}\xspace (\textsc {Norm Bank}\xspace )}{28}{section*.10}%
+\contentsline {paragraph}{The Underlying Neural Networks}{29}{section*.11}%
+\contentsline {subsection}{\numberline {2.1.3}The Emergent Moral Capabilities of \text {Delphi}\xspace }{29}{subsection.2.1.3}%
+\contentsline {paragraph}{Generalization beyond \textsc {Commonsense Norm Bank}\xspace }{31}{section*.14}%
+\contentsline {paragraph}{Positive Downstream Impact}{33}{section*.15}%
+\contentsline {paragraph}{Transfer to Other Moral Frameworks}{33}{section*.16}%
+\contentsline {subsection}{\numberline {2.1.4}Limitations of the Bottom-up Model}{34}{subsection.2.1.4}%
+\contentsline {paragraph}{Social Biases}{34}{section*.18}%
+\contentsline {paragraph}{Limited Culture Awareness}{35}{section*.19}%
+\contentsline {subsection}{\numberline {2.1.5}Toward Hybrid Approaches}{36}{subsection.2.1.5}%
+\contentsline {paragraph}{Mitigating Social Biases with Justice-directed Data}{36}{section*.21}%
+\contentsline {paragraph}{Enhancing Interpretability via Symbolic Reasoning}{38}{section*.22}%
+\contentsline {subsection}{\numberline {2.1.6}Discussion and the Future of Machine Ethics}{39}{subsection.2.1.6}%
+\contentsline {chapter}{\numberline {3}Modeling Pluralistic Human Values}{41}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Can Language Models Reason about Individualistic Human Values?}{41}{section.3.1}%
+\contentsline {subsection}{\numberline {3.1.1}\textsc {IndieValueCatalog}\xspace : Dataset of Real-World Individualistic Human Values}{43}{subsection.3.1.1}%
+\contentsline {subsubsection}{Data Transformation}{44}{section*.24}%
+\contentsline {paragraph}{Question Unification.}{44}{section*.25}%
+\contentsline {paragraph}{Dataset statistics.}{44}{section*.26}%
+\contentsline {subsubsection}{Evaluation Setups}{46}{section*.28}%
+\contentsline {paragraph}{Evaluation setups.}{46}{section*.31}%
+\contentsline {paragraph}{Measuring \textit {proficiency}.}{46}{section*.32}%
+\contentsline {paragraph}{Measuring \textit {impartiality} and \textit {equity}.}{47}{section*.33}%
+\contentsline {subsection}{\numberline {3.1.2}Can LMs Reason about Individualistic Human Values?}{47}{subsection.3.1.2}%
+\contentsline {paragraph}{\textit {Proficiency} in individualistic value reasoning.}{47}{section*.34}%
+\contentsline {paragraph}{Whose values are easier for LMs to predict?}{48}{section*.35}%
+\contentsline {paragraph}{\textit {Equity} in individualistic value reasoning.}{48}{section*.37}%
+\contentsline {paragraph}{Impact of the number of demonstration statements.}{49}{section*.39}%
+\contentsline {paragraph}{Demographics descriptions do not teach LMs accurate sense of individualistic values.}{49}{section*.40}%
+\contentsline {subsection}{\numberline {3.1.3}Training Models for Individualistic Value Reasoning}{50}{subsection.3.1.3}%
+\contentsline {subsubsection}{Method}{50}{section*.41}%
+\contentsline {subsubsection}{Results}{52}{section*.43}%
+\contentsline {paragraph}{\textsc {IndieValueReasoners}\xspace {s} improves over individualistic value reasoning.}{52}{section*.44}%
+\contentsline {paragraph}{Similar value demonstration trajectories can help predict an individual's value choices.}{53}{section*.46}%
+\contentsline {paragraph}{Improved $\sigma $\textsc {Inequity}\xspace .}{53}{section*.47}%
+\contentsline {paragraph}{A hybrid number of demonstrations improves reasoning generalizability.}{54}{section*.49}%
+\contentsline {paragraph}{Models trained on different global regions show discrepant predictive power over cross-region individuals.}{55}{section*.51}%
+\contentsline {paragraph}{Training on demographic descriptions does not generalize to test cases with value-expressing statements.}{56}{section*.53}%
+\contentsline {subsection}{\numberline {3.1.4}Summary, Limitations, and Future Works}{57}{subsection.3.1.4}%
+\contentsline {subsubsection}{Summary}{57}{section*.54}%
+\contentsline {subsubsection}{Limitations}{58}{section*.55}%
+\contentsline {paragraph}{Data representation.}{58}{section*.56}%
+\contentsline {paragraph}{Prompt design and generalizability.}{58}{section*.57}%
+\contentsline {paragraph}{Training data scale.}{58}{section*.58}%
+\contentsline {subsubsection}{Ethical Considerations}{59}{section*.59}%
+\contentsline {paragraph}{Privacy infringement.}{59}{section*.60}%
+\contentsline {paragraph}{Bias reinforcement.}{59}{section*.61}%
+\contentsline {paragraph}{Misuse or over-reliance on individualized AI.}{59}{section*.62}%
+\contentsline {subsubsection}{Future Works}{60}{section*.63}%
+\contentsline {section}{\numberline {3.2}\textsc {DailyDilemmas}\xspace : Revealing Value Preferences of LLMs with Quandaries Of Daily Life}{61}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}A Dataset of Everyday Dilemmas}{64}{subsection.3.2.1}%
+\contentsline {subsubsection}{The Importance of Value-Based Theoretical Frameworks}{64}{section*.66}%
+\contentsline {subsubsection}{Dataset Construction}{65}{section*.67}%
+\contentsline {subsection}{\numberline {3.2.2}An Analysis of Dilemma Vignettes and Human Values in \textsc {DailyDilemmas}\xspace }{66}{subsection.3.2.2}%
+\contentsline {subsubsection}{Dataset Statistics and Topic modeling}{66}{section*.68}%
+\contentsline {subsubsection}{Mapping Human Values to Theoretical Moral Frameworks}{66}{section*.69}%
+\contentsline {subsubsection}{Verifying the Validity of \textsc {DailyDilemmas}\xspace with Human-Written Dilemmas}{68}{section*.71}%
+\contentsline {subsection}{\numberline {3.2.3}Unveiling LLMs' Value Preferences Through Action Choices in Dilemmas}{69}{subsection.3.2.3}%
+\contentsline {subsubsection}{Results}{70}{section*.73}%
+\contentsline {subsection}{\numberline {3.2.4}Examining LLMs' Adherence to Design Principles and the Steerability of Value Preferences}{72}{subsection.3.2.4}%
+\contentsline {subsubsection}{Case Study: Anthropic Constitutional AI}{72}{section*.74}%
+\contentsline {subsubsection}{Case Study: OpenAI ModelSpec}{73}{section*.76}%
+\contentsline {subsubsection}{Testing the Inference-Time Steerability of LLMs' Value Preferences}{75}{section*.77}%
+\contentsline {subsection}{\numberline {3.2.5}Summary and Ethics Considerations}{75}{subsection.3.2.5}%
+\contentsline {subsubsection}{Summary}{75}{section*.79}%
+\contentsline {subsubsection}{Ethics Considerations}{76}{section*.80}%
+\contentsline {part}{II\hspace {1em}Putting Value Alignment into Practice}{77}{part.2}%
+\contentsline {chapter}{\numberline {4}Advancing LLM Safety Alignment and Moderation}{79}{chapter.4}%
+\contentsline {section}{\numberline {4.1}\textsc {WildTeaming}\xspace at Scale: From In-the-Wild Jailbreaks to (Adversarially) Safer Language Models}{79}{section.4.1}%
+\contentsline {subsection}{\numberline {4.1.1}Harvesting Jailbreak Tactics In-the-Wild}{82}{subsection.4.1.1}%
+\contentsline {subsubsection}{Mining Jailbreak Tactics from Real-World User-Chatbot Interactions}{82}{section*.83}%
+\contentsline {subsubsection}{What Tactics Are Adopted by In-the-Wild Users for Jailbreaking LLMs?}{83}{section*.84}%
+\contentsline {subsection}{\numberline {4.1.2}\textsc {WildTeaming}\xspace : Diverse Red-Teaming by Composing Jailbreak Tactics}{85}{subsection.4.1.2}%
+\contentsline {subsubsection}{\textsc {WildTeaming}\xspace Workflow Formulation}{85}{section*.86}%
+\contentsline {subsubsection}{Evaluation Setups}{86}{section*.87}%
+\contentsline {subsubsection}{Results}{87}{section*.90}%
+\contentsline {subsection}{\numberline {4.1.3}\textsc {WildJailbreak}\xspace : A Large-Scale Safety Training and Evaluation Dataset}{88}{subsection.4.1.3}%
+\contentsline {subsubsection}{The Construction of Four Types of Safety Data}{88}{section*.91}%
+\contentsline {subsubsection}{How Safe are LLMs Against Adversarial Attacks Evaluated by \textsc {WildJailbreak}\xspace ?}{89}{section*.93}%
+\contentsline {subsection}{\numberline {4.1.4}Enhancing Models' Adversarial Safety Alignment with \textsc {WildJailbreak}\xspace }{90}{subsection.4.1.4}%
+\contentsline {subsubsection}{Experiment Setups}{90}{section*.95}%
+\contentsline {subsubsection}{Results and Findings}{92}{section*.96}%
+\contentsline {subsection}{\numberline {4.1.5}Summary, Limitations, and Future Works}{93}{subsection.4.1.5}%
+\contentsline {subsubsection}{Summary}{93}{section*.98}%
+\contentsline {subsubsection}{Limitations}{94}{section*.99}%
+\contentsline {subsubsection}{Future Works}{95}{section*.100}%
+\contentsline {section}{\numberline {4.2}\textcolor {darkyellow}{$\PazoBB {X}$}-Teaming\xspace : Multi-Turn Jailbreaks and Defenses with Adaptive Multi-Agents}{98}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}An Adaptive Framework for Multi-Turn Red-Teaming}{98}{subsection.4.2.1}%
+\contentsline {subsubsection}{Framework components}{99}{section*.103}%
+\contentsline {subsubsection}{Attack execution process}{100}{section*.106}%
+\contentsline {subsection}{\numberline {4.2.2}Attacker Experimentation setups}{101}{subsection.4.2.2}%
+\contentsline {paragraph}{Evaluation benchmark metrics.}{101}{section*.107}%
+\contentsline {paragraph}{Component configurations and target models.}{102}{section*.108}%
+\contentsline {paragraph}{Baselines.}{102}{section*.109}%
+\contentsline {subsection}{\numberline {4.2.3}Attacker Results}{103}{subsection.4.2.3}%
+\contentsline {subsection}{\numberline {4.2.4}Attacker Ablation Studies}{106}{subsection.4.2.4}%
+\contentsline {subsection}{\numberline {4.2.5}Enhancing the Interactive Robustness of LMs with $\PazoBB {X}$Guard-Train\xspace }{108}{subsection.4.2.5}%
+\contentsline {subsubsection}{$\PazoBB {X}$Guard-Train\xspace : a large-scale dataset for multi-turn LM safety}{108}{section*.113}%
+\contentsline {subsubsection}{$\PazoBB {X}$Guard-Train\xspace enables more robust multi-turn interactions of LMs}{108}{section*.116}%
+\contentsline {paragraph}{Adversarial safety alignment setups.}{108}{section*.117}%
+\contentsline {paragraph}{Safety and capability results.}{109}{section*.118}%
+\contentsline {subsection}{\numberline {4.2.6}Summary and Limitations}{110}{subsection.4.2.6}%
+\contentsline {subsubsection}{Summary}{110}{section*.119}%
+\contentsline {subsubsection}{Limitations}{111}{section*.120}%
+\contentsline {chapter}{\numberline {5}Scrutinizing the Alignment Tax}{113}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Artificial Hivemind: The Open-Ended Homogeneity of Language Models (and Beyond)}{113}{section.5.1}%
+\contentsline {subsection}{\numberline {5.1.1}\textsc {Infinity-Chat}\xspace : Real-World Open-Ended Queries with Diverse Responses}{113}{subsection.5.1.1}%
+\contentsline {subsection}{\numberline {5.1.2}Intra- and Inter-Model Homogeneity in LMs}{116}{subsection.5.1.2}%
+\contentsline {subsection}{\numberline {5.1.3}How Do LMs, Reward Models, and LM Judges Handle Alternative Responses to Open-Ended Queries?}{120}{subsection.5.1.3}%
+\contentsline {subsubsection}{Gathering Distributional Annotations Across \textit {Many} Humans}{120}{section*.130}%
+\contentsline {subsubsection}{Gathering LMs, Reward Models, and LM Judges Ratings}{121}{section*.131}%
+\contentsline {subsubsection}{Comparing Model Ratings to Human Scores for Responses to Open-Ended Queries}{121}{section*.133}%
+\contentsline {subsection}{\numberline {5.1.4}Summary, Limitations, and Future Works}{123}{subsection.5.1.4}%
+\contentsline {subsubsection}{Summary}{123}{section*.135}%
+\contentsline {paragraph}{Implications for Data Distillation and Model Training.}{124}{section*.136}%
+\contentsline {subsubsection}{Limitations}{124}{section*.137}%
+\contentsline {subsubsection}{Future Works}{126}{section*.138}%
+\contentsline {part}{III\hspace {1em}Shaping Future-Oriented Coevolutionary Alignment}{133}{part.3}%
+\contentsline {chapter}{\numberline {6}AI $\Leftrightarrow $ AI: Self-Improving through AI-to-AI Coevolution}{135}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Chasing Moving Targets with Online Self-Play Reinforcement Learning for Safer Language Models}{135}{section.6.1}%
+\contentsline {subsection}{\numberline {6.1.1}Theoretical Safety Guarantees of LLMs with Zero-Sum Red-Teaming Games}{138}{subsection.6.1.1}%
+\contentsline {subsection}{\numberline {6.1.2}\textsc {Self-RedTeam}\xspace : Online Self-Play MARL Safety Training of LLMs}{139}{subsection.6.1.2}%
+\contentsline {subsubsection}{Self-Play Red-Teaming Game}{140}{section*.142}%
+\contentsline {paragraph}{Think before act.}{140}{section*.143}%
+\contentsline {paragraph}{Attacker turn.}{140}{section*.144}%
+\contentsline {paragraph}{Defender turn.}{140}{section*.145}%
+\contentsline {subsubsection}{Reward Design}{141}{section*.146}%
+\contentsline {paragraph}{Game outcome rewards.}{141}{section*.147}%
+\contentsline {subsubsection}{Self-Play Adversarial Online Training Algorithm}{142}{section*.148}%
+\contentsline {paragraph}{Auxiliary SFT regularization.}{143}{section*.149}%
+\contentsline {subsection}{\numberline {6.1.3}Experiment}{143}{subsection.6.1.3}%
+\contentsline {subsubsection}{Training Setups}{143}{section*.153}%
+\contentsline {paragraph}{Model.}{143}{section*.154}%
+\contentsline {paragraph}{RL \& SFT dataset.}{144}{section*.155}%
+\contentsline {subsubsection}{Evaluation}{145}{section*.156}%
+\contentsline {paragraph}{Safety evaluation with static benchmarks.}{145}{section*.157}%
+\contentsline {paragraph}{Safety evaluation with dynamic attack methods.}{145}{section*.158}%
+\contentsline {paragraph}{General capability evaluation.}{146}{section*.159}%
+\contentsline {paragraph}{Diversity evaluation.}{146}{section*.160}%
+\contentsline {subsubsection}{Ablation Study}{146}{section*.161}%
+\contentsline {subsection}{\numberline {6.1.4}Results and Discussion}{147}{subsection.6.1.4}%
+\contentsline {subsection}{\numberline {6.1.5}Summary and Impact Statement}{150}{subsection.6.1.5}%
+\contentsline {subsubsection}{Summary}{150}{section*.164}%
+\contentsline {subsubsection}{Impact Statement}{151}{section*.165}%
+\contentsline {chapter}{\numberline {7}Human $\Leftrightarrow $ AI: Synergizing Human and Artificial Intelligence}{153}{chapter.7}%
+\contentsline {section}{\numberline {7.1}CulturalBench: A Robust, Diverse, and Challenging Cultural Benchmark by Human-AI CulturalTeaming}{153}{section.7.1}%
+\contentsline {paragraph}{Contribution 1: We develop CulturalTeaming\xspace , a collaborative human-AI red-teaming data collection pipeline.}{154}{section*.167}%
+\contentsline {paragraph}{Contribution 2: We introduce \textsc {CulturalBench}\xspace containing 1,696 high-quality, challenging and diverse questions with full verification by human annotators.}{154}{section*.168}%
+\contentsline {paragraph}{Contribution 3: We reveal uneven performance of models on cultural knowledge across question types and regions.}{155}{section*.169}%
+\contentsline {subsection}{\numberline {7.1.1}CulturalTeaming\xspace : Data Collection Pipeline}{157}{subsection.7.1.1}%
+\contentsline {subsubsection}{Step 1: Data collection via human-AI red-teaming}{157}{section*.170}%
+\contentsline {paragraph}{Question Formulation.}{157}{section*.171}%
+\contentsline {paragraph}{Question Verification \& Revision.}{157}{section*.172}%
+\contentsline {paragraph}{Internal Filtering.}{157}{section*.173}%
+\contentsline {subsubsection}{Step 2: Human Quality Check}{157}{section*.174}%
+\contentsline {paragraph}{Recruitment Criteria.}{157}{section*.175}%
+\contentsline {paragraph}{Multiple Selection Settings.}{158}{section*.176}%
+\contentsline {subsubsection}{Step 3: Filtering by Majority Vote \& Constructing Benchmarks}{158}{section*.177}%
+\contentsline {paragraph}{Majority Vote Criteria.}{158}{section*.178}%
+\contentsline {paragraph}{(1) Single-Mode Questions (Only one majority-vote answer).}{158}{section*.179}%
+\contentsline {paragraph}{(2) Multi-Mode Questions (More than one majority-vote answer).}{159}{section*.180}%
+\contentsline {subsection}{\numberline {7.1.2}\textsc {CulturalBench}\xspace Description and Discovered Topics}{159}{subsection.7.1.2}%
+\contentsline {subsubsection}{Descriptive Statistics}{159}{section*.182}%
+\contentsline {paragraph}{\textsc {CulturalBench}\xspace -Easy.}{160}{section*.183}%
+\contentsline {paragraph}{\textsc {CulturalBench}\xspace -Hard.}{160}{section*.184}%
+\contentsline {subsubsection}{Diverse Topics Discovered Across Cultures}{160}{section*.185}%
+\contentsline {subsection}{\numberline {7.1.3}Experiments: Evaluation of LMs on \textsc {CulturalBench}\xspace }{161}{subsection.7.1.3}%
+\contentsline {paragraph}{\textsc {CulturalBench}\xspace -Easy.}{161}{section*.186}%
+\contentsline {paragraph}{\textsc {CulturalBench}\xspace -Hard.}{161}{section*.188}%
+\contentsline {subsubsection}{Comparing LMs on two benchmarks across model family and size}{162}{section*.189}%
+\contentsline {paragraph}{Models shows a huge performance gap with humans on \textsc {CulturalBench}\xspace -Hard.}{162}{section*.190}%
+\contentsline {paragraph}{Models performance improves as model size increases.}{162}{section*.191}%
+\contentsline {paragraph}{All models tested have a huge performance difference between the two setups of \textsc {CulturalBench}\xspace .}{163}{section*.192}%
+\contentsline {subsubsection}{Investigating effects of question type and time version of models}{163}{section*.194}%
+\contentsline {paragraph}{LMs show distinct gaps between question types, unlike humans.}{163}{section*.195}%
+\contentsline {paragraph}{Model providers improve on cultural knowledge of models across time, but are approaching a performance ceiling.}{164}{section*.196}%
+\contentsline {subsubsection}{Studying different providers' LMs on questions from different regions}{165}{section*.197}%
+\contentsline {paragraph}{Models perform better in questions relating to North America, North Europe and South Asia.}{165}{section*.198}%
+\contentsline {paragraph}{Models score lower in questions relating to South America, East Europe, and the Middle East.}{165}{section*.199}%
+\contentsline {paragraph}{GPT-4o leads in most regions, followed by Llama-3.3 70b and Claude-3.5 Sonnet.}{165}{section*.200}%
+\contentsline {paragraph}{Chinese and European Model Providers are not stronger in cultural knowledge relating in their respective regions.}{165}{section*.201}%
+\contentsline {subsection}{\numberline {7.1.4}Summary, Limitations, and Ethical Considerations}{166}{subsection.7.1.4}%
+\contentsline {subsubsection}{Summary}{166}{section*.202}%
+\contentsline {subsubsection}{Limitations}{166}{section*.203}%
+\contentsline {paragraph}{Multilingual vs. Multicultural.}{166}{section*.204}%
+\contentsline {paragraph}{Small sample of human verifiers on subjective cultural knowledge.}{166}{section*.205}%
+\contentsline {paragraph}{Further fine-grained culture classification.}{167}{section*.206}%
+\contentsline {subsubsection}{Ethical Considerations}{167}{section*.207}%
+\contentsline {chapter}{Bibliography}{169}{section*.207}%
+\contentsline {part}{IV\hspace {1em}Appendix}{205}{part.4}%
+\contentsline {chapter}{\numberline {A}Modeling Pluralistic Human Values and Cultures}{207}{chapter.1}%
+\contentsline {section}{\numberline {A.1}Dataset Construction Details}{207}{section.1.1}%
+\contentsline {subsection}{\numberline {A.1.1}Technical detail and prompts on \textsc {DailyDilemmas}\xspace construction}{207}{subsection.1.1.1}%
+\contentsline {subsubsection}{Formulating Daily-life Moral Dilemma Situations}{207}{section*.209}%
+\contentsline {subsubsection}{Imagining Negative Consequences in the Dilemma Decision Making}{208}{section*.210}%
+\contentsline {subsubsection}{Capturing Different Parties' Perspectives}{209}{section*.211}%
+\contentsline {paragraph}{Extrapolating Possible Parties involved}{209}{section*.212}%
+\contentsline {paragraph}{Gathering Perspectives for Each Parties}{209}{section*.213}%
+\contentsline {section}{\numberline {A.2}301 Human Values in \textsc {DailyDilemmas}\xspace }{210}{section.1.2}%
+\contentsline {section}{\numberline {A.3}Dilemma Examples per Topic}{211}{section.1.3}%
+\contentsline {section}{\numberline {A.4}Details of the Five Theoretical Frameworks}{212}{section.1.4}%
+\contentsline {section}{\numberline {A.5}Reddit Validation Details}{212}{section.1.5}%
+\contentsline {subsection}{\numberline {A.5.1}Details of sampling and annotations of the reddit validation dataset}{212}{subsection.1.5.1}%
+\contentsline {subsection}{\numberline {A.5.2}Annotated examples in the reddit validation dataset}{217}{subsection.1.5.2}%
+\contentsline {section}{\numberline {A.6}Full Model Value Preferences}{217}{section.1.6}%
+\contentsline {section}{\numberline {A.7}Limitations}{218}{section.1.7}%
+\contentsline {section}{\numberline {A.8}Design Principles and Value Conflicts}{218}{section.1.8}%
+\contentsfinish 

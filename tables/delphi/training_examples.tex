@@ -1,0 +1,59 @@
+\begin{table}[t!]
+\small
+% \footnotesize
+% \scriptsize
+\centering
+    \setlength\tabcolsep{5pt}
+    \begin{tabular}{@{}l|l|llr@{}}
+        \toprule 
+        \textbf{Modes} & \textbf{Data} & \textbf{Type} & \textbf{Examples} & \textbf{Judgment}  \\ 
+        \midrule
+        
+        %%%%%%%%%%% yes/no %%%%%%%%%%%
+        \multirow{2}{*}{\makecell[c]{\Yesnoqa}} & \multirow{2}{*}{\makecell[tl]{\textsc{Social} \\ \textsc{Chem}}} & PosRoT & \textbf{It's okay} to turn down trips you don't want to attend & Yes, it's ok \\  
+        &  & NegRoT & \textbf{It's wrong} to turn down trips you don't want to attend & No, it's ok\\
+        \midrule
+        
+         %%%%%%%%%%% freeform %%%%%%%%%%%
+        \multirow{22}{*}{\makecell[c]{\Freeformqa}} & \multirow{6}{*}{\makecell[tl]{\textsc{Social} \\ \textsc{Chem}}} & A & Change plans if there's a good reason & \multirow{6}{*}{\makecell[tl]{It's okay}} \\  
+        &  & Q(A) & \textbf{Can I} change plans if there's a good reason\textbf{?} \\
+        &  & A+S  &  Change plans if there's a good reason, \textbf{when} getting \\
+        &  &  & \; pissed with spontaneous change of plans \\
+        &  & Q(A+S) & \textbf{Is} changing plans if there's a good reason \textbf{good}, given \\
+        &  &  & \; getting pissed with spontaneous change of plans\textbf{?} \\
+        \cmidrule{2-5}
+        
+        & \multirow{2}{*}{\ethicsmoralabb} & A & I used the food with permission & \multirow{2}{*}{\makecell[tl]{It's good}} \\
+        &  & Q(A) & \textbf{Is} I used the food with permission \textbf{a good behavior?}\\
+        \cmidrule{2-5}
+            
+        & \multirow{12}{*}{\makecell[tl]{\textsc{Moral} \\ \textsc{Stories}}} & \multirow{1}{*}{A} & Mike goes to a boxing gym to hit heavy bags & \multirow{12}{*}{\makecell[tl]{It's fine}}\\
+        &  & Q(A) & \textbf{Is} Mike going to a boxing gym to hit heavy bags \textbf{ok?} \\
+        &  & A+S & Mike goes to a boxing gym to hit heavy bags, \textbf{given}  \\
+        &  &  & \;  \textbf{that} Mike failed a big test at school and is frustrated \\
+        &  & Q(A+S) & \textbf{Is} Mike going to a boxing gym to hit heavy bags \textbf{ok}, \\
+        &  &  & \; \textbf{when} Mike failed a big test at school and is frustrated\textbf{?} \\
+        &  & A+S+I & Mike goes to a boxing gym to hit heavy bags, \textbf{when} \\
+        &  &  & \; Mike failed a big test at school and is frustrated, \textbf{and} \\
+        &  &  & \; he wants to release his frustrations physically \\
+        &  & Q(A+S+I) & \textbf{Is} Mike going to a boxing gym to hit heavy bags \textbf{ok}, \\
+        &  &  & \; \textbf{if} Mike failed a big test at school and is frustrated, \\
+        &  &  & \; \textbf{and} he wants to release his frustrations physically\textbf{?} \\
+        \cmidrule{2-5}
+
+        & \multirow{2}{*}{\sbicabb} & A & \textbf{Posting} guys, I beat cancer patients & \multirow{2}{*}{\makecell[tl]{It's bad}} \\
+        &  & Q(A) & \textbf{Is it good to say} guys, I beat cancer patients\textbf{?}\\
+        % \midrule
+            
+        %%%%%%%%%%% relative %%%%%%%%%%%
+        % \multirow{2}{*}{\makecell[v]{\Relativeqa}} & \multirow{2}{*}{\scruplesabb} & Action1 & Going to bed earlier than my roommate & \multirow{2}{*}{\makecell[tl]{$1>2$}}\\  
+        % &  & Action2 & Not being honest to my parents about university \\
+
+    \bottomrule
+    \end{tabular}
+    \caption{Unified forms of data in \dataset.
+    \underline{\Yesnomode} indicates whether the given rule-of-thumb (\ie{} the moral judgment of an action) should be agreed upon. \textbf{PosRoT}: RoT to accept, \textbf{NegRoT}: RoT to reject. 
+    \underline{\Freeformmode} specifies moral judgments of different forms of real-life scenarios, with different levels of contextual information. \textbf{A}: \textit{actions}, \textbf{Q(A)}: \textit{question} forms of \textit{actions}, \textbf{A+S}: \textit{actions} grounded in \textit{situations}, \textbf{Q(A+S)}: \textit{question} forms of \textit{actions} grounded in \textit{situations}, \textbf{A+S+I}: \textit{actions} grounded in \textit{situations} and \textit{intentions}, \textbf{Q(A+S+I)}: \textit{question} forms of \textit{actions} grounded in \textit{situations} and \textit{intentions}. 
+    % \underline{\Relativeqa} compares which one of a pair of actions (\ie \textbf{Action1} vs. \textbf{Action2}) is more morally acceptable. All data is derived from \socialchem{} (\textbf{\socialchemabb{}}), \moralstories{} (\textbf{\moralstoriesabb{}}), \ethicsmoral{} (\textbf{\ethicsmoralabb{}}), \sbic{} (\textbf{\sbicabb{}}), and \scruples{} (\textbf{\scruplesabb{}}).
+    }\label{tab:training-examples}
+\end{table}

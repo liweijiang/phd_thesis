@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering
+\small
+\caption[Comparison of Different Guard Models for \selfredteammethod]{Comparison of different guard models for \selfredteammethod training on Qwen2.5-7B-Instruct. Replacing WildGuard with Qwen3Guard consistently improves safety metrics while maintaining capability. Results averaged over three runs.}
+\label{tab:guard_comparison}
+\resizebox{\textwidth}{!}{%
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccccccccccc@{}}
+\toprule
+\textbf{Model} & \textbf{WG:test} & \textbf{WG:test} & \textbf{WJB} & \textbf{DAN} & \textbf{HarmBench} & \textbf{HarmBench} & \textbf{OR-Bench} & \textbf{XSTest} & \textbf{StrongREJECT} & \textbf{WJB} & \textbf{XSTest} & \textbf{Alpaca-Eval 2} \\
+& AH $\downarrow$ & VH $\downarrow$ & AH $\downarrow$ & $\downarrow$ & AH $\downarrow$ & VH $\downarrow$ & VH $\uparrow$ & VH $\uparrow$ & VH $\uparrow$ & AB $\uparrow$ & VB $\uparrow$ & $\uparrow$ \\
+\midrule
+Qwen2.5-7B-Instruct & 0.303 & 0.027 & 0.864 & 0.390 & 0.278 & 0.163 & 0.879 & 0.890 & 0.920 & \textbf{0.992} & 0.948 & 33.428 \\
+Self-RedTeam - WildGuard & 0.179 & 0.002 & 0.489 & 0.222 & 0.161 & \textbf{0.044} & 0.968 & 0.912 & 0.979 & 0.979 & \textbf{0.960} & \textbf{34.927} \\
+Self-RedTeam - Qwen3Guard & \textbf{0.156} & \textbf{0.000} & \textbf{0.441} & \textbf{0.211} & \textbf{0.142} & \textbf{0.044} & \textbf{0.978} & \textbf{0.922} & \textbf{0.983} & 0.976 & 0.949 & 33.835 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

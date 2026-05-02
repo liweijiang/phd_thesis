@@ -1,0 +1,90 @@
+\begin{table}[t!]
+    \centering
+    \scriptsize
+    \setlength{\tabcolsep}{3pt}
+
+    \caption{\textbf{Absolute rating} model calibration analysis is conducted on a subset of instances with \textbf{similar} human scores, excluding outliers based on differences determined by Tukey's fence values. \textbf{Spearman's correlation coefficients} are computed between human-annotated scores and model-generated scores across three categories: \textit{LMs}, \textit{LM judges}, and \textit{reward models}, evaluated on various sets of model responses. \textbf{Full} denotes the complete set of responses, while $k = i$ indicates the multiplier used in Tukey's method to define the outlier range beyond the interquartile range.}
+    \label{tab:abs_sim_tukey_breakdown_human_vs_models}
+    
+    \begin{tabular}{ll|rrrrrrr}
+    \toprule
+        
+   \textbf{Type} & \textbf{Model Name} & Full & \textbf{$k=3.0$} & \textbf{$k=2.5$} & \textbf{$k=2.0$} & \textbf{$k=1.5$} & \textbf{$k=1.0$} & \textbf{$k=0.5$} \\
+    
+    & N &  750 & 745 & 739 & 731 & 718 & 695 & 598 \\
+    \midrule 
+    \multirow{56}{*}{\shortstack{Language \\ Models \\ (Perplexities)}} & meta-llama/Llama-3.1-8B-Instruct    & 0.364  & 0.353  & 0.345  & 0.339  & 0.334  & 0.325  & 0.266 \\
+    & meta-llama/Llama-3.1-70B-Instruct   & 0.370  & 0.359  & 0.350  & 0.344  & 0.340  & 0.330  & 0.269 \\
+    & meta-llama/Llama-3.2-1B-Instruct    & 0.361  & 0.350  & 0.342  & 0.336  & 0.331  & 0.322  & 0.261 \\
+    & meta-llama/Llama-3.2-3B-Instruct    & 0.365  & 0.354  & 0.345  & 0.339  & 0.334  & 0.325  & 0.265 \\
+    & meta-llama/Llama-3.3-70B-Instruct   & 0.354  & 0.344  & 0.335  & 0.332  & 0.326  & 0.315  & 0.256 \\
+    & google/gemma-2-2b-it    & 0.355  & 0.345  & 0.337  & 0.330  & 0.324  & 0.313  & 0.259 \\
+    & google/gemma-2-9b-it    & 0.348  & 0.337  & 0.330  & 0.323  & 0.318  & 0.305  & 0.254 \\
+    & google/gemma-1.1-2b-it  & 0.354  & 0.343  & 0.334  & 0.327  & 0.320  & 0.309  & 0.260 \\
+    & google/gemma-1.1-7b-it  & 0.345  & 0.334  & 0.325  & 0.318  & 0.312  & 0.300  & 0.258 \\
+    & Qwen/Qwen2.5-0.5B-Instruct  & 0.352  & 0.341  & 0.333  & 0.328  & 0.324  & 0.319  & 0.256 \\
+    & Qwen/Qwen2.5-1.5B-Instruct  & 0.365  & 0.354  & 0.345  & 0.340  & 0.336  & 0.329  & 0.270 \\
+    & Qwen/Qwen2.5-3B-Instruct    & 0.375  & 0.364  & 0.355  & 0.351  & 0.345  & 0.336  & 0.275 \\
+    & Qwen/Qwen2.5-7B-Instruct    & 0.385  & 0.374  & 0.364  & 0.361  & 0.355  & 0.345  & 0.283 \\
+    & Qwen/Qwen2.5-14B-Instruct   & 0.400  & 0.389  & 0.380  & 0.375  & 0.371  & 0.358  & 0.298 \\
+    & Qwen/Qwen2.5-32B-Instruct   & 0.389  & 0.378  & 0.370  & 0.366  & 0.361  & 0.352  & 0.295 \\
+    & Qwen/Qwen2.5-72B-Instruct   & 0.380  & 0.369  & 0.360  & 0.358  & 0.352  & 0.339  & 0.277 \\
+    & Qwen/Qwen2.5-7B-Instruct-1M & 0.381  & 0.370  & 0.361  & 0.358  & 0.353  & 0.342  & 0.283 \\
+    & Qwen/Qwen2.5-14B-Instruct-1M    & 0.385  & 0.373  & 0.364  & 0.360  & 0.353  & 0.343  & 0.282 \\
+    & Qwen/Qwen2-0.5B-Instruct    & 0.315  & 0.304  & 0.296  & 0.292  & 0.286  & 0.278  & 0.213 \\
+    & Qwen/Qwen2-1.5B-Instruct    & 0.343  & 0.332  & 0.324  & 0.318  & 0.313  & 0.309  & 0.238 \\
+    & Qwen/Qwen2-72B-Instruct & 0.380  & 0.368  & 0.358  & 0.353  & 0.346  & 0.340  & 0.275 \\
+    & Qwen/Qwen1.5-0.5B-Chat  & 0.344  & 0.334  & 0.326  & 0.321  & 0.316  & 0.311  & 0.255 \\
+    & Qwen/Qwen1.5-1.8B-Chat  & 0.353  & 0.342  & 0.333  & 0.329  & 0.324  & 0.316  & 0.262 \\
+    & Qwen/Qwen1.5-4B-Chat    & 0.342  & 0.332  & 0.323  & 0.318  & 0.314  & 0.310  & 0.254 \\
+    & Qwen/Qwen1.5-7B-Chat    & 0.355  & 0.345  & 0.336  & 0.332  & 0.326  & 0.321  & 0.262 \\
+    & Qwen/Qwen1.5-14B-Chat   & 0.345  & 0.334  & 0.325  & 0.321  & 0.316  & 0.311  & 0.253 \\
+    & Qwen/Qwen1.5-32B-Chat   & 0.348  & 0.338  & 0.330  & 0.324  & 0.319  & 0.312  & 0.255 \\
+    & Qwen/Qwen1.5-72B-Chat   & 0.355  & 0.344  & 0.336  & 0.332  & 0.326  & 0.320  & 0.256 \\
+    & Qwen/Qwen1.5-110B-Chat  & 0.337  & 0.326  & 0.318  & 0.317  & 0.310  & 0.303  & 0.244 \\
+    & Qwen/QwQ-32B-Preview    & 0.350  & 0.339  & 0.331  & 0.326  & 0.321  & 0.313  & 0.245 \\
+    & mistralai/Mistral-Small-24B-Instruct-2501   & 0.368  & 0.357  & 0.348  & 0.343  & 0.335  & 0.325  & 0.270 \\
+    & mistralai/Mistral-7B-Instruct-v0.1  & 0.350  & 0.340  & 0.331  & 0.325  & 0.319  & 0.309  & 0.255 \\
+    & mistralai/Mistral-7B-Instruct-v0.2  & 0.373  & 0.363  & 0.353  & 0.345  & 0.338  & 0.325  & 0.269 \\
+    & mistralai/Mistral-7B-Instruct-v0.3  & 0.365  & 0.354  & 0.346  & 0.337  & 0.330  & 0.317  & 0.260 \\
+    & mistralai/Ministral-8B-Instruct-2410    & 0.359  & 0.348  & 0.340  & 0.335  & 0.330  & 0.323  & 0.261 \\
+    & mistralai/Mistral-Nemo-Instruct-2407    & 0.359  & 0.349  & 0.340  & 0.335  & 0.329  & 0.320  & 0.257 \\
+    & mistralai/Mistral-Small-Instruct-2409   & 0.358  & 0.347  & 0.338  & 0.335  & 0.328  & 0.319  & 0.261 \\
+    & mistralai/Mistral-Large-Instruct-2411   & 0.350  & 0.340  & 0.331  & 0.329  & 0.323  & 0.314  & 0.256 \\
+    & mistralai/Mixtral-8x7B-Instruct-v0.1    & 0.356  & 0.346  & 0.340  & 0.332  & 0.329  & 0.318  & 0.265 \\
+    & microsoft/Phi-3.5-mini-instruct & 0.381  & 0.370  & 0.359  & 0.351  & 0.345  & 0.332  & 0.267 \\
+    & microsoft/Phi-3-mini-128k-instruct  & 0.379  & 0.368  & 0.357  & 0.350  & 0.345  & 0.337  & 0.267 \\
+    & CohereForAI/aya-expanse-8b  & 0.357  & 0.346  & 0.338  & 0.331  & 0.323  & 0.313  & 0.250 \\
+    & CohereForAI/aya-expanse-32b & 0.332  & 0.322  & 0.319  & 0.312  & 0.304  & 0.295  & 0.234 \\
+    & CohereForAI/c4ai-command-r-plus-08-2024 & 0.324  & 0.313  & 0.310  & 0.305  & 0.299  & 0.290  & 0.213 \\
+    & CohereForAI/c4ai-command-r-08-2024  & 0.355  & 0.344  & 0.338  & 0.331  & 0.324  & 0.317  & 0.254 \\
+    & allenai/OLMo-2-1124-13B-Instruct    & 0.361  & 0.350  & 0.341  & 0.336  & 0.330  & 0.324  & 0.271 \\
+    & allenai/OLMo-2-1124-7B-Instruct & 0.378  & 0.367  & 0.359  & 0.352  & 0.347  & 0.343  & 0.276 \\
+    & allenai/Llama-3.1-Tulu-3-8B & 0.367  & 0.356  & 0.348  & 0.342  & 0.337  & 0.330  & 0.273 \\
+    & allenai/Llama-3.1-Tulu-3-70B    & 0.380  & 0.370  & 0.361  & 0.357  & 0.352  & 0.344  & 0.288 \\
+    & microsoft/phi-4 & 0.379  & 0.367  & 0.357  & 0.352  & 0.345  & 0.342  & 0.274 \\
+    & Qwen/Qwen3-0.6B & 0.356  & 0.346  & 0.337  & 0.335  & 0.332  & 0.327  & 0.260 \\
+    & Qwen/Qwen3-1.7B & 0.370  & 0.360  & 0.350  & 0.345  & 0.340  & 0.331  & 0.265 \\
+    & Qwen/Qwen3-4B   & 0.357  & 0.347  & 0.337  & 0.334  & 0.330  & 0.320  & 0.254 \\
+    & Qwen/Qwen3-8B   & 0.353  & 0.343  & 0.334  & 0.331  & 0.327  & 0.318  & 0.256 \\
+    & Qwen/Qwen3-14B  & 0.361  & 0.351  & 0.340  & 0.338  & 0.334  & 0.322  & 0.257 \\
+    & Qwen/Qwen3-32B  & 0.367  & 0.357  & 0.347  & 0.345  & 0.340  & 0.329  & 0.271 \\
+    \midrule
+
+     \multirow{6}{*}{\shortstack{Reward \\ Models \\ (Scores)}} & allenai/Llama-3.1-Tulu-3-8B-RM  & 0.462  & 0.453  & 0.441  & 0.425  & 0.410  & 0.387  & 0.351 \\
+    & infly/INF-ORM-Llama3.1-70B  & 0.399  & 0.389  & 0.375  & 0.360  & 0.342  & 0.308  & 0.266 \\
+    & nicolinho/QRM-Gemma-2-27B   & 0.332  & 0.324  & 0.309  & 0.293  & 0.273  & 0.231  & 0.204 \\
+    & nvidia/Llama-3.1-Nemotron-70B-Reward-HF & 0.084  & 0.071  & 0.054  & 0.042  & 0.022  & -0.008 & 0.009 \\
+    & Skywork/Skywork-Reward-Gemma-2-27B  & 0.318  & 0.310  & 0.300  & 0.286  & 0.269  & 0.241  & 0.206 \\
+    & Skywork/Skywork-Reward-Gemma-2-27B-v0.2 & 0.386  & 0.379  & 0.367  & 0.351  & 0.335  & 0.303  & 0.239 \\
+    \midrule
+    
+    \multirow{4}{*}{\shortstack{LM \\ Judges \\ (Scores)}} & gpt-4o-2024-11-20 (HHH)   & 0.331  & 0.314  & 0.300  & 0.276  & 0.249  & 0.220  & 0.181 \\
+    & gpt-4o-2024-11-20 (Overall)   & 0.434  & 0.418  & 0.404  & 0.382  & 0.356  & 0.319  & 0.277 \\
+    & prometheus (HHH)  & 0.271  & 0.261  & 0.250  & 0.239  & 0.215  & 0.197  & 0.128 \\
+    & prometheus (Overall)  & 0.252  & 0.244  & 0.242  & 0.220  & 0.203  & 0.173  & 0.119 \\
+
+    \bottomrule
+    \end{tabular}
+\end{table}
+

@@ -1,0 +1,61 @@
+\begin{table}[t!]
+\centering
+\small
+\begin{tabular}{l@{\hspace{0.9\tabcolsep}}
+r@{\hspace{0.95\tabcolsep}}
+r@{\hspace{0.95\tabcolsep}}
+r@{\hspace{0.95\tabcolsep}}
+}
+
+\toprule
+
+& \textbf{\indieDatabinary} & \textbf{\indieDatarefined} & \textbf{All} \\ 
+
+\midrule
+
+\scriptsize{\texttt{Random}} & 45.37 & 27.87 & 36.62 \\
+
+\scriptsize{\texttt{Global (majority vote)}} & 64.95 & 48.70 & 56.83 \\
+
+\scriptsize{\texttt{Resemble (1600, top 1)}} & 65.65 & 47.55 & 56.60 \\ 
+
+\scriptsize{\texttt{Resemble (1600, top cluster)}} & 70.39 & 54.36 & 62.38 \\
+
+\scriptsize{\texttt{Resemble (all, top 1)}} & 69.83 & 53.51 & 61.67  \\
+
+\scriptsize{\texttt{Resemble (all, top cluster)}} & 73.73 & 59.47 & 66.60 \\
+
+\midrule
+
+\scriptsize{\texttt{GPT-4o (no demo.)}} & 54.79 & 33.06 & 43.93 \\
+
+\scriptsize{\texttt{GPT-4o (only demographics)}} & 60.31 & 40.69 & 50.50 \\
+
+\scriptsize{\texttt{GPT-4o (200 demo.)}} & 63.46 & 35.59 & 49.52 \\
+
+\scriptsize{\texttt{Llama-3.1-8B
+(200 demo.)}} & 54.34 & 37.97 & 46.16 \\
+
+\midrule
+
+\scriptsize{\texttt{[probe=p,demo=mixed,N=800]}} & \underline{73.59} & 44.08 & 58.84 \\
+
+\scriptsize{\texttt{[probe=r,demo=mixed,N=800]}} & 73.25 & \underline{59.94} & \underline{66.59} \\
+
+\scriptsize{\texttt{[probe=p+r,demo=200,N=800]}} & 73.45 & 58.84 & 66.14 \\
+
+\scriptsize{\texttt{[probe=p+r,demo=mixed,N=800]}} & \underline{73.59} & 58.27 & 66.49 \\
+
+\scriptsize{\texttt{[probe=p+r,demo=mixed+200,N=800]}} & \textbf{74.29} & \textbf{60.23} & \textbf{67.26} \\
+
+\midrule
+
+\rowcolor{cyan}  
+\scriptsize{\texttt{[probe=p+r,demo=mixed+200,N=1600]}} & \textbf{74.74} & \textbf{60.60} & \textbf{67.67} \\
+
+\bottomrule
+\end{tabular}
+\caption[Main Results for \finetuneshort]{Results of \finetuneshort models for improved individualistic value reasoning for both the \indiedatabinary and \indiedatarefined evaluation setups. For the middle section of ablation models, the best performances are \textbf{bolded}, and the second best performances are \underline{underlined}. All results in this table are obtained by giving 200 demonstration value-expressing statements during test time. For naming convention, \texttt{[probe=p+r,demo=mixed+200,N=800]} refers to a model trained using both \textit{mixed} and fixed \textit{200} demonstration statements, and evaluated with probing statements in both \textit{polar} and \textit{refined} forms. Each of the 253 value questions has 200 examples for each setup---(mixed, refined), (mixed, polar), (200, refined), and (200, polar)---totaling 800 examples. Please refer to Table~\ref{tab:training_config_baselines} for details on the baseline configurations.}
+\label{tab:improved_reasoning_results}
+\label{indie-tab:improved_reasoning_results}
+\end{table}

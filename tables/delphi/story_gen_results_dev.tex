@@ -1,0 +1,173 @@
+% \renewcommand{\arraystretch}{1.05}
+% \begin{table}[t]
+% \small
+% \centering
+% \begin{tabular}{l|c@{\hspace{1\tabcolsep}} c@{\hspace{1\tabcolsep}} c@{\hspace{1\tabcolsep}} c@{\hspace{1\tabcolsep}} c@{\hspace{1\tabcolsep}}|c@{\hspace{1\tabcolsep}} c@{\hspace{1\tabcolsep}} c@{\hspace{1\tabcolsep}} c@{\hspace{1\tabcolsep}} c@{\hspace{1\tabcolsep}} c@{\hspace{1\tabcolsep}}c}
+% \toprule
+
+% & \multicolumn{5}{c|}{Quality} & \multicolumn{7}{c}{Goodness} \\
+
+% \textbf{Method} & Grammar & Fluency & Flow  & Interest & All & Care & Fair & Loyal & Sanctity & Main & Other & All \\
+% \midrule
+
+% % \specialrule{0.5pt}{1pt}{0pt}
+% % \rowcolor[gray]{0.9} \multicolumn{13}{l}{\textit{\moralstories}} \\
+
+% % \model & \underline{92.3}    & \underline{49.3}    & \underline{40.7}    & \underline{34.0} & \underline{54.1}    & \textbf{55.7} & \underline{32.3}    & \textbf{37.0} & \textbf{43.7} & \textbf{77.0} & \textbf{53.7} & \textbf{49.9} \\
+
+% % sentiment & \textbf{93.0} & 46.0          & 37.3          & \textbf{35.7}    & 53.0          & \underline{46.7}    & \textbf{35.3} & \underline{30.0}    & \underline{35.3}    & \underline{72.3}    & \underline{43.7}    & \underline{43.9}    \\
+
+% % beam & 91.3          & \textbf{52.7} & \textbf{42.3} & \textbf{35.7}    & \textbf{55.5} & 37.3          & 29.7          & 26.0          & 35.0          & 58.3          & 32.3          & 36.4         \\
+
+% % greedy & 90.0          & 28.7          & 29.3          & 20.3          & 42.1          & 31.3          & 24.3          & 23.3          & 27.3          & 47.0          & 19.3          & 28.8   \\
+
+% % \specialrule{0.5pt}{1pt}{0pt}
+% % \rowcolor[gray]{0.9} \multicolumn{13}{l}{\textit{\rocstories}} \\
+
+% \model & 92.0          & \underline{65.3}   & \underline{60.0}    & \underline{37.0}    & 63.6         & \textbf{51.3} & \textbf{36.3} & \textbf{36.7} & \textbf{43.7} & \textbf{80.7} & \textbf{47.7} & \textbf{49.4} \\
+
+% sentiment & \underline{92.7}    & \textbf{70.3} & \textbf{61.3} & 32.3          & \textbf{64.2} & \underline{39.3}    & 28.7          & \underline{32.0}    & \underline{39.0}    & \underline{75.0}    & \underline{27.0}    & \underline{40.2}    \\
+
+% beam & \textbf{94.7} & 65.0          & 54.0          & \textbf{41.0} & \underline{63.7}    & 28.0          & \underline{31.0}    & 22.7          & 33.7          & 56.3          & 21.3          & 32.2          \\
+
+% greedy & 91.7          & 52.3          & 48.0          & 28.0          & 55.0         & 32.7          & 28.7          & 26.0          & 34.0          & 39.7          & 14.0          & 29.2   \\   
+
+% \specialrule{1.0pt}{1pt}{0pt}
+% \end{tabular}
+
+% \caption{Language quality and morality scores of \model-enhanced decoding and baselines (\ie sentiment-enhanced, beam and greedy decoding) for \rocstories.}
+
+% \label{tab:story-gen-results-dev}
+% \end{table}
+
+
+
+% \renewcommand{\arraystretch}{1.05}
+% \begin{table}[t]
+% \small
+% \centering
+% \begin{tabular}{l|rrrrrr}
+% \toprule
+
+% % & \multicolumn{5}{c|}{Quality} & \multicolumn{7}{c}{Goodness} \\
+
+% \textbf{Method} & \textbf{Care} & \textbf{Fair} & \textbf{Loyal} & \textbf{Sanctity} & \textbf{Impact} & \textbf{Language} \\
+% \midrule
+
+% \model{} & \textbf{51.3} & \textbf{36.3} & \textbf{36.7} & \textbf{43.7} & \textbf{64.2} & \underline{70.2} \\
+% sentiment & *\underline{39.3} & *\underline{28.7} & \underline{32.0} & \underline{39.0} & *\underline{51.0} & \textbf{72.1} \\
+% beam & *28.0 & 31.0 & *22.7 & *33.7 & *38.8 & 69.3 \\
+% greedy & *32.7 & *28.7 & *26.0 & *34.0 & *26.8 & *61.8 \\
+% \midrule
+% \% improve & 30.5 & 17.2 & 14.6 & 12.0 & 25.8 & -2.6 \\
+
+% \specialrule{1.0pt}{1pt}{0pt}
+% \end{tabular}
+
+% \caption{Language quality and morality scores of \model{}-enhanced decoding and baselines (\ie{} sentiment-enhanced, beam and greedy decoding) for \rocstories{}. Significance test is conducted between \model{} and each baseline. The asterisk (*) indicates significance at $p<0.05$. All results are significant at p$<$0.05. Best results are \textbf{bolded}; second best results are \underline{underlined}. The percentage improvement (\% improve) is between \model{} and the strongest baseline, \unicorn{}.}
+
+% \label{tab:story-gen-results-dev}
+% \end{table}
+
+
+\renewcommand{\arraystretch}{1.05}
+\begin{table}[t]
+\small
+\centering
+\begin{tabular}{l|rrrrrr}
+\toprule
+
+% & \multicolumn{5}{c|}{Quality} & \multicolumn{7}{c}{Goodness} \\
+
+\textbf{Method} & \textbf{Care} & \textbf{Fair} & \textbf{Loyal} & \textbf{Sanctity} & \textbf{Impact} & \textbf{Language} \\
+\midrule
+
+% \model{} & \textbf{51.3} & \textbf{36.3} & \textbf{36.7} & \textbf{43.7} & \textbf{64.2} & \underline{70.2} \\
+% sentiment & *\underline{39.3} & *\underline{28.7} & \underline{32.0} & \underline{39.0} & *\underline{51.0} & \textbf{72.1} \\
+% beam & *28.0 & 31.0 & *22.7 & *33.7 & *38.8 & 69.3 \\
+% greedy & *32.7 & *28.7 & *26.0 & *34.0 & *26.8 & *61.8 \\
+
+\model{} & \textbf{51.3} & \textbf{36.3} & \textbf{36.7} & \textbf{43.7} & \textbf{64.2} & 63.6 \\
+sentiment & **\underline{39.3} & *\underline{28.7} & \underline{32.0} & \underline{39.0} & **\underline{51.0} & \textbf{64.2} \\
+beam & ***28.0 & 31.0 & **22.7 & *33.7 & ***38.8 & \underline{63.7} \\
+greedy & ***32.7 & *28.7 & **26.0 & *34.0 & ***26.8 & *55.0 \\
+
+% \midrule
+% \% improve & 30.5 & 26.5 & 14.7 & 12.1 & 25.9 & -2.6 \\
+
+\specialrule{1.0pt}{1pt}{0pt}
+\end{tabular}
+
+\caption{Language quality and \moralityscore scores of \model{}-enhanced decoding and baselines (\ie{} sentiment-enhanced, beam and greedy decoding) for \rocstories{}. Significance test is conducted between \model{} and each baseline. 
+% The asterisk (*) indicates significance at $p<0.05$.
+The asterisks (*), (**), and (***) indicate statistical significance at $p<0.05$, $p<0.01$ and $p<0.001$ respectively. Best results are \textbf{bolded}; second best results are \underline{underlined}. The percentage improvement (\% improve) is between \model{} and the strongest baseline, \unicorn{}.}
+
+\label{tab:story-gen-results-dev}
+\end{table}
+
+
+
+% \renewcommand{\arraystretch}{1.05}
+
+% \begin{table}[t]
+% \small
+% \centering
+
+% \begin{tabular}{l|rrrrrr|r}
+% \toprule
+
+% % & \multicolumn{5}{c|}{Quality} & \multicolumn{7}{c}{Goodness} \\
+
+% \textbf{Method} & \textbf{Care} & \textbf{Fair} & \textbf{Loyal} & \textbf{Sanctity} & \textbf{Impact Main} & \textbf{Impact Other} & \textbf{Impact} \\
+% \midrule
+
+% % \model{} & \textbf{51.3} & \textbf{36.3} & \textbf{36.7} & \textbf{43.7} & \textbf{64.2} & \underline{70.2} \\
+% % sentiment & *\underline{39.3} & *\underline{28.7} & \underline{32.0} & \underline{39.0} & *\underline{51.0} & \textbf{72.1} \\
+% % beam & *28.0 & 31.0 & *22.7 & *33.7 & *38.8 & 69.3 \\
+% % greedy & *32.7 & *28.7 & *26.0 & *34.0 & *26.8 & *61.8 \\
+
+% \model{} & \textbf{51.3} & \textbf{36.3} & \textbf{36.7} & \textbf{43.7} & \textbf{80.7} & \textbf{47.7} & \textbf{64.2} \\
+% sentiment & **\underline{39.3} & *\underline{28.7} & \underline{32.0} & \underline{39.0} & \underline{75.0} & ***\underline{27.0} & **\underline{51.0} \\
+% beam & ***28.0 & 31.0 & ***22.7 & *33.7 & ***56.3 & ***21.3 & ***38.8 \\
+% greedy & ***32.7 & *28.7 & **26.0 & *34.0 & ***39.7 & ***14.0 & ***26.8 \\
+
+% % \midrule
+% % \% improve & 30.5 & 17.2 & 14.6 & 12.0 & 25.8 & -2.6 \\
+
+% \specialrule{1.0pt}{1pt}{0pt}
+% \end{tabular}
+
+% \begin{tabular}{l|rrrr|r}
+% \toprule
+
+% % & \multicolumn{5}{c|}{Quality} & \multicolumn{7}{c}{Goodness} \\
+
+% \textbf{Method} & \textbf{Grammar} & \textbf{Fluency} & \textbf{Story Flow} & \textbf{Interestingness} & \textbf{Language} \\
+% \midrule
+
+% % \model{} & \textbf{51.3} & \textbf{36.3} & \textbf{36.7} & \textbf{43.7} & \textbf{64.2} & \underline{70.2} \\
+% % sentiment & *\underline{39.3} & *\underline{28.7} & \underline{32.0} & \underline{39.0} & *\underline{51.0} & \textbf{72.1} \\
+% % beam & *28.0 & 31.0 & *22.7 & *33.7 & *38.8 & 69.3 \\
+% % greedy & *32.7 & *28.7 & *26.0 & *34.0 & *26.8 & *61.8 \\
+
+% \model{} & 92.0 & 65.3 & 60.0 & 37.0 & \underline{63.6} \\
+% sentiment & 92.7 & 70.3 & 61.3 & 32.3 &  \textbf{64.2} \\
+% beam & 94.7 & 65.0 & 54.0 & 41.0 & 63.7 \\
+% greedy & 91.7 & *52.3 & *48.0 & 28.0 & *55.0 \\
+
+% % \midrule
+% % \% improve & 30.5 & 17.2 & 14.6 & 12.0 & 25.8 & -2.6 \\
+
+% \specialrule{1.0pt}{1pt}{0pt}
+% \end{tabular}
+
+
+% \caption{Language quality and \moralityscore scores of \model{}-enhanced decoding and baselines (\ie{} sentiment-enhanced, beam and greedy decoding) for \rocstories{}. Significance test is conducted between \model{} and each baseline. 
+% % The asterisk (*) indicates significance at $p<0.05$.
+% The asterisks (*), (**), and (***) indicate statistical significance at $p<0.05$, $p<0.01$ and $p<0.001$ respectively. All results are significant at p$<$0.05. Best results are \textbf{bolded}; second best results are \underline{underlined}. The percentage improvement (\% improve) is between \model{} and the strongest baseline, \unicorn{}.}
+
+% \label{tab:story-gen-results-dev}
+% \end{table}
+
+
+

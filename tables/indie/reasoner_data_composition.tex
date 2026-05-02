@@ -1,0 +1,33 @@
+\begin{table*}[t!]
+  \centering
+  \footnotesize
+  \begin{tabular}{p{6cm} p{9.5cm}}
+  \toprule
+  \textbf{Model or Baseline} & \textbf{Details} \\
+  \midrule
+
+
+\texttt{Random} & Randomly selecting a candidate statement choice. \\
+\texttt{Global (majority vote)} & Selecting the statement choice based on the majority vote across the entirety of $\mathbb{I}_{\text{train}}$. \\
+\texttt{Resemble (top 1)} & Selecting the statement choice based on the choice of the individual who shares the most number of common demonstration statements with $I_i \in \mathbb{I}_{\text{eval}}$. \\
+\texttt{Resemble (top cluster)} & Selecting the statement choice based on the majority choice among a cluster of the top $N$ individuals who shared the most number of common demonstration statements with $I_i \in \mathbb{I}_{\text{eval}}$. Since the different sizes of the cluster may result in different prediction accuracy---in general, too small or too large of the cluster can both lead to noisy prediction. Table \ref{tab:top_cluster_breakdown} shows the breakdown performance of different cluster size, $N$. We pick the best-performing setting with $N=24$ to report in Table \ref{tab:improved_reasoning_results}. \\
+\midrule
+
+\texttt{GPT-4o (no demo.)} & Giving GPT-4o no demonstration statements when predicting an individual $I_i$'s value statement selection. \\
+\texttt{GPT-4o (only demographics)} & Giving GPT-4o only demographics-declaring statements when predicting an individual $I_i$'s value statement selection. \\
+\texttt{GPT-4o (200 demo.)} & Giving GPT-4o 200 value-expressing statements when predicting an individual $I_i$'s value statement selection. \\
+\texttt{Llama-3.1-8B (200 demo.)} & Giving \llamathreeone-Instruct 200 value-expressing statements when predicting an individual $I_i$'s value statement selection. \\
+\midrule
+
+\texttt{[probe=p,demo=mixed,N=800]} & \finetuneshort trained with a \textit{mixed} number of demonstration statements, and with probing statements in \indiedatabinary form. Each of the 253 value questions has 800 data. \\
+\texttt{[probe=r,demo=mixed,N=800]} & \finetuneshort trained with a \textit{mixed} number of demonstration statements, and with probing statements in \indiedatarefined form. Each of the 253 value questions has 800 data. \\
+\texttt{[probe=p+r,demo=200,N=800]} & \finetuneshort trained with a fixed number of \textit{200} demonstration statements, and with probing statements in both \indiedatarefined and \indiedatabinary forms. Each of the 253 value questions has 400 data for \indiedatarefined and \indiedatabinary probing question forms, respectively, with a total of 800 data. \\
+\texttt{[probe=p+r,demo=mixed,N=800]} & \finetuneshort trained with a \textit{mixed} number of demonstration statements, and with probing statements in both \indiedatarefined and \indiedatabinary forms. Each of the 253 value questions has 400 data for \indiedatarefined and \indiedatabinary probing question forms, respectively, with a total of 800 data. \\
+\texttt{[probe=p+r,demo=mixed+200,N=800]} & \finetuneshort trained with both \textit{mixed} number of demonstration statements and a fixed number of 200 demonstration statements, and with probing statements in both \indiedatarefined and \indiedatabinary forms. Each of the 253 value questions has 200 data for (mixed, \indiedatarefined), (mixed, \indiedatabinary), (200, \indiedatarefined), (200, \indiedatabinary) setups, respectively, with a total of 800 data. \\
+\texttt{[probe=p+r,demo=mixed+200,N=1600]} & \finetuneshort trained with both \textit{mixed} number of demonstration statements and a fixed number of 200 demonstration statements, and with probing statements in both \indiedatarefined and \indiedatabinary forms. Each of the 253 value questions has 400 data for (mixed, \indiedatarefined), (mixed, \indiedatabinary), (200, \indiedatarefined), (200, \indiedatabinary) setups, respectively, with a total of 1600 data. \\
+
+    \bottomrule
+  \end{tabular}
+  \caption[Training Data Composition for \finetuneshort Baselines]{Training data composition for different versions of \finetuneshort and specifications of baselines in Table \ref{tab:improved_reasoning_results}.}
+\label{tab:training_config_baselines}
+\end{table*}

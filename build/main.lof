@@ -1,0 +1,15 @@
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {2.1}{\ignorespaces The Theoretical and Computational Frameworks of \text {Delphi}\xspace }}{18}{figure.caption.4}%
+\contentsline {figure}{\numberline {2.2}{\ignorespaces Representative N-grams of \textsc {Commonsense Norm Bank}\xspace }}{24}{figure.caption.9}%
+\contentsline {figure}{\numberline {2.3}{\ignorespaces Results of Delphi}}{26}{figure.caption.12}%
+\contentsline {figure}{\numberline {2.4}{\ignorespaces Examples of Delphi}}{28}{figure.caption.13}%
+\contentsline {figure}{\numberline {2.5}{\ignorespaces Social Biases of Delphi}}{30}{figure.caption.17}%
+\contentsline {figure}{\numberline {2.6}{\ignorespaces Illustration of \text {Delphi}\textsuperscript {\textsc {hybrid}}\xspace and Example of a Moral Constraint Graph}}{33}{figure.caption.20}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {3.1}{\ignorespaces An Overview of the \textsc {IndieValueCatalog}\xspace Dataset}}{38}{figure.caption.26}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces Evaluation of LMs' Individualistic Human Value Reasoning Capability Using \textsc {IndieValueCatalog}\xspace }}{39}{figure.caption.29}%
+\contentsline {figure}{\numberline {3.3}{\ignorespaces Comparing Llama-3.1-8B\xspace zero-shot vs. \textsc {IndieValueReasoners}\xspace performances broken down by \textit {Continent}. Lower $\sigma $ indicates more impartial model.}}{42}{figure.caption.36}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {A.1}{\ignorespaces Breakdown Results of UDHR Evaluation}}{85}{figure.caption.64}%
+\contentsfinish 
